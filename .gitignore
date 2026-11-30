@@ -1,0 +1,20 @@
+# environment and secrets
+.venv/
+.env
+# data (raw snapshots and the local warehouse are reproducible, not committed)
+data/
+*.duckdb
+*.duckdb.wal
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+# node / build
+node_modules/
+.next/
+out/
+# editors and OS
+.vscode/
+.DS_Store
+# private planning documents
+*.pdf
