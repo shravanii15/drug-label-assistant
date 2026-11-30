@@ -1,0 +1,9 @@
+generic_name,reason,rx_labels,rx_with_all_four,checked_on,replaced_by
+fexofenadine,0 prescription labels,0,0,2026-11-30,levocetirizine
+loratadine,no contraindications section,2,0,2026-11-30,theophylline
+guaifenesin,no contraindications section,1,0,2026-11-30,cefuroxime
+benzonatate,no drug_interactions section,114,0,2026-11-30,dicyclomine
+hydroxyzine,no drug_interactions section,222,0,2026-11-30,divalproex
+primidone,no drug_interactions section,26,0,2026-11-30,rivastigmine
+ranitidine,only 2 complete labels,5,2,2026-11-30,glycopyrrolate
+saxagliptin,only 4 complete labels,4,4,2026-11-30,alogliptin
