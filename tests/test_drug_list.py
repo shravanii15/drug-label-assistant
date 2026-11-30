@@ -30,3 +30,10 @@ def test_known_interaction_drugs_are_present():
     names = {row["generic_name"] for row in load()}
     # Used later for interaction question templates, e.g. ibuprofen with lisinopril.
     assert {"ibuprofen", "lisinopril", "warfarin", "aspirin", "metformin"} <= names
+
+
+def test_human_verified_rows_name_the_reviewer_and_date():
+    for row in load():
+        if row["review_status"] == "human_verified":
+            assert row["verified_by"].strip()
+            assert len(row["verified_on"]) == 10 and row["verified_on"][4] == "-"
