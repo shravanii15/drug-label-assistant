@@ -3,7 +3,7 @@ acyclovir,anti_infective,human_verified,Shravani,2026-11-30
 amoxicillin,anti_infective,human_verified,Shravani,2026-11-30
 azithromycin,anti_infective,human_verified,Shravani,2026-11-30
 cefdinir,anti_infective,human_verified,Shravani,2026-11-30
-cefuroxime,anti_infective,ai_proposed,,
+cefuroxime,anti_infective,human_verified,Shravani,2026-11-30
 cephalexin,anti_infective,human_verified,Shravani,2026-11-30
 ciprofloxacin,anti_infective,human_verified,Shravani,2026-11-30
 clarithromycin,anti_infective,human_verified,Shravani,2026-11-30
@@ -76,7 +76,7 @@ verapamil,cardiovascular,human_verified,Shravani,2026-11-30
 warfarin,cardiovascular,human_verified,Shravani,2026-11-30
 acarbose,endocrine,human_verified,Shravani,2026-11-30
 alendronate,endocrine,human_verified,Shravani,2026-11-30
-alogliptin,endocrine,ai_proposed,,
+alogliptin,endocrine,human_verified,Shravani,2026-11-30
 dapagliflozin,endocrine,human_verified,Shravani,2026-11-30
 dexamethasone,endocrine,human_verified,Shravani,2026-11-30
 empagliflozin,endocrine,human_verified,Shravani,2026-11-30
@@ -102,10 +102,10 @@ repaglinide,endocrine,human_verified,Shravani,2026-11-30
 sitagliptin,endocrine,human_verified,Shravani,2026-11-30
 tamoxifen,endocrine,human_verified,Shravani,2026-11-30
 testosterone,endocrine,human_verified,Shravani,2026-11-30
-dicyclomine,gastrointestinal,ai_proposed,,
+dicyclomine,gastrointestinal,human_verified,Shravani,2026-11-30
 esomeprazole,gastrointestinal,human_verified,Shravani,2026-11-30
 famotidine,gastrointestinal,human_verified,Shravani,2026-11-30
-glycopyrrolate,gastrointestinal,ai_proposed,,
+glycopyrrolate,gastrointestinal,human_verified,Shravani,2026-11-30
 lansoprazole,gastrointestinal,human_verified,Shravani,2026-11-30
 loperamide,gastrointestinal,human_verified,Shravani,2026-11-30
 metoclopramide,gastrointestinal,human_verified,Shravani,2026-11-30
@@ -126,7 +126,7 @@ clonazepam,neuro_psych,human_verified,Shravani,2026-11-30
 clozapine,neuro_psych,human_verified,Shravani,2026-11-30
 desvenlafaxine,neuro_psych,human_verified,Shravani,2026-11-30
 diazepam,neuro_psych,human_verified,Shravani,2026-11-30
-divalproex,neuro_psych,ai_proposed,,
+divalproex,neuro_psych,human_verified,Shravani,2026-11-30
 donepezil,neuro_psych,human_verified,Shravani,2026-11-30
 duloxetine,neuro_psych,human_verified,Shravani,2026-11-30
 escitalopram,neuro_psych,human_verified,Shravani,2026-11-30
@@ -150,7 +150,7 @@ phenytoin,neuro_psych,human_verified,Shravani,2026-11-30
 pramipexole,neuro_psych,human_verified,Shravani,2026-11-30
 quetiapine,neuro_psych,human_verified,Shravani,2026-11-30
 risperidone,neuro_psych,human_verified,Shravani,2026-11-30
-rivastigmine,neuro_psych,ai_proposed,,
+rivastigmine,neuro_psych,human_verified,Shravani,2026-11-30
 rizatriptan,neuro_psych,human_verified,Shravani,2026-11-30
 ropinirole,neuro_psych,human_verified,Shravani,2026-11-30
 sertraline,neuro_psych,human_verified,Shravani,2026-11-30
@@ -195,7 +195,7 @@ budesonide,respiratory_allergy,human_verified,Shravani,2026-11-30
 cetirizine,respiratory_allergy,human_verified,Shravani,2026-11-30
 diphenhydramine,respiratory_allergy,human_verified,Shravani,2026-11-30
 fluticasone,respiratory_allergy,human_verified,Shravani,2026-11-30
-levocetirizine,respiratory_allergy,ai_proposed,,
+levocetirizine,respiratory_allergy,human_verified,Shravani,2026-11-30
 montelukast,respiratory_allergy,human_verified,Shravani,2026-11-30
 pseudoephedrine,respiratory_allergy,human_verified,Shravani,2026-11-30
-theophylline,respiratory_allergy,ai_proposed,,
+theophylline,respiratory_allergy,human_verified,Shravani,2026-11-30
