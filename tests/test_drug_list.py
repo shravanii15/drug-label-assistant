@@ -1,0 +1,32 @@
+import csv
+from pathlib import Path
+
+DRUGS = Path(__file__).resolve().parents[1] / "ingest" / "drugs.csv"
+ALLOWED_STATUS = {"ai_drafted", "human_verified"}
+
+
+def load():
+    with open(DRUGS, newline="", encoding="utf-8") as handle:
+        return list(csv.DictReader(handle))
+
+
+def test_has_exactly_200_drugs():
+    assert len(load()) == 200
+
+
+def test_names_are_unique_lowercase_single_words():
+    names = [row["generic_name"] for row in load()]
+    assert len(set(names)) == len(names)
+    assert all(n == n.strip().lower() and " " not in n for n in names)
+
+
+def test_every_row_has_area_and_valid_review_status():
+    for row in load():
+        assert row["therapeutic_area"]
+        assert row["review_status"] in ALLOWED_STATUS
+
+
+def test_known_interaction_drugs_are_present():
+    names = {row["generic_name"] for row in load()}
+    # Used later for interaction question templates, e.g. ibuprofen with lisinopril.
+    assert {"ibuprofen", "lisinopril", "warfarin", "aspirin", "metformin"} <= names
