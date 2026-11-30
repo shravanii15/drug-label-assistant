@@ -43,9 +43,11 @@ class FdaClient:
         self.api_key = api_key
         self.session = session or requests.Session()
 
-    def get(self, search: str, limit: int = 1) -> tuple[dict, int]:
+    def get(self, search: str, limit: int = 1, sort: str | None = None) -> tuple[dict, int]:
         """Return (json, response_bytes). A 404 means zero matches."""
         params = {"search": search, "limit": limit}
+        if sort:
+            params["sort"] = sort
         if self.api_key:
             params["api_key"] = self.api_key
         for attempt in range(5):
