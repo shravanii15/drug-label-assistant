@@ -6,8 +6,10 @@ from ingest.fetch_labels import (build_query, is_single_ingredient, run,
                                  select_labels, sha256_of)
 
 
-def label(name, set_id, when="20261101"):
-    return {"set_id": set_id, "effective_time": when, "openfda": {"generic_name": [name]}}
+def label(name, set_id, when="20261101", substances=None):
+    subs = substances if substances is not None else [name]
+    return {"set_id": set_id, "effective_time": when,
+            "openfda": {"generic_name": [name], "substance_name": subs}}
 
 
 class FakeResponse:
@@ -35,18 +37,30 @@ class FakeSession:
         return FakeResponse(self.results)
 
 
-def test_combination_products_are_not_single_ingredient():
-    assert is_single_ingredient(label("AMLODIPINE BESYLATE", "a"))
-    assert not is_single_ingredient(label("OLMESARTAN / AMLODIPINE / HYDROCHLOROTHIAZIDE", "b"))
-    assert not is_single_ingredient(label("AMLODIPINE AND ATORVASTATIN", "c"))
-    assert not is_single_ingredient({"openfda": {"generic_name": ["A", "B"]}})
-    assert not is_single_ingredient({"openfda": {}})
+def test_salt_and_hydrate_forms_count_as_single_ingredient():
+    assert is_single_ingredient(label("AMLODIPINE BESYLATE", "a"), "amlodipine")
+    both = label("NITROFURANTOIN", "n", substances=["NITROFURANTOIN", "NITROFURANTOIN MONOHYDRATE"])
+    assert is_single_ingredient(both, "nitrofurantoin")
+
+
+def test_combination_products_are_rejected_in_every_format():
+    slash = label("OLMESARTAN / AMLODIPINE", "b", substances=["OLMESARTAN", "AMLODIPINE BESYLATE"])
+    comma = label("EMPAGLIFLOZIN, LINAGLIPTIN", "c", substances=["EMPAGLIFLOZIN", "LINAGLIPTIN"])
+    hyphen = label("GLYBURIDE-METFORMIN HYDROCHLORIDE", "d", substances=["GLYBURIDE", "METFORMIN HYDROCHLORIDE"])
+    assert not is_single_ingredient(slash, "amlodipine")
+    assert not is_single_ingredient(comma, "linagliptin")
+    assert not is_single_ingredient(hyphen, "glyburide")
+
+
+def test_label_without_substance_list_is_excluded():
+    assert not is_single_ingredient({"openfda": {"generic_name": ["ASPIRIN"]}}, "aspirin")
+    assert not is_single_ingredient({"openfda": {}}, "aspirin")
 
 
 def test_select_keeps_newest_first_order_and_caps_at_five():
     results = [label("DRUG", f"id{i}") for i in range(10)]
-    results.insert(1, label("A / B", "combo"))
-    chosen = select_labels(results)
+    results.insert(1, label("A / B", "combo", substances=["DRUG", "OTHER"]))
+    chosen = select_labels(results, "drug")
     assert [c["set_id"] for c in chosen] == ["id0", "id1", "id2", "id3", "id4"]
 
 

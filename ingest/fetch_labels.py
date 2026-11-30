@@ -32,17 +32,22 @@ def build_query(name: str) -> str:
     return f'openfda.generic_name:"{name}" AND {RX} AND {all_four}'
 
 
-def is_single_ingredient(label: dict) -> bool:
-    """Single drug, not a combination product such as 'A / B / C'."""
-    names = label.get("openfda", {}).get("generic_name") or []
-    if len(names) != 1:
-        return False
-    return "/" not in names[0] and " AND " not in names[0].upper()
+def is_single_ingredient(label: dict, drug: str) -> bool:
+    """True when the label is for this one drug, not a combination product.
+
+    Every listed active substance must start with the drug's name, so salt and
+    hydrate forms count ("AMLODIPINE BESYLATE") but combinations do not
+    ("GLYBURIDE, METFORMIN"). A label with no substance list is excluded,
+    because we cannot tell what it contains.
+    """
+    substances = label.get("openfda", {}).get("substance_name") or []
+    target = drug.upper()
+    return bool(substances) and all(s.upper().startswith(target) for s in substances)
 
 
-def select_labels(results: list[dict], keep: int = LABELS_PER_DRUG) -> list[dict]:
+def select_labels(results: list[dict], drug: str, keep: int = LABELS_PER_DRUG) -> list[dict]:
     """First `keep` single-ingredient labels, keeping the API's newest-first order."""
-    return [label for label in results if is_single_ingredient(label)][:keep]
+    return [label for label in results if is_single_ingredient(label, drug)][:keep]
 
 
 def sha256_of(path: Path) -> str:
@@ -70,7 +75,7 @@ def load_manifest(path: Path, snapshot_date: str) -> dict:
 def fetch_drug(client: FdaClient, name: str, out_dir: Path, snapshot_date: str) -> dict:
     query = build_query(name)
     data, _ = client.get(query, limit=FETCH_WINDOW, sort="effective_time:desc")
-    chosen = select_labels(data.get("results", []))
+    chosen = select_labels(data.get("results", []), name)
     payload = {
         "drug": name,
         "query": query,
