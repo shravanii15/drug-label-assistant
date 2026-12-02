@@ -46,18 +46,48 @@ def test_404_means_zero_matches():
     assert client.total('openfda.generic_name:"nothing"') == 0
 
 
-def test_check_drug_ok_when_a_complete_label_exists():
-    session = FakeSession([("_exists_", FakeResponse(total=3, size=5000)),
-                           ("", FakeResponse(total=7))])
+def lab(drug, n, combo=False):
+    subs = [drug.upper(), "OTHER"] if combo else [drug.upper()]
+    return {"set_id": f"s{n}", "openfda": {"generic_name": [drug.upper()], "substance_name": subs}}
+
+
+class ResultsSession:
+    """Totals come from `total`; the label window comes from `labels`."""
+
+    def __init__(self, total, labels):
+        self.total, self.labels = total, labels
+
+    def get(self, url, params, timeout):
+        resp = FakeResponse(total=self.total)
+        if params["limit"] > 1:
+            resp.json = lambda: {"meta": {"results": {"total": self.total}}, "results": self.labels}
+        return resp
+
+
+def test_ok_when_five_or_more_single_ingredient_labels():
+    session = ResultsSession(8, [lab("ibuprofen", i) for i in range(6)])
     row = check_drug(FdaClient(None, session), "ibuprofen", "2026-12-01")
-    assert row["rx_with_all_four"] == 3
-    assert row["sample_record_bytes"] == 5000
-    assert row["status"] == "ok"
+    assert row["single_ingredient_in_window"] == 6 and row["status"] == "ok"
+    assert row["sample_record_bytes"] > 0
 
 
-def test_check_drug_flags_drug_with_no_complete_label():
+def test_thin_when_between_one_and_four_usable_labels():
+    session = ResultsSession(9, [lab("hydrocodone", 1)] + [lab("hydrocodone", i, combo=True) for i in range(2, 9)])
+    row = check_drug(FdaClient(None, session), "hydrocodone", "2026-12-01")
+    assert row["single_ingredient_in_window"] == 1 and row["status"] == "thin"
+
+
+def test_none_when_every_match_is_a_combination_product():
+    # The aspirin case: 18 matching labels, all combinations.
+    session = ResultsSession(18, [lab("aspirin", i, combo=True) for i in range(18)])
+    row = check_drug(FdaClient(None, session), "aspirin", "2026-12-01")
+    assert row["rx_with_all_four"] == 18
+    assert row["single_ingredient_in_window"] == 0 and row["status"] == "none"
+
+
+def test_none_when_the_drug_has_no_labels_at_all():
     row = check_drug(FdaClient(None, FakeSession([])), "ghostdrug", "2026-12-01")
-    assert row["rx_labels"] == 0 and row["status"] == "no_complete_label"
+    assert row["rx_labels"] == 0 and row["status"] == "none"
     assert row["sample_record_bytes"] == 0
 
 

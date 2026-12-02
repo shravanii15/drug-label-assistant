@@ -11,27 +11,25 @@ from __future__ import annotations
 
 import csv
 import datetime as dt
+import json
 import os
 import time
 from pathlib import Path
 
 import requests
 
+from ingest.label_rules import (FETCH_WINDOW, LABELS_PER_DRUG, RX, SECTIONS,
+                                build_query, select_labels)
+
 API_URL = "https://api.fda.gov/drug/label.json"
 ROOT = Path(__file__).resolve().parents[1]
 DRUGS_CSV = ROOT / "ingest" / "drugs.csv"
 OUT_CSV = ROOT / "ingest" / "drug_check.csv"
 
-RX = 'openfda.product_type:"HUMAN PRESCRIPTION DRUG"'
-SECTIONS = {
-    "rx_with_indications": "indications_and_usage",
-    "rx_with_dosage": "dosage_and_administration",
-    "rx_with_contraindications": "contraindications",
-    "rx_with_interactions": "drug_interactions",
-}
 FIELDS = [
     "generic_name", "rx_labels", "rx_exact_name_labels", *SECTIONS,
-    "rx_with_all_four", "sample_record_bytes", "checked_on", "status",
+    "rx_with_all_four", "single_ingredient_in_window", "sample_record_bytes",
+    "checked_on", "status",
 ]
 PAUSE_SECONDS = 0.3  # polite pacing, well under the per-minute limit
 
@@ -91,11 +89,23 @@ def check_drug(client: FdaClient, name: str, today: str) -> dict:
         time.sleep(PAUSE_SECONDS)
     all_four = " AND ".join(f"_exists_:{f}" for f in SECTIONS.values())
     row["rx_with_all_four"] = client.total(f"{base} AND {all_four}")
-    sample_bytes = 0
+    # The real test: how many usable single-ingredient labels exist among the
+    # newest complete ones. Counting matches alone let combination products
+    # (for example aspirin, pseudoephedrine) look available when they were not.
+    chosen = []
     if row["rx_with_all_four"] > 0:
-        _, sample_bytes = client.get(f"{base} AND {all_four}", limit=1)
-    row["sample_record_bytes"] = sample_bytes
-    row["status"] = "ok" if row["rx_with_all_four"] > 0 else "no_complete_label"
+        data, _ = client.get(build_query(name), limit=FETCH_WINDOW, sort="effective_time:desc")
+        chosen = select_labels(data.get("results", []), name, keep=FETCH_WINDOW)
+    row["single_ingredient_in_window"] = len(chosen)
+    row["sample_record_bytes"] = (
+        sum(len(json.dumps(label)) for label in chosen) // len(chosen) if chosen else 0
+    )
+    if len(chosen) >= LABELS_PER_DRUG:
+        row["status"] = "ok"
+    elif chosen:
+        row["status"] = "thin"  # usable, but fewer than the target number of labels
+    else:
+        row["status"] = "none"
     return row
 
 
