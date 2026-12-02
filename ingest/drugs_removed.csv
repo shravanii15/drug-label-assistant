@@ -7,3 +7,5 @@ hydroxyzine,no drug_interactions section,222,0,2026-11-30,divalproex
 primidone,no drug_interactions section,26,0,2026-11-30,rivastigmine
 ranitidine,only 2 complete labels,5,2,2026-11-30,glycopyrrolate
 saxagliptin,only 4 complete labels,4,4,2026-11-30,alogliptin
+aspirin,0 single-ingredient labels (every matching prescription label is a combination product),25,18,2026-12-01,indomethacin
+pseudoephedrine,0 single-ingredient labels (every matching prescription label is a combination product),19,18,2026-12-01,linezolid

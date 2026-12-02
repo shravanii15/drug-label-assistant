@@ -13,6 +13,7 @@ fluconazole,anti_infective,human_verified,Shravani,2026-11-30
 ivermectin,anti_infective,human_verified,Shravani,2026-11-30
 ketoconazole,anti_infective,human_verified,Shravani,2026-11-30
 levofloxacin,anti_infective,human_verified,Shravani,2026-11-30
+linezolid,anti_infective,human_verified,Shravani,2026-12-01
 metronidazole,anti_infective,human_verified,Shravani,2026-11-30
 nitrofurantoin,anti_infective,human_verified,Shravani,2026-11-30
 oseltamivir,anti_infective,human_verified,Shravani,2026-11-30
@@ -173,7 +174,6 @@ sildenafil,other,human_verified,Shravani,2026-11-30
 tadalafil,other,human_verified,Shravani,2026-11-30
 tamsulosin,other,human_verified,Shravani,2026-11-30
 acetaminophen,pain,human_verified,Shravani,2026-11-30
-aspirin,pain,human_verified,Shravani,2026-11-30
 baclofen,pain,human_verified,Shravani,2026-11-30
 celecoxib,pain,human_verified,Shravani,2026-11-30
 cyclobenzaprine,pain,human_verified,Shravani,2026-11-30
@@ -181,6 +181,7 @@ diclofenac,pain,human_verified,Shravani,2026-11-30
 gabapentin,pain,human_verified,Shravani,2026-11-30
 hydrocodone,pain,human_verified,Shravani,2026-11-30
 ibuprofen,pain,human_verified,Shravani,2026-11-30
+indomethacin,pain,human_verified,Shravani,2026-12-01
 ketorolac,pain,human_verified,Shravani,2026-11-30
 meloxicam,pain,human_verified,Shravani,2026-11-30
 methocarbamol,pain,human_verified,Shravani,2026-11-30
@@ -197,5 +198,4 @@ diphenhydramine,respiratory_allergy,human_verified,Shravani,2026-11-30
 fluticasone,respiratory_allergy,human_verified,Shravani,2026-11-30
 levocetirizine,respiratory_allergy,human_verified,Shravani,2026-11-30
 montelukast,respiratory_allergy,human_verified,Shravani,2026-11-30
-pseudoephedrine,respiratory_allergy,human_verified,Shravani,2026-11-30
 theophylline,respiratory_allergy,human_verified,Shravani,2026-11-30
