@@ -10,7 +10,17 @@ A drug-label assistant that answers from FDA labels, cites its source, and refus
 
 ## Demo
 
-Not built yet. Planned: a fast static results page, an interactive "Can you beat the detectors?" game, and a short recorded walkthrough.
+A first prototype page exists: a coverage page that shows which label sections the assistant has to work with, built from the dbt tables. It is a static page with no framework, so it loads quickly and works on a phone. It shows data coverage only. It does not show assistant results yet.
+
+To view it locally:
+
+```
+.venv\Scripts\python -m app.export_coverage
+cd app\site
+..\..\.venv\Scripts\python -m http.server 8000
+```
+
+Then open http://127.0.0.1:8000. Not built yet: the "Can you beat the detectors?" game, the results page and a recorded walkthrough. A public hosted URL is not set up yet.
 
 ## Results
 
