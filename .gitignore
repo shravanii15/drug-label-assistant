@@ -18,3 +18,8 @@ out/
 .DS_Store
 # private planning documents
 *.pdf
+
+# dbt outputs
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/

@@ -1,0 +1,28 @@
+name: healthcare_labels
+version: "0.1.0"
+config-version: 2
+profile: healthcare_labels
+
+# Seeds are the small reviewed CSV files that live in ingest/.
+seed-paths: ["../ingest"]
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+target-path: "target"
+log-path: "logs"
+
+models:
+  healthcare_labels:
+    staging:
+      +materialized: table
+      +schema: staging
+    marts:
+      +materialized: table
+      +schema: marts
+
+seeds:
+  healthcare_labels:
+    +schema: reference
+
+flags:
+  send_anonymous_usage_stats: false

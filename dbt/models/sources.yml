@@ -1,0 +1,30 @@
+version: 2
+
+sources:
+  - name: raw
+    description: >
+      Raw openFDA drug label data exactly as downloaded, loaded by
+      ingest/load_duckdb.py. Public data, no patient records.
+    schema: main
+    tables:
+      - name: raw_label
+        description: One row per label with the full JSON. Never edited after loading.
+        columns:
+          - name: snapshot_date
+            description: Date the label was pulled from openFDA.
+            tests: [not_null]
+          - name: drug
+            description: The generic drug name from our reviewed list that this label was fetched for.
+            tests: [not_null]
+          - name: set_id
+            description: openFDA set id that identifies the label across versions.
+            tests: [not_null]
+          - name: raw_json
+            tests: [not_null]
+      - name: raw_snapshot_file
+        description: One row per downloaded file, with its hash from the manifest.
+        columns:
+          - name: drug
+            tests: [not_null]
+          - name: file_sha256
+            tests: [not_null]

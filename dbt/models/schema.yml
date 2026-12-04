@@ -1,0 +1,171 @@
+version: 2
+
+models:
+  - name: stg_label
+    description: >
+      One row per label with the useful fields pulled out of the raw JSON.
+      A missing section is NULL, never an empty string.
+    columns:
+      - name: label_key
+        description: snapshot_date, drug and set_id joined together. Unique per row.
+        tests: [unique, not_null]
+      - name: drug
+        description: Generic drug name from the reviewed list.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_drug')
+                field: generic_name
+      - name: set_id
+        tests: [not_null]
+      - name: version
+        description: Label version number as reported by openFDA.
+        tests: [not_null]
+      - name: effective_date
+        description: Date this label version took effect.
+        tests: [not_null]
+      - name: product_type
+        description: Only human prescription labels are pulled.
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['HUMAN PRESCRIPTION DRUG']
+      - name: indications_and_usage
+        description: Section text, or NULL if openFDA has it blank.
+        tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: dosage_and_administration
+        description: Section text, or NULL if openFDA has it blank.
+        tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: contraindications
+        description: Section text, or NULL if openFDA has it blank.
+        tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: drug_interactions
+        description: Section text, or NULL if openFDA has it blank.
+        tests:
+          - not_null:
+              config:
+                severity: warn
+
+  - name: stg_label_meta
+    description: Small label fields (ids, dates, manufacturer). The text sections live in the stg_frag_* models.
+    columns:
+      - name: label_key
+        tests: [unique, not_null]
+
+  - name: stg_snapshot_file
+    description: One row per downloaded file with its SHA-256 hash.
+    columns:
+      - name: drug
+        tests: [not_null]
+      - name: file_sha256
+        tests: [not_null]
+
+  - name: dim_drug
+    description: One row per drug in the reviewed list, with its availability check result.
+    columns:
+      - name: generic_name
+        tests: [unique, not_null]
+      - name: review_status
+        description: Every drug must be human_verified before the pipeline runs.
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['human_verified']
+      - name: availability_status
+        description: ok means 5 or more usable labels, thin means 1 to 4.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['ok', 'thin']
+
+  - name: canonical_label
+    description: >
+      The one label the assistant answers from for each drug. Newest effective
+      date first, then highest version, then smallest set_id.
+    columns:
+      - name: label_key
+        tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_label')
+                field: label_key
+      - name: drug
+        tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_drug')
+                field: generic_name
+
+  - name: label_section
+    description: One row per label and section, holding the text the assistant will chunk and cite.
+    columns:
+      - name: section_key
+        tests: [unique, not_null]
+      - name: label_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_label')
+                field: label_key
+      - name: section_name
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['indications_and_usage', 'dosage_and_administration',
+                       'contraindications', 'drug_interactions']
+      - name: section_text
+        tests: [not_null]
+
+  - name: mart_section_coverage
+    description: Labels per drug and section, used by the coverage page.
+    columns:
+      - name: drug
+        tests: [not_null]
+      - name: labels_with_section
+        tests: [not_null]
+
+seeds:
+  - name: drugs
+    description: The reviewed list of 200 generic drugs (ingest/drugs.csv).
+    columns:
+      - name: generic_name
+        tests: [unique, not_null]
+      - name: review_status
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['human_verified']
+  - name: drug_check
+    description: Result of checking each drug against openFDA (ingest/drug_check.csv).
+    columns:
+      - name: generic_name
+        tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('drugs')
+                field: generic_name
+      - name: status
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['ok', 'thin']
+  - name: drugs_removed
+    description: Drugs taken out of the list and the reason, kept as an audit trail.

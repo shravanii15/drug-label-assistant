@@ -1,0 +1,14 @@
+# Kept inside the project so nothing is written to the home folder.
+# Use with:  dbt <command> --profiles-dir .
+healthcare_labels:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../data/warehouse.duckdb
+      schema: main
+      threads: 1
+      settings:
+        memory_limit: 1000MB
+        threads: 1
+

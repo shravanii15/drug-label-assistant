@@ -34,6 +34,16 @@ Pull and load the data (needs a free openFDA API key in a `.env` file as `OPENFD
 .venv\Scripts\python -m ingest.load_duckdb     # raw snapshot into data/warehouse.duckdb
 ```
 
+Build and test the models with dbt (run from the `dbt` folder):
+
+```
+..\.venv\Scripts\dbt seed --profiles-dir .
+..\.venv\Scripts\dbt run --profiles-dir .
+..\.venv\Scripts\dbt test --profiles-dir .
+```
+
+Current test counts: 42 pytest tests (all pass) and 51 dbt tests (50 pass, 1 warning). The warning is real: 2 of 986 labels have a blank drug-interactions section even though openFDA reported the field as present. Neither is the label the assistant reads.
+
 A single reproduce command and a Makefile are not built yet.
 
 ## Data sources
