@@ -10,7 +10,7 @@ A drug-label assistant that answers from FDA labels, cites its source, and refus
 
 ## Demo
 
-A first prototype page exists: a coverage page that shows which label sections the assistant has to work with, built from the dbt tables. It is a static page with no framework, so it loads quickly and works on a phone. It shows data coverage only. It does not show assistant results yet.
+A first prototype page exists: a coverage page that shows which label sections the assistant has to work with, built from the dbt tables. It is a static page with no framework: 15 KB of HTML plus a 45 KB data file. It was checked at desktop and phone widths and in a dark theme. Load time over a real network has not been measured yet. It shows data coverage only. It does not show assistant results yet.
 
 To view it locally:
 
