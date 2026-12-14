@@ -1,0 +1,5 @@
+-- The dosage table field (HTML) per label, if the label has one.
+select
+    cast(snapshot_date as varchar) || '|' || drug || '|' || set_id as label_key,
+    raw_json -> '$.dosage_and_administration_table' as fragment
+from {{ source('raw', 'raw_label') }}

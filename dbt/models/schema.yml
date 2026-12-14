@@ -128,7 +128,8 @@ models:
           - accepted_values:
               arguments:
                 values: ['indications_and_usage', 'dosage_and_administration',
-                       'contraindications', 'drug_interactions']
+                       'contraindications', 'drug_interactions',
+                       'dosage_and_administration_tables', 'drug_interactions_tables']
       - name: section_text
         tests: [not_null]
 

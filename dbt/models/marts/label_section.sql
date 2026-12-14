@@ -1,7 +1,8 @@
 -- One row per label and section, with the text the assistant will chunk and cite.
 -- Sections that are missing (NULL) are left out.
 {% set sections = ['indications_and_usage', 'dosage_and_administration',
-                   'contraindications', 'drug_interactions'] %}
+                   'contraindications', 'drug_interactions',
+                   'dosage_and_administration_tables', 'drug_interactions_tables'] %}
 with unpivoted as (
     {% for s in sections %}
     select label_key, snapshot_date, drug, set_id, '{{ s }}' as section_name, {{ s }} as section_text

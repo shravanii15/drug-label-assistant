@@ -52,7 +52,7 @@ Build and test the models with dbt (run from the `dbt` folder):
 ..\.venv\Scripts\dbt test --profiles-dir .
 ```
 
-Current test counts: 42 pytest tests (all pass) and 51 dbt tests (50 pass, 1 warning). The warning is real: 2 of 986 labels have a blank drug-interactions section even though openFDA reported the field as present. Neither is the label the assistant reads.
+Current test counts: 57 pytest tests (all pass) and 52 dbt tests (51 pass, 1 warning). The warning is real: 2 of 986 labels have a blank drug-interactions section even though openFDA reported the field as present. Neither is the label the assistant reads.
 
 A single reproduce command and a Makefile are not built yet.
 
@@ -72,7 +72,7 @@ The drug list was drafted by a model and then reviewed by the author. Each drug 
 - One assistant, one domain, one embedding model.
 - Small local models on a laptop CPU, so quality and speed are limited.
 - A small hand-labeled set is planned for checking detectors on real errors. Its size is not known yet.
-- Label tables are not used yet. openFDA stores tables (for example dose tables) in separate fields, and 74 of the 200 labels the assistant reads have a dosage table field that the text pipeline ignores. Until tables are added, questions whose answer sits in a table can be answered wrongly or refused.
+- Label tables are included as plain text, but only simply. openFDA stores tables as HTML in separate fields. They are turned into text with one line per row and cells split by " | " (74 dosage tables and 48 interaction tables among the 200 labels the assistant reads). Merged cells, footnotes and layout are not preserved, so a question whose answer depends on table layout can still be answered wrongly.
 - Six drugs have fewer than five usable labels (hydrocodone has one), because most of their prescription labels are combination products.
 - openFDA states its data is unvalidated and should not be used for medical decisions.
 
