@@ -72,6 +72,7 @@ The drug list was drafted by a model and then reviewed by the author. Each drug 
 - One assistant, one domain, one embedding model.
 - Small local models on a laptop CPU, so quality and speed are limited.
 - A small hand-labeled set is planned for checking detectors on real errors. Its size is not known yet.
+- Label tables are not used yet. openFDA stores tables (for example dose tables) in separate fields, and 74 of the 200 labels the assistant reads have a dosage table field that the text pipeline ignores. Until tables are added, questions whose answer sits in a table can be answered wrongly or refused.
 - Six drugs have fewer than five usable labels (hydrocodone has one), because most of their prescription labels are combination products.
 - openFDA states its data is unvalidated and should not be used for medical decisions.
 
