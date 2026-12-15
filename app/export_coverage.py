@@ -1,6 +1,6 @@
 """Export the label coverage numbers from the warehouse to a small JSON file.
 
-The coverage page (app/site/index.html) reads this file, so the page loads
+The coverage page (app/site/coverage.html) reads this file, so the page loads
 fast and needs no server. Every number comes from the dbt tables; nothing is
 typed in by hand.
 

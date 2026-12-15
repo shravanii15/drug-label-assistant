@@ -10,17 +10,25 @@ A drug-label assistant that answers from FDA labels, cites its source, and refus
 
 ## Demo
 
-A first prototype page exists: a coverage page that shows which label sections the assistant has to work with, built from the dbt tables. It is a static page with no framework: 14 KB of HTML plus a 45 KB data file. It was checked at desktop and phone widths. Load time over a real network has not been measured yet. It shows data coverage only. It does not show assistant results yet.
+Two static pages exist, with no framework and no server-side code.
+
+- **Ask** (`index.html`): pick one of 200 drugs, type a question, and see the best-matching passages from that drug's FDA label, with matched words highlighted and a link to the full official label on DailyMed. It is a keyword search over the label text. No AI model writes the answer, so nothing can be made up, but it also does not understand meaning: it can miss a passage that uses different words and can show a loose match. It searches four label sections only (indications, dosage, contraindications, drug interactions). Its search code has unit tests, but how often it finds the right passage has not been measured yet.
+- **Coverage** (`coverage.html`): which label sections exist for each drug, built from the dbt tables.
+
+The assistant that writes a cited answer or refuses is built as tested code (`rag/`) but has not been run with the real model yet, and it is not on the page.
+
+Not measured yet: load time over a real network, and how the Ask page looks on every device. A public hosted URL is not set up yet.
 
 To view it locally:
 
 ```
+.venv\Scripts\python -m app.export_passages
 .venv\Scripts\python -m app.export_coverage
 cd app\site
 ..\..\.venv\Scripts\python -m http.server 8000
 ```
 
-Then open http://127.0.0.1:8000. Not built yet: the "Can you beat the detectors?" game, the results page and a recorded walkthrough. A public hosted URL is not set up yet.
+Then open http://127.0.0.1:8000. Not built yet: the "Can you beat the detectors?" game, the results page and a recorded walkthrough.
 
 ## Results
 
@@ -52,7 +60,7 @@ Build and test the models with dbt (run from the `dbt` folder):
 ..\.venv\Scripts\dbt test --profiles-dir .
 ```
 
-Current test counts: 57 pytest tests (all pass) and 52 dbt tests (51 pass, 1 warning). The warning is real: 2 of 986 labels have a blank drug-interactions section even though openFDA reported the field as present. Neither is the label the assistant reads.
+Current test counts: 74 pytest tests (all pass) and 52 dbt tests (51 pass, 1 warning). The warning is real: 2 of 986 labels have a blank drug-interactions section even though openFDA reported the field as present. Neither is the label the assistant reads.
 
 A single reproduce command and a Makefile are not built yet.
 
