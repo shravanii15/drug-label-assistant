@@ -12,7 +12,7 @@ A drug-label assistant that answers from FDA labels, cites its source, and refus
 
 Two static pages exist, with no framework and no server-side code.
 
-- **Ask** (`index.html`): pick one of 590 drugs, type a question, and see the best-matching passages from that drug's FDA label, with matched words highlighted and a link to the full official label on DailyMed. It is a keyword search over the label text. No AI model writes the answer, so nothing can be made up, but it also does not understand meaning: it can miss a passage that uses different words and can show a loose match. It searches four label sections only (indications, dosage, contraindications, drug interactions). Its search code has unit tests, but how often it finds the right passage has not been measured yet.
+- **Ask** (`index.html`): two steps. First, find a drug by typing a condition ("high blood pressure"), a brand name ("Lipitor") or a drug name; this is a keyword lookup in the start of each label's indications text, plus brand names from openFDA and a short hand-written list of everyday phrases mapped to label words. Second, type a question about that drug (590 drugs in all) and see the best-matching passages from that drug's FDA label, with matched words highlighted and a link to the full official label on DailyMed. It is a keyword search over the label text. No AI model writes the answer, so nothing can be made up, but it also does not understand meaning: it can miss a passage that uses different words and can show a loose match. It searches four label sections only (indications, dosage, contraindications, drug interactions). Its search code has unit tests, but how often it finds the right drug or the right passage has not been measured yet. The brand list leaves out combination products and misses some brands, so searching by generic name always works.
 - **Coverage** (`coverage.html`): which label sections exist for each drug, built from the dbt tables.
 
 The assistant that writes a cited answer or refuses is built as tested code (`rag/`) but has not been run with the real model yet, and it is not on the page.
@@ -22,6 +22,7 @@ Not measured yet: load time over a real network, and how the Ask page looks on e
 To view it locally:
 
 ```
+.venv\Scripts\python -m ingest.fetch_brands   # only to refresh brand names (small count queries, about an hour)
 .venv\Scripts\python -m app.export_passages
 .venv\Scripts\python -m app.export_coverage
 cd app\site
@@ -60,7 +61,7 @@ Build and test the models with dbt (run from the `dbt` folder):
 ..\.venv\Scripts\dbt test --profiles-dir .
 ```
 
-Current test counts: 83 pytest tests (all pass) and 52 dbt tests (48 pass, 4 warnings, 0 fail). The warnings are real: 6 of 2,915 labels have a blank section (1 contraindications, 1 dosage, 3 drug interactions, 1 indications) even though openFDA reported the field as present.
+Current test counts: 91 pytest tests (all pass; the 23 browser-search tests run inside one of them) and 52 dbt tests (48 pass, 4 warnings, 0 fail). The warnings are real: 6 of 2,915 labels have a blank section (1 contraindications, 1 dosage, 3 drug interactions, 1 indications) even though openFDA reported the field as present.
 
 A single reproduce command and a Makefile are not built yet.
 

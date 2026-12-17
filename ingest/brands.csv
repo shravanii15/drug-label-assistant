@@ -1,0 +1,814 @@
+drug,brand,labels,checked_on
+acyclovir,Zovirax,2,2026-12-17
+acyclovir,Avaclyr,1,2026-12-17
+azithromycin,Zithromax,4,2026-12-17
+azithromycin,Azasite,1,2026-12-17
+ciprofloxacin,Ciloxan,1,2026-12-17
+clindamycin,Cleocin Phosphate,6,2026-12-17
+clindamycin,Cleocin,2,2026-12-17
+clindamycin,Cleocin Hydrochloride,1,2026-12-17
+clindamycin,Cleocin Pediatric,1,2026-12-17
+clindamycin,Cleocin T,1,2026-12-17
+doxycycline,Acticlate CAP,1,2026-12-17
+doxycycline,Doryx Mpc,1,2026-12-17
+doxycycline,Oracea,1,2026-12-17
+doxycycline,Targadox,1,2026-12-17
+fluconazole,Diflucan,1,2026-12-17
+ivermectin,Soolantra,1,2026-12-17
+ivermectin,Stromectol,1,2026-12-17
+ketoconazole,Ketodan,1,2026-12-17
+linezolid,Zyvox,5,2026-12-17
+metronidazole,Likmez,2,2026-12-17
+metronidazole,Flagyl,1,2026-12-17
+metronidazole,Noritate,1,2026-12-17
+metronidazole,Nuvessa,1,2026-12-17
+metronidazole,Vagizole,1,2026-12-17
+nitrofurantoin,Macrobid,2,2026-12-17
+oseltamivir,Tamiflu,1,2026-12-17
+penicillin,Pfizerpen,3,2026-12-17
+penicillin,Bicillin L-A,2,2026-12-17
+penicillin,Lentocilin,1,2026-12-17
+valacyclovir,Valtrex,2,2026-12-17
+amiodarone,Pacerone,3,2026-12-17
+amiodarone,Nexterone,1,2026-12-17
+amlodipine,Norliqva,2,2026-12-17
+amlodipine,Norvasc,2,2026-12-17
+amlodipine,Katerzia,1,2026-12-17
+amlodipine,Sdamlo,1,2026-12-17
+apixaban,Eliquis,9,2026-12-17
+apixaban,Eliquis Sprinkle,1,2026-12-17
+atenolol,Tenormin,1,2026-12-17
+atorvastatin,Lipitor,1,2026-12-17
+benazepril,Lotensin,1,2026-12-17
+bumetanide,Bumex,1,2026-12-17
+bumetanide,Enbumyst,1,2026-12-17
+candesartan,Atacand,1,2026-12-17
+carvedilol,Coreg,1,2026-12-17
+carvedilol,Coreg CR,1,2026-12-17
+chlorthalidone,Hemiclor,1,2026-12-17
+chlorthalidone,Thalitone,1,2026-12-17
+clonidine,Duraclon,1,2026-12-17
+clonidine,Javadin,1,2026-12-17
+clonidine,Nexiclon XR,1,2026-12-17
+clonidine,Onyda Xr,1,2026-12-17
+clonidine,Qlonilik,1,2026-12-17
+clopidogrel,Plavix,1,2026-12-17
+dabigatran,Pradaxa,2,2026-12-17
+digoxin,Lanoxin,3,2026-12-17
+diltiazem,Cartia XT,3,2026-12-17
+diltiazem,Tiadylt Er,3,2026-12-17
+diltiazem,Cardizem,1,2026-12-17
+diltiazem,Cardizem CD,1,2026-12-17
+diltiazem,Cardizem LA,1,2026-12-17
+doxazosin,Cardura,2,2026-12-17
+doxazosin,Cardura XL,1,2026-12-17
+enalapril,Epaned,1,2026-12-17
+enalapril,Vasotec,1,2026-12-17
+eplerenone,Inspra,1,2026-12-17
+ezetimibe,Zetia,1,2026-12-17
+fenofibrate,Antara,1,2026-12-17
+fenofibrate,Lipofen,1,2026-12-17
+fenofibrate,Tricor,1,2026-12-17
+furosemide,Lasix Onyu,1,2026-12-17
+furosemide,Lasix,1,2026-12-17
+hydrochlorothiazide,Inzirqo,1,2026-12-17
+irbesartan,Avapro,1,2026-12-17
+lisinopril,Qbrelis,1,2026-12-17
+lisinopril,Zestril,1,2026-12-17
+losartan,Losortan Potassium,3,2026-12-17
+losartan,Cozaar,1,2026-12-17
+metoprolol,Lopressor,2,2026-12-17
+metoprolol,Toprol Xl,2,2026-12-17
+metoprolol,Kapspargo,1,2026-12-17
+nebivolol,Bystolic,1,2026-12-17
+nifedipine,Procardia XL,1,2026-12-17
+nitroglycerin,Rectiv,1,2026-12-17
+olmesartan,Benicar,2,2026-12-17
+propranolol,Hemangeol,2,2026-12-17
+propranolol,Inderal La,1,2026-12-17
+propranolol,Inderal XL,1,2026-12-17
+propranolol,InnoPran XL,1,2026-12-17
+rivaroxaban,Xarelto,6,2026-12-17
+rosuvastatin,Crestor,1,2026-12-17
+simvastatin,Zocor,1,2026-12-17
+sotalol,Betapace,1,2026-12-17
+sotalol,Betapace Af,1,2026-12-17
+sotalol,Sotylize,1,2026-12-17
+spironolactone,Aldactone,1,2026-12-17
+terazosin,Tezruly,1,2026-12-17
+ticagrelor,Brilinta,3,2026-12-17
+torsemide,Soaanz,1,2026-12-17
+triamterene,Dyrenium,1,2026-12-17
+valsartan,Diovan,1,2026-12-17
+warfarin,Jantoven,1,2026-12-17
+alendronate,Binosto,1,2026-12-17
+alendronate,Fosamax,1,2026-12-17
+alogliptin,Nesina,1,2026-12-17
+dapagliflozin,Farxiga,3,2026-12-17
+dexamethasone,Dmt Suik,2,2026-12-17
+dexamethasone,Dextenza,1,2026-12-17
+dexamethasone,Hemady,1,2026-12-17
+dexamethasone,Maxidex,1,2026-12-17
+empagliflozin,Jardiance,6,2026-12-17
+estradiol,Dotti,6,2026-12-17
+estradiol,Divigel,2,2026-12-17
+estradiol,Climara,1,2026-12-17
+estradiol,Delestrogen,1,2026-12-17
+estradiol,Elestrin,1,2026-12-17
+glipizide,Glucotrol XL,1,2026-12-17
+hydrocortisone,Proctozone-Hc,5,2026-12-17
+hydrocortisone,Procto-Med HC,3,2026-12-17
+hydrocortisone,Solu-Cortef,3,2026-12-17
+hydrocortisone,Hemmorex-HC,2,2026-12-17
+hydrocortisone,Proctosol-HC,2,2026-12-17
+levothyroxine,Levoxyl,1,2026-12-17
+levothyroxine,Synthroid,1,2026-12-17
+levothyroxine,Thyquidity,1,2026-12-17
+levothyroxine,Tirosint,1,2026-12-17
+levothyroxine,Tirosint SOL,1,2026-12-17
+linagliptin,Tradjenta,3,2026-12-17
+liothyronine,Cytomel,1,2026-12-17
+liothyronine,Liomny,1,2026-12-17
+medroxyprogesterone,Depo-Provera,1,2026-12-17
+medroxyprogesterone,Depo-SubQ Provera,1,2026-12-17
+medroxyprogesterone,Provera,1,2026-12-17
+metformin,Glumetza,1,2026-12-17
+methylprednisolone,Solu-Medrol,10,2026-12-17
+methylprednisolone,Depo-Medrol,5,2026-12-17
+methylprednisolone,Medrol,1,2026-12-17
+methylprednisolone,Medroloan II SUIK,1,2026-12-17
+methylprednisolone,Medroloan SUIK,1,2026-12-17
+pioglitazone,Actos,1,2026-12-17
+prednisolone,Orapred ODT,1,2026-12-17
+prednisolone,Pred Forte,1,2026-12-17
+prednisolone,Pred Mild,1,2026-12-17
+progesterone,Crinone,1,2026-12-17
+progesterone,Endometrin,1,2026-12-17
+progesterone,Prometrium,1,2026-12-17
+raloxifene,Evista,1,2026-12-17
+sitagliptin,Januvia,9,2026-12-17
+sitagliptin,Zituvio,2,2026-12-17
+sitagliptin,Brynovin,1,2026-12-17
+tamoxifen,Soltamox,1,2026-12-17
+testosterone,AndroGel,2,2026-12-17
+testosterone,Azmiro,1,2026-12-17
+testosterone,Aveed,1,2026-12-17
+testosterone,Jatenzo,1,2026-12-17
+testosterone,Kyzatrex,1,2026-12-17
+esomeprazole,Nexium,1,2026-12-17
+famotidine,Pepcid,1,2026-12-17
+glycopyrrolate,Cuvposa,1,2026-12-17
+glycopyrrolate,Glyrx-Pf,1,2026-12-17
+glycopyrrolate,Glycate,1,2026-12-17
+lansoprazole,Prevacid,1,2026-12-17
+lansoprazole,Prevacid SoluTab,1,2026-12-17
+metoclopramide,Gimoti,1,2026-12-17
+metoclopramide,Reglan,1,2026-12-17
+omeprazole,Prilosec,1,2026-12-17
+pantoprazole,Protonix I.V.,4,2026-12-17
+sucralfate,Carafate,2,2026-12-17
+alprazolam,Xanax,2,2026-12-17
+alprazolam,Xanax XR,1,2026-12-17
+aripiprazole,Abilify,1,2026-12-17
+aripiprazole,Aristada,1,2026-12-17
+aripiprazole,Aristada Initio,1,2026-12-17
+aripiprazole,Abilify Asimtufii,1,2026-12-17
+aripiprazole,Opipza,1,2026-12-17
+atomoxetine,Atoncy,1,2026-12-17
+atomoxetine,Strattera,1,2026-12-17
+bupropion,Aplenzin,1,2026-12-17
+bupropion,Forfivo XL,1,2026-12-17
+bupropion,Wellbutrin Sr,1,2026-12-17
+bupropion,Wellbutrin Xl,1,2026-12-17
+buspirone,Bucapsol,1,2026-12-17
+carbamazepine,Equetro,1,2026-12-17
+carbamazepine,Tegretol,1,2026-12-17
+carbamazepine,Tegretol XR,1,2026-12-17
+citalopram,Celexa,1,2026-12-17
+clonazepam,Klonopin,1,2026-12-17
+clozapine,Versacloz,1,2026-12-17
+diazepam,Valium,2,2026-12-17
+diazepam,Valtoco,1,2026-12-17
+divalproex,Depakote,1,2026-12-17
+divalproex,Depakote ER,1,2026-12-17
+divalproex,Depakote Sprinkles,1,2026-12-17
+donepezil,Aricept,1,2026-12-17
+duloxetine,Drizalma Sprinkle,1,2026-12-17
+escitalopram,Lexapro,1,2026-12-17
+fluoxetine,Prozac,1,2026-12-17
+lamotrigine,Subvenite,2,2026-12-17
+lamotrigine,Lamictal,1,2026-12-17
+lamotrigine,Lamictal Odt,1,2026-12-17
+lamotrigine,Lamictal Xr,1,2026-12-17
+lamotrigine,Lamlique,1,2026-12-17
+levetiracetam,Keppra,2,2026-12-17
+levetiracetam,Keppra XR,1,2026-12-17
+levetiracetam,Roweepra,1,2026-12-17
+levetiracetam,Spritam,1,2026-12-17
+lithium,Lithobid,1,2026-12-17
+lorazepam,Ativan,2,2026-12-17
+lorazepam,Loreev Xr,2,2026-12-17
+lurasidone,Latuda,1,2026-12-17
+methylphenidate,Concerta,1,2026-12-17
+methylphenidate,Cotempla XR-ODT,1,2026-12-17
+methylphenidate,Daytrana,1,2026-12-17
+methylphenidate,Metadate Cd,1,2026-12-17
+methylphenidate,QuilliChew ER,1,2026-12-17
+mirtazapine,Remeron,1,2026-12-17
+mirtazapine,Remeronsoltab,1,2026-12-17
+nortriptyline,Pamelor,1,2026-12-17
+olanzapine,ZYPREXA Intramuscular,1,2026-12-17
+olanzapine,ZYPREXA Zydis,1,2026-12-17
+olanzapine,Zyprexa,1,2026-12-17
+oxcarbazepine,Oxtellar Xr,1,2026-12-17
+oxcarbazepine,Trileptal,1,2026-12-17
+paroxetine,Brisdelle,1,2026-12-17
+paroxetine,Paxil,1,2026-12-17
+paroxetine,Paxil Cr,1,2026-12-17
+phenytoin,Dilantin,2,2026-12-17
+phenytoin,Dilantin Infatabs,1,2026-12-17
+quetiapine,Seroquel,2,2026-12-17
+quetiapine,Seroquel Xr,2,2026-12-17
+risperidone,Uzedy,1,2026-12-17
+rivastigmine,Exelon,2,2026-12-17
+rizatriptan,Rizafilm,2,2026-12-17
+rizatriptan,Maxalt,1,2026-12-17
+rizatriptan,Maxalt-Mlt,1,2026-12-17
+sertraline,Finjozy,1,2026-12-17
+sertraline,Zoloft,1,2026-12-17
+sumatriptan,Imitrex,2,2026-12-17
+sumatriptan,Tosymra,1,2026-12-17
+sumatriptan,Zembrace SymTouch,1,2026-12-17
+temazepam,Restoril,1,2026-12-17
+topiramate,Eprontia,1,2026-12-17
+topiramate,Qudexy Xr,1,2026-12-17
+topiramate,Topamax,1,2026-12-17
+topiramate,Trokendi XR,1,2026-12-17
+trazodone,Raldesy Tm,1,2026-12-17
+venlafaxine,Effexor XR,1,2026-12-17
+ziprasidone,Geodon,2,2026-12-17
+zolpidem,Ambien,1,2026-12-17
+zolpidem,Ambien CR,1,2026-12-17
+zolpidem,Edluar,1,2026-12-17
+allopurinol,Aloprim,1,2026-12-17
+colchicine,Colcrys,1,2026-12-17
+colchicine,Gloperba,1,2026-12-17
+colchicine,Lodoco,1,2026-12-17
+colchicine,Mitigare,1,2026-12-17
+cyanocobalamin,Nascobal,1,2026-12-17
+finasteride,Propecia,1,2026-12-17
+finasteride,Proscar,1,2026-12-17
+hydroxychloroquine,Plaquenil,3,2026-12-17
+hydroxychloroquine,Sovuna,1,2026-12-17
+methotrexate,Jylamvo,1,2026-12-17
+methotrexate,Otrexup,1,2026-12-17
+methotrexate,Rasuvo,1,2026-12-17
+methotrexate,Trexall,1,2026-12-17
+methotrexate,Xatmep,1,2026-12-17
+oxybutynin,Oxytrol,1,2026-12-17
+sildenafil,Revatio,2,2026-12-17
+sildenafil,Viagra,2,2026-12-17
+sildenafil,Vybrique,1,2026-12-17
+tadalafil,Adcirca,1,2026-12-17
+tadalafil,Alyq,1,2026-12-17
+tadalafil,Cialis,1,2026-12-17
+tadalafil,Tadliq,1,2026-12-17
+baclofen,Lyvispah,2,2026-12-17
+baclofen,Fleqsuvy,1,2026-12-17
+baclofen,Gablofen,1,2026-12-17
+baclofen,Ozobax Ds,1,2026-12-17
+celecoxib,Celebrex,1,2026-12-17
+celecoxib,Vyscoxa,1,2026-12-17
+cyclobenzaprine,Amrix,1,2026-12-17
+cyclobenzaprine,Fexmid,1,2026-12-17
+cyclobenzaprine,Tonmya,1,2026-12-17
+diclofenac,Licart,2,2026-12-17
+diclofenac,Xiclo,2,2026-12-17
+diclofenac,Zipsor,2,2026-12-17
+diclofenac,Cambia,1,2026-12-17
+diclofenac,Flector,1,2026-12-17
+gabapentin,Neurontin,2,2026-12-17
+gabapentin,Gabarone,1,2026-12-17
+gabapentin,Gralise,1,2026-12-17
+gabapentin,Horizant,1,2026-12-17
+gabapentin,Relgaabi,1,2026-12-17
+hydrocodone,Hysingla ER,1,2026-12-17
+ibuprofen,Ibu,10,2026-12-17
+ibuprofen,Caldolor,1,2026-12-17
+ibuprofen,Neoprofen,1,2026-12-17
+indomethacin,Indocin,1,2026-12-17
+ketorolac,Toronova II SUIK,2,2026-12-17
+ketorolac,Toronova SUIK,2,2026-12-17
+ketorolac,Acular Ls,1,2026-12-17
+ketorolac,Acuvail,1,2026-12-17
+ketorolac,Acular,1,2026-12-17
+meloxicam,Qamzova,1,2026-12-17
+meloxicam,Xifyrm,1,2026-12-17
+meloxicam,Zybic,1,2026-12-17
+methocarbamol,Robaxin,2,2026-12-17
+methocarbamol,Atmeksi,1,2026-12-17
+methocarbamol,Tanlor,1,2026-12-17
+morphine,Opium Tincture Deodorized,3,2026-12-17
+morphine,Duramorph,1,2026-12-17
+morphine,Mitigo,1,2026-12-17
+morphine,MS Contin,1,2026-12-17
+morphine,Opium,1,2026-12-17
+naproxen,Naprelan,2,2026-12-17
+naproxen,Rugby All Day Relief,1,2026-12-17
+oxycodone,Oxaydo,1,2026-12-17
+oxycodone,Roxicodone,1,2026-12-17
+oxycodone,RoxyBond,1,2026-12-17
+oxycodone,Xtampza Er,1,2026-12-17
+pregabalin,Lyrica,2,2026-12-17
+pregabalin,Lyrica CR,1,2026-12-17
+tizanidine,Zanaflex,3,2026-12-17
+tizanidine,Ontralfy,1,2026-12-17
+tramadol,ConZip,1,2026-12-17
+albuterol,Ventolin Hfa,8,2026-12-17
+albuterol,ProAir Digihaler,1,2026-12-17
+albuterol,ProAir RespiClick,1,2026-12-17
+budesonide,Pulmicort Flexhaler,4,2026-12-17
+budesonide,Uceris,2,2026-12-17
+budesonide,Eohilia,1,2026-12-17
+budesonide,Pulmicort Respules,1,2026-12-17
+budesonide,Tarpeyo,1,2026-12-17
+cetirizine,Quzyttir,2,2026-12-17
+cetirizine,Zerviate,1,2026-12-17
+diphenhydramine,Banophen,1,2026-12-17
+fluticasone,Flovent Diskus,2,2026-12-17
+fluticasone,Xhance,2,2026-12-17
+fluticasone,Arnuity Ellipta,1,2026-12-17
+fluticasone,Flovent Hfa,1,2026-12-17
+levocetirizine,Xyzal,1,2026-12-17
+montelukast,Singulair,1,2026-12-17
+lidocaine,Accucaine,2,2026-12-17
+lidocaine,Bondlido,2,2026-12-17
+phentermine,Lomaira,2,2026-12-17
+doxepin,Prudoxin,1,2026-12-17
+doxepin,Silenor,1,2026-12-17
+doxepin,Zonalon,1,2026-12-17
+epinephrine,Auvi-Q,6,2026-12-17
+epinephrine,Adrenalin,5,2026-12-17
+epinephrine,Neffy,3,2026-12-17
+epinephrine,Epipen,2,2026-12-17
+epinephrine,Adrenalin Vials,1,2026-12-17
+promethazine,Phenergan,2,2026-12-17
+lacosamide,Motpoly Xr,1,2026-12-17
+lacosamide,Vimpat,1,2026-12-17
+phenobarbital,Sezaby,1,2026-12-17
+ofloxacin,Ocuflox,1,2026-12-17
+vancomycin,Tyzavan,1,2026-12-17
+eszopiclone,Lunesta,1,2026-12-17
+mesalamine,Apriso,1,2026-12-17
+mesalamine,Canasa,1,2026-12-17
+mesalamine,Lialda,1,2026-12-17
+mesalamine,Pentasa,1,2026-12-17
+mesalamine,Rowasa,1,2026-12-17
+minocycline,Amzeeq,1,2026-12-17
+minocycline,Arestin,1,2026-12-17
+minocycline,Emrosi,1,2026-12-17
+minocycline,Zilxi,1,2026-12-17
+phenylephrine,Biorphen,1,2026-12-17
+phenylephrine,Immphentiv,1,2026-12-17
+moxifloxacin,Vigamox,1,2026-12-17
+mycophenolate,Myhibbin,1,2026-12-17
+sevelamer,Renvela,1,2026-12-17
+tranexamic acid,Cyklokapron,1,2026-12-17
+buprenorphine,Belbuca,1,2026-12-17
+buprenorphine,Brixadi,1,2026-12-17
+buprenorphine,Butrans,1,2026-12-17
+buprenorphine,Sublocade,1,2026-12-17
+carisoprodol,Soma,1,2026-12-17
+tretinoin,Altreno,1,2026-12-17
+tretinoin,Atralin,1,2026-12-17
+tretinoin,Renova,1,2026-12-17
+tretinoin,Retin-A,1,2026-12-17
+tretinoin,Retin-A MICRO,1,2026-12-17
+daptomycin,Dapzura Rt,1,2026-12-17
+bupivacaine,Sensorcaine,2,2026-12-17
+bupivacaine,Sensorcaine MPF,2,2026-12-17
+bupivacaine,Exparel,1,2026-12-17
+bupivacaine,Marcaine Spinal,1,2026-12-17
+nabumetone,Relafen Ds,1,2026-12-17
+guanfacine,Intuniv,1,2026-12-17
+tacrolimus,Astagraf Xl,1,2026-12-17
+tacrolimus,Envarsus XR,1,2026-12-17
+tacrolimus,Prograf,1,2026-12-17
+hyoscyamine,Hyosyne,4,2026-12-17
+hyoscyamine,Oscimin,2,2026-12-17
+hyoscyamine,Digenyx,1,2026-12-17
+hyoscyamine,Levbid,1,2026-12-17
+hyoscyamine,Levsin,1,2026-12-17
+voriconazole,Vfend,3,2026-12-17
+dexmethylphenidate,Focalin XR,2,2026-12-17
+dexmethylphenidate,Focalin,1,2026-12-17
+anastrozole,Arimidex,1,2026-12-17
+desmopressin,Ddavp,2,2026-12-17
+desmopressin,Stimate,1,2026-12-17
+ramelteon,Rozerem,1,2026-12-17
+dexmedetomidine,Precedex,3,2026-12-17
+dexmedetomidine,Igalmi,1,2026-12-17
+varenicline,Chantix,4,2026-12-17
+varenicline,Tyrvaya,1,2026-12-17
+pirfenidone,Esbriet,2,2026-12-17
+rabeprazole,Aciphex,1,2026-12-17
+ephedrine,Akovaz,1,2026-12-17
+ephedrine,Emerphed,1,2026-12-17
+ephedrine,Emerphed PFS,1,2026-12-17
+midazolam,Nayzilam,1,2026-12-17
+erythromycin,Ery,3,2026-12-17
+erythromycin,E.E.S,1,2026-12-17
+erythromycin,Ery-Tab,1,2026-12-17
+erythromycin,Ery-Ped,1,2026-12-17
+methadone,Diskets,1,2026-12-17
+modafinil,Provigil,3,2026-12-17
+nicardipine,Cardene Iv,3,2026-12-17
+ursodiol,Ursolign,1,2026-12-17
+ursodiol,Urso Forte,1,2026-12-17
+naloxone,Narcan,2,2026-12-17
+naloxone,Kloxxado,1,2026-12-17
+naloxone,Rextovy,1,2026-12-17
+naloxone,Rezenopy,1,2026-12-17
+naloxone,Zimhi,1,2026-12-17
+succinylcholine,Anectine,3,2026-12-17
+succinylcholine,Quelicin,1,2026-12-17
+zoledronic acid,Reclast,1,2026-12-17
+amantadine,Gocovri,2,2026-12-17
+posaconazole,Noxafil,1,2026-12-17
+abiraterone,Abirtega,1,2026-12-17
+abiraterone,Yonsa,1,2026-12-17
+abiraterone,Zytiga,1,2026-12-17
+cyclophosphamide,Frindovyx,1,2026-12-17
+docetaxel,Beizray,2,2026-12-17
+docetaxel,Docivyx,1,2026-12-17
+hydromorphone,Dilaudid,2,2026-12-17
+neostigmine,Bloxiverz,1,2026-12-17
+tofacitinib,Xeljanz,2,2026-12-17
+tofacitinib,Xeljanz Xr,2,2026-12-17
+fluorouracil,Efudex,1,2026-12-17
+fluorouracil,Favlyxa,1,2026-12-17
+fluorouracil,Tolak,1,2026-12-17
+norepinephrine,Levophed,2,2026-12-17
+triamcinolone,Triesence,2,2026-12-17
+triamcinolone,Kourzeq,1,2026-12-17
+triamcinolone,Oralone,1,2026-12-17
+triamcinolone,Triderm,1,2026-12-17
+deferasirox,Exjade,1,2026-12-17
+deferasirox,Jadenu,1,2026-12-17
+enoxaparin,Lovenox,3,2026-12-17
+icosapent ethyl,Vascepa,3,2026-12-17
+paliperidone,Invega,1,2026-12-17
+paliperidone,Invega Hafyera,1,2026-12-17
+paliperidone,Invega Sustenna,1,2026-12-17
+paliperidone,Invega Trinza,1,2026-12-17
+bortezomib,Boruzu,1,2026-12-17
+bortezomib,Velcade,1,2026-12-17
+doxorubicin,Doxil,2,2026-12-17
+doxorubicin,Oxderys,1,2026-12-17
+mometasone,Asmanex,1,2026-12-17
+mometasone,Asmanex Hfa,1,2026-12-17
+mometasone,Sinuva,1,2026-12-17
+pemetrexed,Pemfexy,2,2026-12-17
+pemetrexed,Axtle,1,2026-12-17
+pemetrexed,Pemrydi Rtu,1,2026-12-17
+valganciclovir,Valcyte,1,2026-12-17
+felodipine,Felopdipine,2,2026-12-17
+fosaprepitant,Focinvez,2,2026-12-17
+fosaprepitant,Navitrux,1,2026-12-17
+lisdexamfetamine,Arynta,1,2026-12-17
+lisdexamfetamine,Vyvanse,1,2026-12-17
+ropivacaine,Naropin,5,2026-12-17
+cinacalcet,Sensipar,1,2026-12-17
+ergocalciferol,Vitamin D,10,2026-12-17
+sirolimus,Fyarro,1,2026-12-17
+sirolimus,Hyftor,1,2026-12-17
+dapsone,Aczone,1,2026-12-17
+leflunomide,Arava,1,2026-12-17
+zolmitriptan,Zomig,1,2026-12-17
+calcitriol,Vectical,1,2026-12-17
+febuxostat,Uloric,1,2026-12-17
+fulvestrant,Cligavyx,1,2026-12-17
+fulvestrant,Faslodex,1,2026-12-17
+lubiprostone,Amitiza,2,2026-12-17
+lubiprostone,Amitza,1,2026-12-17
+sugammadex,Bridion,3,2026-12-17
+timolol,Timoptic in Ocudose,2,2026-12-17
+timolol,Betimol,1,2026-12-17
+timolol,Istalol,1,2026-12-17
+timolol,Timoptic,1,2026-12-17
+timolol,Timoptic-XE,1,2026-12-17
+vasopressin,Vasostrict,4,2026-12-17
+vigabatrin,Sabril,2,2026-12-17
+vigabatrin,Vigadrone,2,2026-12-17
+vigabatrin,Vigafyde,1,2026-12-17
+clobazam,Sympazan,1,2026-12-17
+ipratropium,Atrovent HFA,1,2026-12-17
+leucovorin,Vykoura,1,2026-12-17
+atovaquone,Mepron,1,2026-12-17
+brimonidine,Alphagan P,1,2026-12-17
+brimonidine,Mirvaso,1,2026-12-17
+ertapenem,Invanz,1,2026-12-17
+esmolol,Brevibloc,2,2026-12-17
+dantrolene,Revonto,2,2026-12-17
+lactulose,Enulose,2,2026-12-17
+lactulose,Constulose,1,2026-12-17
+lactulose,Generlac,1,2026-12-17
+lactulose,Kristalose,1,2026-12-17
+lenalidomide,Revlimid,1,2026-12-17
+liraglutide,Saxenda,2,2026-12-17
+liraglutide,Victoza,1,2026-12-17
+brivaracetam,Briviact,1,2026-12-17
+cholestyramine,Prevalite,1,2026-12-17
+cholestyramine,Questran,1,2026-12-17
+eltrombopag,Alvaiz,1,2026-12-17
+eltrombopag,Promacta,1,2026-12-17
+isotretinoin,Zenatane,2,2026-12-17
+isotretinoin,Accutane,1,2026-12-17
+isotretinoin,Absorica,1,2026-12-17
+isotretinoin,Absorica LD,1,2026-12-17
+isotretinoin,Amnesteem,1,2026-12-17
+misoprostol,Cytotec,1,2026-12-17
+rasagiline,Azilect,1,2026-12-17
+arsenic trioxide,Trisenox,1,2026-12-17
+carboprost,Hemabate,1,2026-12-17
+clomipramine,Anafranil,1,2026-12-17
+everolimus,Afinitor,1,2026-12-17
+everolimus,Afinitor Disperz,1,2026-12-17
+everolimus,Torpenz,1,2026-12-17
+everolimus,Yulithira,1,2026-12-17
+everolimus,Zortress,1,2026-12-17
+fingolimod,Gilenya,1,2026-12-17
+fingolimod,Tascenso Odt,1,2026-12-17
+lamivudine,Epivir,1,2026-12-17
+roflumilast,Zoryve,2,2026-12-17
+roflumilast,Daliresp,1,2026-12-17
+tobramycin,Bethkis,1,2026-12-17
+tobramycin,Kitabis Pak,1,2026-12-17
+tobramycin,Tobi,1,2026-12-17
+tobramycin,TOBI Podhaler,1,2026-12-17
+tobramycin,Tobrex,1,2026-12-17
+alfuzosin,Uroxatral,1,2026-12-17
+azathioprine,Imuran,2,2026-12-17
+azathioprine,Azasan,1,2026-12-17
+capecitabine,Xeloda,1,2026-12-17
+dasatinib,Phyrago,1,2026-12-17
+dasatinib,Sprycel,1,2026-12-17
+dexlansoprazole,Dexilant,1,2026-12-17
+dextroamphetamine,Dexedrine Spansule,1,2026-12-17
+dextroamphetamine,Procentra,1,2026-12-17
+dextroamphetamine,Xelstrym,1,2026-12-17
+dextroamphetamine,Zenzedi,1,2026-12-17
+hydroxyurea,Droxia,2,2026-12-17
+hydroxyurea,Hydrea,2,2026-12-17
+hydroxyurea,Siklos,1,2026-12-17
+hydroxyurea,Xromi,1,2026-12-17
+letrozole,Femara,1,2026-12-17
+paclitaxel,Abraxane,1,2026-12-17
+palonosetron,Posfrea,1,2026-12-17
+phenazopyridine,Pyridium,1,2026-12-17
+zonisamide,Zonegran,1,2026-12-17
+amphetamine,Adzenys XR-ODT,1,2026-12-17
+amphetamine,Dyanavel Xr,1,2026-12-17
+amphetamine,Evekeo,1,2026-12-17
+deflazacort,Jaythari,2,2026-12-17
+deflazacort,Kymbee,2,2026-12-17
+deflazacort,Emflaza,1,2026-12-17
+deflazacort,Pyquvi,1,2026-12-17
+eribulin,Halaven,2,2026-12-17
+imatinib,Gleevec,1,2026-12-17
+imatinib,Imkeldi,1,2026-12-17
+leuprolide,Camcevi,1,2026-12-17
+leuprolide,Camcevi Etm,1,2026-12-17
+leuprolide,Fensolvi,1,2026-12-17
+leuprolide,Vabrinty,1,2026-12-17
+levalbuterol,Xopenex Hfa,1,2026-12-17
+mirabegron,Myrbetriq,1,2026-12-17
+octreotide,Mycapssa,2,2026-12-17
+octreotide,BYNFEZIA Pen,1,2026-12-17
+octreotide,Sandostatin,1,2026-12-17
+paricalcitol,Zemplar,2,2026-12-17
+propofol,Diprivan,5,2026-12-17
+rufinamide,Banzel,1,2026-12-17
+sapropterin,Javygtor,3,2026-12-17
+sapropterin,Kuvan,1,2026-12-17
+sapropterin,Zelvysia,1,2026-12-17
+tazarotene,Arazlo,1,2026-12-17
+tazarotene,Fabior,1,2026-12-17
+tazarotene,Tazorac,1,2026-12-17
+tazarotene,Trilitas,1,2026-12-17
+tolterodine,Detrol,1,2026-12-17
+abacavir,Ziagen,1,2026-12-17
+armodafinil,Nuvigil,3,2026-12-17
+insulin aspart,Fiasp,1,2026-12-17
+insulin aspart,Merilog,1,2026-12-17
+irinotecan,Camptosar,1,2026-12-17
+irinotecan,Onivyde,1,2026-12-17
+macitentan,Opsumit,1,2026-12-17
+scopolamine,Transderm Scop,1,2026-12-17
+sodium polystyrene sulfonate,Kionex,1,2026-12-17
+teriflunomide,Aubagio,1,2026-12-17
+calcitonin salmon,Miacalcin,3,2026-12-17
+darunavir,Prezista,1,2026-12-17
+droxidopa,Northera,1,2026-12-17
+entecavir,Baraclude,1,2026-12-17
+formoterol,Perforomist,1,2026-12-17
+loxapine,Adasuve,1,2026-12-17
+niacin,Niacor,1,2026-12-17
+regadenoson,Lexiscan,1,2026-12-17
+ambrisentan,Letairis,1,2026-12-17
+bendamustine,Vivimusta,3,2026-12-17
+bendamustine,Belrapzo,1,2026-12-17
+bendamustine,Bendeka,1,2026-12-17
+bendamustine,Gobarden,1,2026-12-17
+bendamustine,Treanda,1,2026-12-17
+desloratadine,Clarinex,1,2026-12-17
+dihydroergotamine,Atzumi,1,2026-12-17
+dihydroergotamine,Brekiya,1,2026-12-17
+dihydroergotamine,Trudhesa,1,2026-12-17
+econazole,Ecoza,1,2026-12-17
+ketamine,Ketalar,1,2026-12-17
+melphalan,Evomela,1,2026-12-17
+melphalan,Ivra,1,2026-12-17
+nelarabine,Arranon,1,2026-12-17
+sulfasalazine,Azulfidine,1,2026-12-17
+sulfasalazine,Azulfidine EN-tabs,1,2026-12-17
+vilazodone,Viibryd,1,2026-12-17
+cyclosporine,Restasis,2,2026-12-17
+cyclosporine,Verkazia,2,2026-12-17
+cyclosporine,Cequa,1,2026-12-17
+cyclosporine,Gengraf,1,2026-12-17
+cyclosporine,Neoral,1,2026-12-17
+glucagon,Baqsimi,2,2026-12-17
+glucagon,Gvoke Kit,1,2026-12-17
+glucagon,Gvoke VialDx,1,2026-12-17
+levocarnitine,Carnitor,2,2026-12-17
+levocarnitine,Carnitor SF,1,2026-12-17
+mepivacaine,Polocaine,3,2026-12-17
+mepivacaine,Carbocaine,1,2026-12-17
+mepivacaine,Polocaine-MPF,1,2026-12-17
+methylergonovine,Methergine,1,2026-12-17
+risedronate,Actonel,1,2026-12-17
+risedronate,Atelvia,1,2026-12-17
+selegiline,Emsam,1,2026-12-17
+selegiline,Zelapar,1,2026-12-17
+sevoflurane,Ultane,2,2026-12-17
+sevoflurane,Sojourn,1,2026-12-17
+tetrabenazine,Xenazine,1,2026-12-17
+tolvaptan,Jynarque,1,2026-12-17
+tolvaptan,Samsca,1,2026-12-17
+carboplatin,Kyxata,1,2026-12-17
+dalfampridine,Ampyra,2,2026-12-17
+exemestane,Aromasin,1,2026-12-17
+fesoterodine,Toviaz,1,2026-12-17
+insulin lispro,Admelog,2,2026-12-17
+insulin lispro,Humalog,2,2026-12-17
+insulin lispro,Lyumjev,2,2026-12-17
+insulin lispro,LYUMJEV Junior KwikPen,1,2026-12-17
+insulin lispro,LYUMJEV KwikPen,1,2026-12-17
+ivabradine,Corlanor,1,2026-12-17
+maraviroc,Selzentry,2,2026-12-17
+mesna,Mesnex,4,2026-12-17
+methylene blue,Provayblue,1,2026-12-17
+nintedanib,Ofev,1,2026-12-17
+norethindrone,Errin,2,2026-12-17
+norethindrone,Affodel,1,2026-12-17
+norethindrone,Camila,1,2026-12-17
+norethindrone,Emzahh,1,2026-12-17
+norethindrone,Gallifrey,1,2026-12-17
+pilocarpine,Qlosi,1,2026-12-17
+pilocarpine,Salagen,1,2026-12-17
+sodium nitroprusside,Nipride Rtu,1,2026-12-17
+thiotepa,Tepadina,1,2026-12-17
+bexarotene,Targretin,2,2026-12-17
+bicalutamide,Casodex,1,2026-12-17
+cevimeline,Evoxac,1,2026-12-17
+eslicarbazepine,Aptiom,1,2026-12-17
+fosphenytoin,Cerebyx,2,2026-12-17
+itraconazole,Tolsura,1,2026-12-17
+nitisinone,Harliku,1,2026-12-17
+nitisinone,Nityr,1,2026-12-17
+nitisinone,Orfadin,1,2026-12-17
+oxaprozin,Coxanto,1,2026-12-17
+prasugrel,Effient,1,2026-12-17
+busulfan,Myleran,1,2026-12-17
+carbinoxamine,Carbzah,1,2026-12-17
+carbinoxamine,Karbinal ER,1,2026-12-17
+carbinoxamine,RyVent,1,2026-12-17
+cisplatin,Axycis,1,2026-12-17
+dofetilide,Tikosyn,1,2026-12-17
+eletriptan,Relpax,1,2026-12-17
+ethosuximide,Zarontin,2,2026-12-17
+fosfomycin,Contepo,1,2026-12-17
+ganirelix,Fyremadel,1,2026-12-17
+insulin glargine,Lantus,2,2026-12-17
+insulin glargine,Lantus Solostar,2,2026-12-17
+insulin glargine,Toujeo,2,2026-12-17
+insulin glargine,TOUJEO Max,2,2026-12-17
+insulin glargine,BASAGLAR KwikPen,1,2026-12-17
+nilotinib,Cavhanza,1,2026-12-17
+nilotinib,Danziten,1,2026-12-17
+nilotinib,Tasigna,1,2026-12-17
+penicillin g,Pfizerpen,3,2026-12-17
+penicillin g,Bicillin L-A,2,2026-12-17
+penicillin g,Lentocilin,1,2026-12-17
+pitavastatin,Zypitamag,2,2026-12-17
+pitavastatin,Livalo,1,2026-12-17
+sunitinib,Sutent,1,2026-12-17
+treprostinil,Orenitram,1,2026-12-17
+treprostinil,Tyvaso,1,2026-12-17
+treprostinil,Tyvaso DPI,1,2026-12-17
+treprostinil,Yutrepia,1,2026-12-17
+acetylcysteine,Acetadote,1,2026-12-17
+aprepitant,Aponvie,1,2026-12-17
+aprepitant,Cinvanti,1,2026-12-17
+dronabinol,Syndros,2,2026-12-17
+dronabinol,Marinol,1,2026-12-17
+ethacrynic acid,Edecrin,1,2026-12-17
+glycerol phenylbutyrate,Ravicti,1,2026-12-17
+hydroquinone,Olivia Quido Blemish Eraser,1,2026-12-17
+icatibant,Firazyr,1,2026-12-17
+icatibant,Sajazir,1,2026-12-17
+isoflurane,Terrell,2,2026-12-17
+isoflurane,Forane,1,2026-12-17
+pentoxifylline,Trental,1,2026-12-17
+perampanel,Fycompa,2,2026-12-17
+ritonavir,Norvir,1,2026-12-17
+sorafenib,Nexavar,1,2026-12-17
+tapentadol,Nucynta,1,2026-12-17
+tapentadol,Nucynta ER,1,2026-12-17
+teriparatide,Bonsity,1,2026-12-17
+teriparatide,Forteo,1,2026-12-17
+tinidazole,Tindazole,2,2026-12-17
+tinidazole,Tindamax,1,2026-12-17
+tirzepatide,Mounjaro,6,2026-12-17
+tirzepatide,Mounjaro KwikPen,1,2026-12-17
+tirzepatide,Zepbound,1,2026-12-17
+tirzepatide,Zepbound KwikPen,1,2026-12-17
+amphotericin b,AmBisome,1,2026-12-17
+bromocriptine,Cycloset,1,2026-12-17
+caspofungin,Cancidas,1,2026-12-17
+cladribine,Mavenclad,1,2026-12-17
+deferiprone,Ferriprox,2,2026-12-17
+desflurane,Suprane,2,2026-12-17
+dulaglutide,Trulicity,4,2026-12-17
+etravirine,Intelence,1,2026-12-17
+fidaxomicin,Dificid,1,2026-12-17
+flucytosine,Ancobon,1,2026-12-17
+fluvastatin,Lescol XL,1,2026-12-17
+fondaparinux,Arixtra,1,2026-12-17
+ganciclovir,Zirgan,1,2026-12-17
+granisetron,Sancuso,1,2026-12-17
+granisetron,Sustol,1,2026-12-17
+lanthanum,Fosrenol,1,2026-12-17
+mannitol,Osmitrol,1,2026-12-17
+raltegravir,Isentress,4,2026-12-17
+tigecycline,Tygacil,2,2026-12-17
+tiopronin,Thiola,1,2026-12-17
+tiopronin,Thiola EC,1,2026-12-17
+tiopronin,Venxxiva,1,2026-12-17
+alosetron,Lotronex,2,2026-12-17
+alprostadil,Prostin Vr Pediatric,2,2026-12-17
+alprostadil,Caverject,1,2026-12-17
+alprostadil,Caverject Impulse,1,2026-12-17
+alprostadil,Edex,1,2026-12-17
+axitinib,Inlyta,2,2026-12-17
+bosentan,Tracleer,1,2026-12-17
+brinzolamide,Azopt,1,2026-12-17
+ceftazidime,Tazicef,2,2026-12-17
+deferoxamine,Desferal,2,2026-12-17
+gadoterate,Clariscan,2,2026-12-17
+gadoterate,Dotarem,2,2026-12-17
+ifosfamide,Ifex,1,2026-12-17
+insulin degludec,Tresiba,2,2026-12-17
+iron sucrose,Venofer,3,2026-12-17
+miglustat,Opfolda,1,2026-12-17
+miglustat,Yargesa,1,2026-12-17
+miglustat,Zavesca,1,2026-12-17
+milnacipran,Savella,2,2026-12-17
+pazopanib,Votrient,1,2026-12-17
+pyrimethamine,Daraprim,2,2026-12-17
+riluzole,Teglutik,3,2026-12-17
+riluzole,Tiglutik,2,2026-12-17
+sodium oxybate,Lumryz,1,2026-12-17
+sodium oxybate,Xyrem,1,2026-12-17
+somatropin,Norditropin,1,2026-12-17
+somatropin,Omnitrope,1,2026-12-17
+sulfacetamide,OVACE Plus,2,2026-12-17
+sulfacetamide,Klaron,1,2026-12-17
+tropicamide,Mydriacyl,1,2026-12-17
+zidovudine,Retrovir,1,2026-12-17
+adapalene,Differin,1,2026-12-17
+brexpiprazole,Rexulti,4,2026-12-17
+canagliflozin,Invokana,5,2026-12-17
+chlorothiazide,Diuril,1,2026-12-17
+desipramine,Norpramin,1,2026-12-17
+etoposide,VePesid,2,2026-12-17
+etoposide,Avopef,1,2026-12-17
+mupirocin,Pirnuo,1,2026-12-17
+oxytocin,Pitocin,4,2026-12-17
+salicylic acid,Xalix,2,2026-12-17
+salicylic acid,Keralyt,1,2026-12-17
+salicylic acid,Salycim,1,2026-12-17
+trientine,Cuvrior,1,2026-12-17
+trientine,Syprine,1,2026-12-17
+zileuton,Zyflo,1,2026-12-17

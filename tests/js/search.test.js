@@ -57,3 +57,85 @@ test("a question with only a section hint shows that section, marked as a sectio
 test("related word forms match (pregnant / pregnancy)", () => {
   assert.strictEqual(S.root("pregnant"), S.root("pregnancy"));
 });
+
+// ---- finder: condition, brand or drug name -> drugs ----
+const D = [
+  { drug: "atorvastatin", brands: ["Lipitor"], uses: "Atorvastatin is indicated to reduce the risk of myocardial infarction and as an adjunct to diet to reduce LDL-C in hyperlipidemia." },
+  { drug: "lisinopril", brands: ["Zestril", "Prinivil"], uses: "Lisinopril is indicated for the treatment of hypertension in adults and for heart failure." },
+  { drug: "losartan", brands: ["Cozaar"], uses: "Losartan is indicated for the treatment of hypertension and for diabetic nephropathy." },
+  { drug: "metformin", brands: ["Glumetza"], uses: "Metformin is indicated as an adjunct to diet and exercise to improve glycemic control in type 2 diabetes mellitus." },
+  { drug: "sertraline", brands: ["Zoloft"], uses: "Sertraline is indicated for major depressive disorder, panic disorder and obsessive-compulsive disorder." },
+];
+const names = (r) => r.map((x) => x.drug.drug);
+
+test("a brand name finds its drug and says it matched through the brand", () => {
+  const r = S.findDrugs("lipitor", D);
+  assert.deepStrictEqual(names(r), ["atorvastatin"]);
+  assert.strictEqual(r[0].kind, "brand");
+  assert.strictEqual(r[0].via, "Lipitor");
+});
+
+test("a typed prefix of a drug name finds it", () => {
+  assert.deepStrictEqual(names(S.findDrugs("lisin", D)), ["lisinopril"]);
+});
+
+test("a plain-language condition maps to the words labels use", () => {
+  const r = S.findDrugs("high blood pressure", D);
+  assert.deepStrictEqual(names(r).sort(), ["lisinopril", "losartan"]);
+  assert.ok(r.every((x) => x.kind === "use"));
+});
+
+test("a label word works without the plain-language list", () => {
+  assert.deepStrictEqual(names(S.findDrugs("depression", D)), ["sertraline"]);
+});
+
+test("a condition with no match returns nothing, not a guess", () => {
+  assert.deepStrictEqual(S.findDrugs("hair loss", D), []);
+});
+
+test("filler words do not match on their own", () => {
+  assert.deepStrictEqual(S.findDrugs("medicine for me", D), []);
+});
+
+test("one common word cannot carry a long query", () => {
+  // 'diabetes' matches metformin and losartan text, but 'kidney failure transplant' does not.
+  assert.deepStrictEqual(S.findDrugs("diabetes kidney failure transplant", D), []);
+});
+
+test("a name match ranks above a condition match", () => {
+  const r = S.findDrugs("losartan", D);
+  assert.strictEqual(r[0].drug.drug, "losartan");
+  assert.strictEqual(r[0].kind, "name");
+});
+
+test("snippet shows the part of the text around the matched word", () => {
+  const long = "x ".repeat(100) + "treats hypertension in adults " + "y ".repeat(100);
+  const s = S.snippet(long, [S.root("hypertension")], 120);
+  assert.ok(s.includes("hypertension"));
+  assert.ok(s.length <= 130);
+});
+
+test("a typed drug name does not also list drugs that only mention it", () => {
+  const withMention = D.concat([{ drug: "fondaparinux", brands: [], uses: "Fondaparinux prevents clots; it is not a substitute for warfarin." }]);
+  assert.deepStrictEqual(names(S.findDrugs("warfarin", withMention.concat([{ drug: "warfarin", brands: [], uses: "x" }]))), ["warfarin"]);
+});
+
+test("the earlier a word appears in the uses text, the higher the drug ranks", () => {
+  const two = [
+    { drug: "aaa", brands: [], uses: "Aaa is used for many things including " + "word ".repeat(60) + "migraine." },
+    { drug: "zzz", brands: [], uses: "Zzz treats migraine." },
+  ];
+  assert.deepStrictEqual(names(S.findDrugs("migraine", two)), ["zzz", "aaa"]);
+});
+
+test("two typed words must both match", () => {
+  assert.deepStrictEqual(S.findDrugs("hair hypertension", D), []);
+});
+
+test("typing diabetes finds diabetes mellitus drugs, not diabetes insipidus", () => {
+  const list = [
+    { drug: "desmopressin", brands: [], uses: "Desmopressin is indicated as antidiuretic replacement therapy in central diabetes insipidus." },
+    { drug: "metformin", brands: [], uses: "Metformin improves glycemic control in type 2 diabetes mellitus." },
+  ];
+  assert.deepStrictEqual(names(S.findDrugs("diabetes", list)), ["metformin"]);
+});

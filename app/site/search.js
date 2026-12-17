@@ -105,6 +105,134 @@
     return results.slice(0, limit);
   }
 
-  var api = { search: search, root: root6, tokens: tokens, queryTerms: queryTerms, hintedSections: hintedSections, stem: stem };
+  /* ---- Find a drug from a condition, a brand name or a drug name ----------------------------
+   * drugs: [{drug, brands: [..], uses: "start of the label's indications text"}].
+   * A name or brand that starts with what was typed ranks first. Otherwise the words are
+   * looked up in the "uses" text. Everyday phrases ("high blood pressure") are expanded to the
+   * words labels use ("hypertension") from the short list below. It is a keyword lookup, not
+   * understanding, so a drug can be missed if its label words are not in the list. */
+  var SYNONYMS = [
+    [["high blood pressure", "blood pressure", "bp"], ["hypertension"]],
+    [["cholesterol"], ["hyperlipidemia", "lipid", "ldl"]],
+    [["blood sugar", "sugar", "diabetes"], ["mellitus", "glycemic", "hyperglycemia"], true],
+    [["heart attack"], ["myocardial infarction"]],
+    [["water pill", "swelling", "fluid retention"], ["edema", "diuretic"]],
+    [["blood thinner", "blood clot", "clots"], ["anticoagulant", "thrombosis", "thromboembolism"]],
+    [["heartburn", "acid reflux", "reflux", "stomach acid"], ["reflux", "heartburn", "gerd"]],
+    [["depression", "depressed"], ["depressive", "depression"]],
+    [["seizure", "seizures", "epilepsy"], ["seizures", "epilepsy"]],
+    [["allergy", "allergies", "hay fever"], ["allergic", "rhinitis"]],
+    [["infection", "infections", "antibiotic"], ["bacterial", "infections"]],
+    [["urinary tract infection", "uti", "bladder infection"], ["urinary tract infections"]],
+    [["pain", "painkiller"], ["pain", "analgesic"]],
+    [["sleep", "cant sleep", "insomnia"], ["insomnia", "sleep"]],
+    [["cancer"], ["cancer", "carcinoma", "tumor", "malignan", "leukemia", "lymphoma"]],
+    [["hiv", "aids"], ["hiv"]],
+    [["thyroid"], ["hypothyroidism", "thyroid"]],
+    [["nausea", "vomiting", "throwing up"], ["nausea", "vomiting"]],
+    [["birth control", "contraception"], ["contraception", "contraceptive", "pregnancy"]],
+    [["muscle spasm", "muscle spasms"], ["spasticity", "muscle", "spasm"]],
+    [["irregular heartbeat", "afib", "arrhythmia"], ["arrhythmia", "atrial fibrillation"]],
+    [["adhd"], ["attention deficit", "hyperactivity"]],
+    [["anxiety", "panic"], ["anxiety", "panic"]],
+    [["asthma", "wheezing"], ["asthma", "bronchospasm"]],
+    [["arthritis", "joint pain"], ["arthritis"]],
+    [["acne"], ["acne"]],
+    [["fungus", "fungal"], ["fungal", "candidiasis"]]
+  ];
+  var FIND_STOP = new Set(("medicine medication medications drug drugs pill pills tablet tablets help helps something need needs " +
+    "feel feeling want looking find condition conditions symptom symptoms treatment treat treats treating taking prescription " +
+    "thing things best good name").split(" "));
+
+  function normName(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim(); }
+
+  // Turn a typed condition into word groups; a drug matches a group if its text has any word of the group.
+  function queryGroups(query) {
+    var q = " " + normName(query) + " ", groups = [];
+    SYNONYMS.forEach(function (entry) {
+      var hit = entry[0].filter(function (p) { return q.indexOf(" " + p + " ") >= 0; })
+        .sort(function (a, b) { return b.length - a.length; })[0];
+      if (!hit) return;
+      q = q.replace(" " + hit + " ", " ");
+      var roots = {};
+      // The phrase's own words only count when it is one word ("pain"); "blood" alone would match too much.
+      var own = hit.indexOf(" ") < 0 && !entry[2] ? tokens(hit) : [];   // entry[2]: use only the label words (so "diabetes" skips "diabetes insipidus")
+      own.concat(tokens(entry[1].join(" "))).forEach(function (r) { roots[r] = 1; });
+      groups.push(Object.keys(roots));
+    });
+    q.split(" ").forEach(function (raw) {
+      if (!raw || STOP.has(raw) || FIND_STOP.has(raw)) return;
+      var r = root6(raw);
+      if (r.length >= 2) groups.push([r]);
+    });
+    return groups;
+  }
+
+  function findDrugs(query, drugs, limit) {
+    limit = limit || 8;
+    var q = normName(query);
+    if (q.length < 2) return [];
+    var results = [], named = {};
+    drugs.forEach(function (d) {
+      var best = 0, via = null;
+      [[d.drug, "name"]].concat((d.brands || []).map(function (b) { return [b, "brand"]; })).forEach(function (nb) {
+        var n = normName(nb[0]), s = 0;
+        if (n === q) s = 1000;
+        else if (n.indexOf(q) === 0) s = 600;
+        else if (q.length >= 3 && n.split(" ").some(function (w) { return w.indexOf(q) === 0; })) s = 300;
+        if (s > best || (s === best && s && nb[1] === "name")) { best = s; via = nb; }
+      });
+      if (best) { named[d.drug] = 1; results.push({ drug: d, score: best, kind: via[1], via: via[0], terms: [] }); }
+    });
+    results.sort(function (a, b) { return b.score - a.score || (a.drug.drug < b.drug.drug ? -1 : 1); });
+
+    var groups = queryGroups(query);
+    // A typed drug or brand name is a name search; do not add drugs that merely mention it.
+    var nameHit = results.length && results[0].score >= 600;
+    if (groups.length && !nameHit) {
+      // First position of every word in the uses text: a word near the start is the main use.
+      var sets = drugs.map(function (d) { var s = {}; tokens(d.uses || "").forEach(function (t, i) { if (!(t in s)) s[t] = i; }); return s; });
+      var N = drugs.length;
+      var idf = groups.map(function (g) {
+        var df = sets.filter(function (s) { return g.some(function (r) { return r in s; }); }).length;
+        return Math.log(1 + (N - df + 0.5) / (df + 0.5));
+      });
+      var byUse = [];
+      drugs.forEach(function (d, i) {
+        if (named[d.drug]) return;
+        var score = 0, matched = [], count = 0;
+        groups.forEach(function (g, gi) {
+          var hit = g.filter(function (r) { return r in sets[i]; });
+          if (!hit.length) return;
+          var pos = Math.min.apply(null, hit.map(function (r) { return sets[i][r]; }));
+          count++; score += idf[gi] * (1 + 1 / (1 + pos / 15)); matched = matched.concat(hit);
+        });
+        // Most of the typed words must match: 1 of 1, 2 of 2, 2 of 3, 3 of 4.
+        if (!count || count < Math.ceil(0.6 * groups.length)) return;
+        byUse.push({ drug: d, score: score, kind: "use", via: null, terms: matched });
+      });
+      byUse.sort(function (a, b) { return b.score - a.score || (a.drug.drug < b.drug.drug ? -1 : 1); });
+      results = results.concat(byUse);
+    }
+    return results.slice(0, limit);
+  }
+
+  // A short piece of text around the first matched word, for showing why a drug matched.
+  function snippet(text, terms, width) {
+    width = width || 200;
+    text = String(text || "");
+    if (text.length <= width) return text;
+    var set = {}; terms.forEach(function (t) { set[t] = 1; });
+    var re = /[A-Za-z0-9]+/g, m, at = 0;
+    while ((m = re.exec(text))) { if (set[root6(m[0].toLowerCase())]) { at = m.index; break; } }
+    var start = Math.max(0, at - 60);
+    if (start > 0) { var sp = text.indexOf(" ", start); if (sp > 0 && sp < at) start = sp + 1; }
+    var end = Math.min(text.length, start + width), cut = text.lastIndexOf(" ", end);
+    if (end < text.length && cut > start) end = cut;
+    return (start > 0 ? "\u2026" : "") + text.slice(start, end) + (end < text.length ? "\u2026" : "");
+  }
+
+  var api = { search: search, root: root6, tokens: tokens, queryTerms: queryTerms, hintedSections: hintedSections, stem: stem,
+              findDrugs: findDrugs, queryGroups: queryGroups, snippet: snippet };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.LabelSearch = api;
 })(typeof self !== "undefined" ? self : this);

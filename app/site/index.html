@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ask the label</title>
-<meta name="description" content="Pick a drug, ask a question, and see the exact passages from its FDA label. No AI writes the answer. Not medical advice.">
+<title>Find a drug and read its FDA label</title>
+<meta name="description" content="Type a condition, a brand name or a drug. Find the drug, then ask a question and see the exact passages from its FDA label. No AI writes the answer. Not medical advice.">
 <style>
 :root {
   color-scheme: light;
@@ -33,6 +33,18 @@ input[type=text], input[type=search] { width: 100%; font: inherit; color: var(--
 .row input { flex: 1 1 auto; }
 button.go { font: inherit; font-weight: 600; color: #fff; background: var(--bar-ink); border: 0; border-radius: 8px; padding: 0 20px; min-height: 44px; cursor: pointer; }
 button.go:hover { background: #0b4a91; }
+.step { margin: 0 0 8px; font-size: 1.05rem; font-weight: 700; }
+.matches { display: grid; gap: 10px; margin: 0 0 20px; }
+.match { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+.match h3 { margin: 0 0 2px; font-size: 1.05rem; text-transform: capitalize; }
+.match .why { color: var(--ink-2); font-size: .88rem; margin: 0 0 6px; }
+.match .uses { margin: 0 0 8px; font-size: .95rem; }
+button.pick { font: inherit; font-size: .92rem; font-weight: 600; color: var(--bar-ink); background: #fff; border: 1px solid var(--bar); border-radius: 8px; padding: 0 14px; min-height: 40px; cursor: pointer; }
+button.pick:hover { background: #e8f1fc; }
+.chosen { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 12px; }
+.chosen strong { text-transform: capitalize; font-size: 1.15rem; }
+button.linklike { font: inherit; font-size: .9rem; color: var(--bar-ink); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+.hidden { display: none; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
 .chip { font: inherit; font-size: .88rem; color: var(--ink); background: var(--soft); border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
 .chip:hover { border-color: var(--bar); }
@@ -61,28 +73,39 @@ footer a { color: inherit; }
 <body>
 <div class="wrap">
   <nav class="nav" aria-label="Pages"><a href="index.html" aria-current="page">Ask</a> <a href="coverage.html">Coverage</a></nav>
-  <h1>Ask what an FDA drug label says</h1>
-  <p class="sub">Pick a drug and type a question. You get the exact passages from its official label that match your words. Nothing is written by an AI, so nothing is made up.</p>
+  <h1>Find a drug, then ask what its FDA label says</h1>
+  <p class="sub">Type what you know: a health condition, a brand name or a drug name. Pick the drug, then ask a question. You get the exact passages from its official label. Nothing is written by an AI, so nothing is made up.</p>
   <div class="banner"><strong>Not medical advice.</strong> This is a portfolio project. Do not use it to make decisions about medication or health. Ask a pharmacist or doctor.</div>
 
-  <form id="form" autocomplete="off">
-    <div>
-      <label for="drug">Drug</label>
-      <input id="drug" type="text" list="druglist" placeholder="Start typing, for example warfarin" required>
-      <datalist id="druglist"></datalist>
-    </div>
-    <div>
-      <label for="q">Your question</label>
+  <section id="step1" aria-labelledby="s1">
+    <p class="step" id="s1">1. Find a drug</p>
+    <form id="findform" autocomplete="off" role="search">
       <div class="row">
-        <input id="q" type="search" placeholder="For example: What is the usual starting dose?" required>
-        <button class="go" type="submit">Search label</button>
+        <input id="find" type="search" aria-label="A condition, a brand name or a drug name" placeholder="For example: high blood pressure, Lipitor, or warfarin">
+        <button class="go" type="submit">Find</button>
       </div>
-    </div>
-  </form>
+    </form>
+    <div class="chips" id="findchips" aria-label="Examples to try"></div>
+    <div id="matches" class="matches" aria-live="polite"></div>
+  </section>
+
+  <section id="step2" class="hidden" aria-labelledby="s2">
+    <p class="step" id="s2">2. Ask about your drug</p>
+    <div class="chosen"><strong id="chosen"></strong><button type="button" class="linklike" id="change">Change drug</button></div>
+    <form id="form" autocomplete="off">
+      <div>
+        <label for="q">Your question</label>
+        <div class="row">
+          <input id="q" type="search" placeholder="For example: What is the usual starting dose?" required>
+          <button class="go" type="submit">Search label</button>
+        </div>
+      </div>
+    </form>
   <div class="chips" id="chips" aria-label="Example questions"></div>
 
   <div id="out" aria-live="polite"></div>
   <div id="browse"></div>
+  </section>
 
   <ul class="limits" id="limits"></ul>
   <footer id="foot"></footer>
@@ -92,6 +115,7 @@ footer a { color: inherit; }
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
+  var FIND_EXAMPLES = ["high blood pressure", "Lipitor", "depression", "warfarin", "heartburn"];
   var EXAMPLES = ["What is the usual starting dose?", "What should I avoid taking with it?",
                   "Who should not take it?", "What is it used for?"];
   var SECTION = {
@@ -100,7 +124,7 @@ footer a { color: inherit; }
     dosage_and_administration_tables: "Dosage table", drug_interactions_tables: "Drug interactions table"
   };
   var ORDER = ["indications_and_usage", "dosage_and_administration", "contraindications", "drug_interactions"];
-  var index, current = null, cache = {};
+  var index, current = null, cache = {}, chosenEntry = null;
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
   function base(s) { return s.replace(/_tables$/, ""); }
@@ -175,7 +199,7 @@ footer a { color: inherit; }
   function run(drugName, question, pushState) {
     var out = $("out"); out.textContent = ""; $("browse").textContent = "";
     var entry = findDrug(drugName);
-    if (!entry) { out.appendChild(el("p", "status none", "I do not have that drug. Pick one from the list that appears as you type. There are " + index.drugs.length + " drugs.")); return; }
+    if (!entry) { out.appendChild(el("p", "status none", "I do not have that drug. Use the finder above. There are " + index.drugs.length + " drugs.")); return; }
     out.appendChild(el("p", "status none", "Searching the " + entry.drug + " label..."));
     load(entry.file).then(function (d) {
       current = d; out.textContent = "";
@@ -205,25 +229,71 @@ footer a { color: inherit; }
     }
   }
 
+  function choose(entry, focus) {
+    $("chosen").textContent = entry.drug;
+    $("step2").classList.remove("hidden");
+    $("out").textContent = ""; $("browse").textContent = "";
+    chosenEntry = entry;
+    if (focus) $("q").focus();
+    $("step2").scrollIntoView({ block: "start" });
+  }
+
+  function showMatches(query) {
+    var box = $("matches"); box.textContent = "";
+    var res = LabelSearch.findDrugs(query, index.drugs, 8);
+    if (!res.length) {
+      box.appendChild(el("p", "status none", "No drug found for \u201c" + query + "\u201d among the " + index.drugs.length +
+        " drugs here. Try the generic name, a brand name, or a word the label itself would use for the condition (for example \u201chypertension\u201d). Brand names come from openFDA and some are missing."));
+      return;
+    }
+    box.appendChild(el("p", "status", res.length + " drug" + (res.length > 1 ? "s" : "") + " found. Pick one to ask about it."));
+    res.forEach(function (r) {
+      var card = el("div", "match");
+      card.appendChild(el("h3", "", r.drug.drug));
+      card.appendChild(el("p", "why", r.kind === "brand" ? "Matched the brand name " + r.via + "."
+        : r.kind === "name" ? "Matched the drug name." : "Matched words in what the label says it is used for."));
+      if (r.drug.uses) {
+        var u = el("p", "uses"); u.appendChild(highlighted(LabelSearch.snippet(r.drug.uses, r.terms, 200), r.terms));
+        card.appendChild(u);
+      }
+      var b = el("button", "pick", "Ask about " + r.drug.drug); b.type = "button";
+      b.addEventListener("click", function () { choose(r.drug, true); });
+      card.appendChild(b);
+      box.appendChild(card);
+    });
+  }
+
   function init() {
+    FIND_EXAMPLES.forEach(function (t) {
+      var b = el("button", "chip", t); b.type = "button";
+      b.addEventListener("click", function () { $("find").value = t; showMatches(t); });
+      $("findchips").appendChild(b);
+    });
+    $("findform").addEventListener("submit", function (e) { e.preventDefault(); if ($("find").value.trim()) showMatches($("find").value); });
+    $("change").addEventListener("click", function () { $("step2").classList.add("hidden"); chosenEntry = null; $("find").focus(); window.scrollTo(0, 0); });
     EXAMPLES.forEach(function (t) {
       var b = el("button", "chip", t); b.type = "button";
-      b.addEventListener("click", function () { $("q").value = t; if ($("drug").value.trim()) $("form").requestSubmit(); else $("drug").focus(); });
+      b.addEventListener("click", function () { $("q").value = t; if (chosenEntry) $("form").requestSubmit(); });
       $("chips").appendChild(b);
     });
-    index.drugs.forEach(function (d) { var o = el("option"); o.value = d.drug; $("druglist").appendChild(o); });
-    $("form").addEventListener("submit", function (e) { e.preventDefault(); run($("drug").value, $("q").value, true); });
+    $("form").addEventListener("submit", function (e) { e.preventDefault(); if (chosenEntry) run(chosenEntry.drug, $("q").value, true); });
     [
+      "Finding a drug from a condition is a keyword lookup in the start of each label\u2019s \u201cindications and usage\u201d text, helped by a short list of everyday phrases (such as \u201chigh blood pressure\u201d for \u201chypertension\u201d). It can miss a drug whose label uses other words.",
+      "Brand names come from openFDA. Combination products are left out, and some brands are missing, so searching by the generic name always works.",
       "I search four label sections only: Indications and usage, Dosage and administration, Contraindications, and Drug interactions. Warnings, side effects, pregnancy and overdose are not included.",
       "It matches your words, not your meaning. A passage can be missed if the label uses different words, and a loose match can appear. Always check the full official label.",
-      index.drugs.length + " common prescription drugs, one label each (the newest single-ingredient prescription label in the snapshot). Not every drug is here."
+      index.drugs.length + " prescription drugs, one label each (the newest single-ingredient prescription label in the snapshot). Many are older generics or hospital injectables, and not every drug is here."
     ].forEach(function (t) { $("limits").appendChild(el("li", "", t)); });
     var f = $("foot");
     f.appendChild(document.createTextNode("Data: openFDA drug label API, snapshot " + index.snapshot_date + ". "));
     var a = el("a", "", "open.fda.gov"); a.href = "https://open.fda.gov/apis/drug/label/"; a.rel = "noopener noreferrer"; f.appendChild(a);
     f.appendChild(document.createTextNode(". Labels change over time, so the official label is the source of truth."));
     var p = new URLSearchParams(location.search);
-    if (p.get("drug") && p.get("q")) { $("drug").value = p.get("drug"); $("q").value = p.get("q"); run(p.get("drug"), p.get("q"), false); }
+    var linked = p.get("drug") && findDrug(p.get("drug"));
+    if (linked) {
+      $("find").value = linked.drug; choose(linked, false);
+      if (p.get("q")) { $("q").value = p.get("q"); run(linked.drug, p.get("q"), false); }
+    }
   }
 
   fetch("data/drugs.json").then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
