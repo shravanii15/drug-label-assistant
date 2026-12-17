@@ -145,7 +145,7 @@ models:
 
 seeds:
   - name: drugs
-    description: The reviewed list of 200 generic drugs (ingest/drugs.csv).
+    description: "The reviewed list of 590 generic drugs (ingest/drugs.csv), 200 human_verified and 390 rule_checked."
     columns:
       - name: generic_name
         tests: [unique, not_null]
@@ -153,7 +153,7 @@ seeds:
         tests:
           - accepted_values:
               arguments:
-                values: ['human_verified']
+                values: ['human_verified', 'rule_checked']
   - name: drug_check
     description: Result of checking each drug against openFDA (ingest/drug_check.csv).
     columns:

@@ -2,4 +2,4 @@
 select
     cast(snapshot_date as varchar) || '|' || drug || '|' || set_id as label_key,
     raw_json -> '$.contraindications' as fragment
-from {{ source('raw', 'raw_label') }}
+from {{ raw_label_by_snapshot() }} as r

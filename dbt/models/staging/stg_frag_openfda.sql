@@ -8,4 +8,4 @@ select
     version,
     effective_time,
     raw_json -> '$.openfda' as openfda
-from {{ source('raw', 'raw_label') }}
+from {{ raw_label_by_snapshot() }} as r

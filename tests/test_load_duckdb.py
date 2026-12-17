@@ -96,4 +96,4 @@ def test_latest_snapshot_picks_newest_dated_folder(tmp_path, snapshot):
 
 
 def test_memory_and_thread_caps_are_set(con):
-    assert con.execute("select current_setting('threads')").fetchone()[0] == 2
+    assert con.execute("select current_setting('threads')").fetchone()[0] == 1

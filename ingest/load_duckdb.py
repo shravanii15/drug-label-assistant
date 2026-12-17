@@ -55,8 +55,8 @@ def connect(path: Path = WAREHOUSE) -> duckdb.DuckDBPyConnection:
     path.parent.mkdir(parents=True, exist_ok=True)
     TEMP_DIR.mkdir(parents=True, exist_ok=True)
     con = duckdb.connect(str(path))
-    con.execute("set memory_limit = '2GB'")
-    con.execute("set threads = 2")
+    con.execute("set memory_limit = '1GB'")
+    con.execute("set threads = 1")
     con.execute(f"set temp_directory = '{TEMP_DIR.as_posix()}'")
     return con
 

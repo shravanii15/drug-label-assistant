@@ -11,4 +11,6 @@ healthcare_labels:
       settings:
         memory_limit: 1000MB
         threads: 1
+        preserve_insertion_order: false
+        temp_directory: ../data/tmp
 

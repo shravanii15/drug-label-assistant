@@ -12,7 +12,7 @@ A drug-label assistant that answers from FDA labels, cites its source, and refus
 
 Two static pages exist, with no framework and no server-side code.
 
-- **Ask** (`index.html`): pick one of 200 drugs, type a question, and see the best-matching passages from that drug's FDA label, with matched words highlighted and a link to the full official label on DailyMed. It is a keyword search over the label text. No AI model writes the answer, so nothing can be made up, but it also does not understand meaning: it can miss a passage that uses different words and can show a loose match. It searches four label sections only (indications, dosage, contraindications, drug interactions). Its search code has unit tests, but how often it finds the right passage has not been measured yet.
+- **Ask** (`index.html`): pick one of 590 drugs, type a question, and see the best-matching passages from that drug's FDA label, with matched words highlighted and a link to the full official label on DailyMed. It is a keyword search over the label text. No AI model writes the answer, so nothing can be made up, but it also does not understand meaning: it can miss a passage that uses different words and can show a loose match. It searches four label sections only (indications, dosage, contraindications, drug interactions). Its search code has unit tests, but how often it finds the right passage has not been measured yet.
 - **Coverage** (`coverage.html`): which label sections exist for each drug, built from the dbt tables.
 
 The assistant that writes a cited answer or refuses is built as tested code (`rag/`) but has not been run with the real model yet, and it is not on the page.
@@ -60,7 +60,7 @@ Build and test the models with dbt (run from the `dbt` folder):
 ..\.venv\Scripts\dbt test --profiles-dir .
 ```
 
-Current test counts: 74 pytest tests (all pass) and 52 dbt tests (51 pass, 1 warning). The warning is real: 2 of 986 labels have a blank drug-interactions section even though openFDA reported the field as present. Neither is the label the assistant reads.
+Current test counts: 83 pytest tests (all pass) and 52 dbt tests (48 pass, 4 warnings, 0 fail). The warnings are real: 6 of 2,915 labels have a blank section (1 contraindications, 1 dosage, 3 drug interactions, 1 indications) even though openFDA reported the field as present.
 
 A single reproduce command and a Makefile are not built yet.
 
@@ -68,11 +68,11 @@ A single reproduce command and a Makefile are not built yet.
 
 | Source | Link | Pulled | What we use |
 |---|---|---|---|
-| openFDA drug label API | https://open.fda.gov/apis/drug/label/ | 2026-12-01 | Human prescription drug labels |
+| openFDA drug label API | https://open.fda.gov/apis/drug/label/ | 2026-12-01 and 2026-12-17 | Human prescription drug labels |
 
-The current snapshot holds 986 labels for 200 generic drugs, up to 5 single-ingredient labels per drug, newest first. The raw files and their SHA-256 hashes are recorded in a manifest. No patient data is used. All data is public.
+Two snapshots are loaded: 986 labels for the first 200 drugs (2026-12-01) and 1,929 labels for 390 more (2026-12-17), 2,915 labels for 590 generic drugs in all. Each drug has up to 5 single-ingredient labels, newest first. The raw files and their SHA-256 hashes are recorded in a manifest. No patient data is used. All data is public.
 
-The drug list was drafted by a model and then reviewed by the author. Each drug records who reviewed it and when (see `ingest/drugs.csv`). Drugs that failed a label availability check are logged with the reason in `ingest/drugs_removed.csv`.
+The drug list has two review statuses, counted separately. 200 drugs are `human_verified`: drafted by a model and then reviewed by the author. 390 are `rule_checked` only: they were added automatically from openFDA's most-labelled generic names and passed rules (a single-ingredient name, at least 5 complete labels), but no person has reviewed them. They have no therapeutic area (`unclassified`), and many are hospital injectables, because the ranking is by label count, not by how well known a drug is. Each drug records who or what checked it and when (see `ingest/drugs.csv`). Drugs that failed a label availability check are logged with the reason in `ingest/drugs_removed.csv`.
 
 ## Limitations and threats to validity
 
@@ -80,8 +80,8 @@ The drug list was drafted by a model and then reviewed by the author. Each drug 
 - One assistant, one domain, one embedding model.
 - Small local models on a laptop CPU, so quality and speed are limited.
 - A small hand-labeled set is planned for checking detectors on real errors. Its size is not known yet.
-- Label tables are included as plain text, but only simply. openFDA stores tables as HTML in separate fields. They are turned into text with one line per row and cells split by " | " (74 dosage tables and 48 interaction tables among the 200 labels the assistant reads). Merged cells, footnotes and layout are not preserved, so a question whose answer depends on table layout can still be answered wrongly.
-- Six drugs have fewer than five usable labels (hydrocodone has one), because most of their prescription labels are combination products.
+- Label tables are included as plain text, but only simply. openFDA stores tables as HTML in separate fields. They are turned into text with one line per row and cells split by " | " (1,120 dosage tables and 576 interaction tables across the 2,915 labels). Merged cells, footnotes and layout are not preserved, so a question whose answer depends on table layout can still be answered wrongly.
+- 15 of the 590 drugs have fewer than five usable labels (6 human-verified, 9 rule-checked; hydrocodone has one), because most of their prescription labels are combination products or too few exist.
 - openFDA states its data is unvalidated and should not be used for medical decisions.
 
 ## Safety note
