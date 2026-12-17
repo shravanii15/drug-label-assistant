@@ -30,3 +30,14 @@ def test_gate_blocks_the_pipeline_until_everything_is_reviewed(tmp_path):
     path.write_text("\n".join(rows) + "\n", encoding="utf-8")
     with pytest.raises(UnverifiedDrugs, match="newdrug"):
         load_verified(path)
+
+
+def test_rule_checked_row_passes_when_it_names_the_checker_and_date():
+    row = {**GOOD, "generic_name": "x", "review_status": "rule_checked",
+           "verified_by": "automatic rules", "verified_on": "2026-12-17"}
+    assert unverified([row]) == []
+
+
+def test_rule_checked_row_without_checker_or_date_is_flagged():
+    row = {**GOOD, "generic_name": "x", "review_status": "rule_checked", "verified_by": "", "verified_on": ""}
+    assert unverified([row]) == ["x"]

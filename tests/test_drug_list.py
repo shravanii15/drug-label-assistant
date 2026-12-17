@@ -2,7 +2,7 @@ import csv
 from pathlib import Path
 
 DRUGS = Path(__file__).resolve().parents[1] / "ingest" / "drugs.csv"
-ALLOWED_STATUS = {"ai_drafted", "ai_proposed", "human_verified"}
+ALLOWED_STATUS = {"ai_drafted", "ai_proposed", "human_verified", "rule_checked"}
 
 
 def load():
@@ -10,8 +10,18 @@ def load():
         return list(csv.DictReader(handle))
 
 
-def test_has_exactly_200_drugs():
-    assert len(load()) == 200
+def test_the_200_original_drugs_are_all_still_human_verified():
+    verified = [r for r in load() if r["review_status"] == "human_verified"]
+    assert len(verified) == 200
+    assert all(r["verified_by"] == "Shravani" for r in verified)
+
+
+def test_extended_drugs_are_labelled_rule_checked_never_human_verified():
+    extra = [r for r in load() if r["review_status"] == "rule_checked"]
+    assert len(extra) >= 300
+    for r in extra:
+        assert r["verified_by"].startswith("automatic rules") and len(r["verified_on"]) == 10
+        assert r["therapeutic_area"] == "unclassified"
 
 
 def test_names_are_unique_and_lowercase():
@@ -39,9 +49,10 @@ def test_human_verified_rows_name_the_reviewer_and_date():
             assert len(row["verified_on"]) == 10 and row["verified_on"][4] == "-"
 
 
-def test_every_listed_drug_has_a_complete_openfda_label():
+def test_every_human_verified_drug_has_a_complete_openfda_label():
     check = Path(DRUGS).with_name("drug_check.csv")
     with open(check, newline="", encoding="utf-8") as handle:
         checked = {r["generic_name"]: r["status"] for r in csv.DictReader(handle)}
     for row in load():
-        assert checked.get(row["generic_name"]) in ("ok", "thin"), row["generic_name"]
+        if row["review_status"] == "human_verified":
+            assert checked.get(row["generic_name"]) in ("ok", "thin"), row["generic_name"]

@@ -94,10 +94,25 @@ def run(client: FdaClient, names: list[str], snapshot_date: str, raw_dir: Path =
     return fetched
 
 
+def names_in_earlier_snapshots(snapshot_date: str, raw_dir: Path = RAW_DIR) -> set[str]:
+    """Drugs already pulled in any snapshot older than `snapshot_date`."""
+    seen: set[str] = set()
+    for manifest_path in raw_dir.glob("*/manifest.json"):
+        if manifest_path.parent.name < snapshot_date:
+            seen |= set(json.loads(manifest_path.read_text(encoding="utf-8"))["drugs"])
+    return seen
+
+
 if __name__ == "__main__":
+    import sys
+
     names = load_verified()  # stops here if any drug is not human-verified
     headroom = require_headroom(ROOT, min_ram_gb=0.3, min_disk_gb=2.0)
     print(f"RAM available {headroom.available_ram_gb:.2f} GB, disk free {headroom.free_disk_gb:.1f} GB")
     today = dt.date.today().isoformat()
+    if "--only-new" in sys.argv:  # skip drugs that an earlier snapshot already has
+        have = names_in_earlier_snapshots(today)
+        names = [n for n in names if n not in have]
+        print(f"only new drugs: {len(names)} to pull, {len(have)} already in earlier snapshots")
     count = run(FdaClient(load_api_key()), names, today)
     print(f"done: {count} drugs fetched into {RAW_DIR / today}")

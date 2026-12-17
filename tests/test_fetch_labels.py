@@ -101,3 +101,13 @@ def test_run_refetches_a_file_that_was_corrupted(tmp_path):
 
 def test_main_path_uses_the_verification_gate():
     assert fetch_labels.load_verified.__module__ == "ingest.drug_list"
+
+
+def test_only_new_skips_drugs_in_earlier_snapshots(tmp_path):
+    import json
+    from ingest.fetch_labels import names_in_earlier_snapshots
+    for date, drugs in (("2026-12-01", ["a", "b"]), ("2026-12-17", ["c"])):
+        d = tmp_path / date
+        d.mkdir()
+        (d / "manifest.json").write_text(json.dumps({"drugs": {n: {} for n in drugs}}))
+    assert names_in_earlier_snapshots("2026-12-17", tmp_path) == {"a", "b"}
