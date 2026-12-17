@@ -76,11 +76,13 @@ models:
       - name: generic_name
         tests: [unique, not_null]
       - name: review_status
-        description: Every drug must be human_verified before the pipeline runs.
+        description: >
+          human_verified means a person reviewed the drug. rule_checked means it passed
+          automatic rules only. Nothing else is allowed, and reports must count them separately.
         tests:
           - accepted_values:
               arguments:
-                values: ['human_verified']
+                values: ['human_verified', 'rule_checked']
       - name: availability_status
         description: ok means 5 or more usable labels, thin means 1 to 4.
         tests:

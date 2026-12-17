@@ -26,30 +26,37 @@ SECTION_LABELS = {
 }
 
 
+CURRENT = """(select s.* from staging.stg_label s
+              join (select drug, max(snapshot_date) as d from staging.stg_label group by drug) m
+                on s.drug = m.drug and s.snapshot_date = m.d
+              where s.drug in (select generic_name from marts.dim_drug))"""
+CURRENT_SECTION = """(select l.* from marts.label_section l
+                      join (select drug, max(snapshot_date) as d from staging.stg_label group by drug) m
+                        on l.drug = m.drug and l.snapshot_date = m.d)"""
+
+
 def export(con: duckdb.DuckDBPyConnection) -> dict:
-    snapshot = con.execute("select max(snapshot_date) from staging.stg_label").fetchone()[0]
-    label_count = con.execute(
-        "select count(*) from staging.stg_label where snapshot_date = ?", [snapshot]
-    ).fetchone()[0]
+    """Counts use each listed drug's newest labels (drugs were pulled in more than one snapshot)."""
+    dates = [r[0].isoformat() for r in con.execute(
+        "select distinct snapshot_date from staging.stg_label order by 1").fetchall()]
+    label_count = con.execute(f"select count(*) from {CURRENT}").fetchone()[0]
     blank = con.execute(
-        """select count(*) from staging.stg_label where snapshot_date = ? and (
+        f"""select count(*) from {CURRENT} where
                indications_and_usage is null or dosage_and_administration is null
-               or contraindications is null or drug_interactions is null)""",
-        [snapshot],
-    ).fetchone()[0]
+               or contraindications is null or drug_interactions is null""").fetchone()[0]
 
     sections = []
     for name, label in SECTION_LABELS.items():
         row = con.execute(
-            """select count(*), cast(median(char_count) as integer), max(char_count)
-               from marts.label_section where snapshot_date = ? and section_name = ?""",
-            [snapshot, name],
+            f"""select count(*), cast(median(char_count) as integer), max(char_count)
+               from {CURRENT_SECTION} where section_name = ?""",
+            [name],
         ).fetchone()
         sections.append({"name": name, "label": label, "labels_with_section": row[0],
                          "median_chars": row[1], "max_chars": row[2]})
 
     rows = con.execute(
-        """
+        f"""
         select d.generic_name, d.therapeutic_area, d.availability_status,
                coalesce(l.labels, 0), coalesce(l.ind, 0), coalesce(l.dos, 0),
                coalesce(l.con, 0), coalesce(l.inter, 0),
@@ -59,12 +66,11 @@ def export(con: duckdb.DuckDBPyConnection) -> dict:
             select drug, count(*) labels, count(indications_and_usage) ind,
                    count(dosage_and_administration) dos, count(contraindications) con,
                    count(drug_interactions) inter
-            from staging.stg_label where snapshot_date = ? group by drug
+            from {CURRENT} cur group by drug
         ) l on d.generic_name = l.drug
         left join marts.canonical_label c on c.drug = d.generic_name
         order by d.therapeutic_area, d.generic_name
         """,
-        [snapshot],
     ).fetchall()
     drugs = [
         {
@@ -80,7 +86,8 @@ def export(con: duckdb.DuckDBPyConnection) -> dict:
         status_counts[d["status"]] = status_counts.get(d["status"], 0) + 1
 
     return {
-        "snapshot_date": snapshot.isoformat(),
+        "snapshot_date": dates[-1],
+        "snapshot_dates": dates,
         "exported_on": dt.date.today().isoformat(),
         "source": {"name": "openFDA drug label API", "url": "https://open.fda.gov/apis/drug/label/"},
         "drug_count": len(drugs),
@@ -99,4 +106,4 @@ if __name__ == "__main__":
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"wrote {OUT} ({OUT.stat().st_size / 1000:.1f} KB): "
-          f"{data['drug_count']} drugs, {data['label_count']} labels, snapshot {data['snapshot_date']}")
+          f"{data['drug_count']} drugs, {data['label_count']} labels, snapshots {', '.join(data['snapshot_dates'])}")

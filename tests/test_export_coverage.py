@@ -18,13 +18,14 @@ def con():
         (d, "aspirinlike", "i", "d", "c", "x"),
         (d, "aspirinlike", "i", "d", "c", None),   # one blank section
         (d, "warfarinlike", "i", "d", "c", "x"),
-        (dt.date(2026, 11, 1), "old", "i", "d", "c", "x"),  # older snapshot, must be ignored
+        (dt.date(2026, 11, 1), "aspirinlike", "i", "d", "c", "x"),  # older snapshot of the same drug: ignored
+        (dt.date(2026, 11, 1), "notlisted", "i", "d", "c", "x"),    # drug not in the list: ignored
     ])
-    c.execute("""create table marts.label_section (snapshot_date date, section_name varchar, char_count integer)""")
-    c.executemany("insert into marts.label_section values (?,?,?)", [
-        (d, "indications_and_usage", 100), (d, "indications_and_usage", 300),
-        (d, "dosage_and_administration", 1000),
-        (d, "contraindications", 50), (d, "drug_interactions", 70),
+    c.execute("""create table marts.label_section (snapshot_date date, drug varchar, section_name varchar, char_count integer)""")
+    c.executemany("insert into marts.label_section values (?,?,?,?)", [
+        (d, "aspirinlike", "indications_and_usage", 100), (d, "aspirinlike", "indications_and_usage", 300),
+        (d, "aspirinlike", "dosage_and_administration", 1000),
+        (d, "aspirinlike", "contraindications", 50), (d, "aspirinlike", "drug_interactions", 70),
     ])
     c.execute("""create table marts.dim_drug (generic_name varchar, therapeutic_area varchar,
         availability_status varchar)""")
@@ -39,7 +40,8 @@ def con():
 def test_counts_use_only_the_latest_snapshot(con):
     data = export(con)
     assert data["snapshot_date"] == "2026-12-01"
-    assert data["label_count"] == 3          # the older snapshot's row is ignored
+    assert data["snapshot_dates"] == ["2026-11-01", "2026-12-01"]
+    assert data["label_count"] == 3          # older copies and unlisted drugs are ignored
     assert data["drug_count"] == 2
 
 
@@ -61,3 +63,11 @@ def test_section_lengths_and_status_counts(con):
     assert ind["median_chars"] == 200 and ind["max_chars"] == 300
     assert data["status_counts"] == {"ok": 1, "thin": 1}
     assert data["areas"] == ["cardiovascular", "pain"]
+
+
+def test_a_drug_only_in_an_older_snapshot_is_still_counted(con):
+    con.execute("insert into marts.dim_drug values ('oldonly', 'other', 'ok')")
+    con.execute("insert into staging.stg_label values (date '2026-11-01', 'oldonly', 'i','d','c','x')")
+    drugs = {d["drug"]: d for d in export(con)["drugs"]}
+    assert drugs["oldonly"]["labels"] == 1
+    assert export(con)["label_count"] == 4
