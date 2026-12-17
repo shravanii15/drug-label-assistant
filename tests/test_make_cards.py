@@ -1,0 +1,110 @@
+import json
+
+import duckdb
+
+from rag import make_cards as M
+
+
+def make_con():
+    c = duckdb.connect()
+    c.execute("create schema rag; create schema marts;")
+    c.execute("create table marts.dim_drug (generic_name varchar, review_status varchar)")
+    c.execute("create table rag.chunk (chunk_id varchar, drug varchar, section_name varchar, text varchar, set_id varchar)")
+    c.execute("create table rag.chunk_embedding (chunk_id varchar, model varchar, embedding float[])")
+    c.executemany("insert into marts.dim_drug values (?,?)",
+                  [("warfarin", "human_verified"), ("zzz-rule", "rule_checked"), ("aspirin", "human_verified")])
+    rows = [
+        ("w1", "warfarin", "dosage_and_administration", "The usual starting dose is 5 mg daily.", "s1", [1.0, 0.0]),
+        ("w2", "warfarin", "contraindications", "Do not use in pregnancy.", "s1", [0.0, 1.0]),
+        ("w3", "warfarin", "indications_and_usage", "Warfarin prevents blood clots.", "s1", [1.0, 1.0]),
+        ("a1", "aspirin", "indications_and_usage", "Aspirin reduces pain.", "s2", [1.0, 1.0]),
+    ]
+    for cid, d, sec, text, sid, vec in rows:
+        c.execute("insert into rag.chunk values (?,?,?,?,?)", [cid, d, sec, text, sid])
+        c.execute("insert into rag.chunk_embedding values (?,?,?)", [cid, M.EMBED_MODEL, vec])
+    return c
+
+
+VECTORS = {q: [1.0, 1.0] for q in M.QUESTIONS}
+
+
+def test_only_human_verified_drugs_are_planned_and_in_order(tmp_path):
+    todo = M.pending(make_con(), tmp_path / "a.jsonl")
+    assert [d for d, _ in todo][:4] == ["aspirin"] * 4
+    assert "zzz-rule" not in {d for d, _ in todo}
+    assert len(todo) == 8
+
+
+def test_retrieval_stays_inside_the_right_section_and_drug():
+    got = M.passages_for(make_con(), [1.0, 1.0], "warfarin", ("dosage_and_administration",))
+    assert [p.chunk_id for p in got] == ["w1"]
+
+
+def test_run_writes_one_line_per_answer_and_resumes(tmp_path):
+    path = tmp_path / "a.jsonl"
+    con = make_con()
+    calls = []
+
+    def gen(prompt):
+        calls.append(prompt)
+        return "The usual start is 5 mg a day [1]."
+
+    first = M.run(con, gen, VECTORS, path, limit=3)
+    assert first["written_now"] == 3 and first["left"] == 5
+    second = M.run(con, gen, VECTORS, path)
+    assert second["written_now"] == 5 and second["left"] == 0
+    lines = [json.loads(x) for x in path.read_text().splitlines()]
+    assert len(lines) == 8 and len({(r["drug"], r["qid"]) for r in lines}) == 8
+    assert len(calls) < 8                     # drugs with no passage in a section are refused without a model call
+
+
+def test_missing_section_is_refused_without_calling_the_model(tmp_path):
+    path = tmp_path / "a.jsonl"
+    M.run(make_con(), lambda p: (_ for _ in ()).throw(AssertionError("no call expected")), VECTORS, path,
+          limit=0)
+    rows = {}
+    M.run(make_con(), lambda p: "Reduces pain [1].", VECTORS, path)
+    for line in path.read_text().splitlines():
+        r = json.loads(line); rows[(r["drug"], r["qid"])] = r
+    assert rows[("aspirin", "dose")]["status"] == "refused" and rows[("aspirin", "dose")]["reason"] == "no_passages"
+    assert rows[("aspirin", "use")]["status"] == "answered"
+
+
+def test_number_not_in_the_cited_text_is_flagged(tmp_path):
+    path = tmp_path / "a.jsonl"
+    M.run(make_con(), lambda p: "Take 10 mg a day [1].", VECTORS, path)
+    r = [json.loads(x) for x in path.read_text().splitlines()]
+    dose = [x for x in r if x["drug"] == "warfarin" and x["qid"] == "dose"][0]
+    assert dose["status"] == "answered" and dose["numbers_ok"] is False
+
+
+def test_number_check_accepts_numbers_that_are_in_the_source_and_ignores_citation_marks():
+    assert M.numbers_supported("Start at 5 mg daily [1].", ["The usual starting dose is 5 mg daily."])
+    assert not M.numbers_supported("Start at 50 mg [1].", ["dose is 5 mg"])
+    assert M.numbers_supported("No numbers here [2].", ["anything"])
+
+
+def test_inputs_file_gives_the_same_answers_as_a_direct_run(tmp_path):
+    con = make_con()
+    inputs = tmp_path / "in.jsonl"
+    assert M.export_inputs(con, VECTORS, inputs) == 8
+    gen = lambda p: "Reduces pain [1]."
+    a, b = tmp_path / "a.jsonl", tmp_path / "b.jsonl"
+    M.run(con, gen, VECTORS, a)
+    M.run_from_inputs(inputs, gen, b, runtime="colab")
+    load = lambda p: {(r["drug"], r["qid"]): r for r in map(json.loads, p.read_text().splitlines())}
+    ra, rb = load(a), load(b)
+    assert ra.keys() == rb.keys()
+    for k in ra:
+        assert ra[k]["status"] == rb[k]["status"] and ra[k]["text"] == rb[k]["text"] and ra[k]["sources"] == rb[k]["sources"]
+    assert {r["runtime"] for r in rb.values()} == {"colab"}
+
+
+def test_from_inputs_resumes(tmp_path):
+    con = make_con()
+    inputs = tmp_path / "in.jsonl"
+    M.export_inputs(con, VECTORS, inputs)
+    out = tmp_path / "o.jsonl"
+    first = M.run_from_inputs(inputs, lambda p: "x [1]", out, limit=3)
+    second = M.run_from_inputs(inputs, lambda p: "x [1]", out)
+    assert first["left"] == 5 and second["written_now"] == 5 and second["left"] == 0

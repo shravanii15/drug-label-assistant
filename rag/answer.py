@@ -66,7 +66,7 @@ def build_prompt(question: str, drug: str, passages: list[Passage]) -> str:
         "- Use only facts stated in the passages. Do not use outside knowledge.\n"
         "- After every claim, cite the passage number like [1].\n"
         f"- If the passages do not answer the question, reply with exactly: {NOT_SUPPORTED}\n"
-        "- Keep the answer short and in plain words.\n\n"
+        "- Write for a patient in plain words, at most 3 short sentences.\n\n"
         f"Passages:\n{blocks}\n\nQuestion: {question}\nAnswer:")
 
 
