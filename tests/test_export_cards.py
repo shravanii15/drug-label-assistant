@@ -41,3 +41,14 @@ def test_export_writes_one_card_per_drug_in_question_order_and_removes_stale(tmp
 
 def test_missing_answers_file_gives_no_records(tmp_path):
     assert E.read_answers(tmp_path / "none.jsonl") == []
+
+
+def test_repeated_citations_are_collapsed_but_different_ones_are_kept():
+    assert E.tidy("Used for edema. [1]  [1]") == "Used for edema. [1]"
+    assert E.tidy("A [1] and B [2].") == "A [1] and B [2]."
+    assert E.tidy("Both [1, 2]  [1, 2]") == "Both [1, 2]"
+
+
+def test_summary_counts_questions_redone_after_the_gate():
+    a = rec("a", "use"); a["first_run_reason"] = "weak_match"
+    assert E.summarize([a, rec("b", "use")])["redone_after_gate"] == 1

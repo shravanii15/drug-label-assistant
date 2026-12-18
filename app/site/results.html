@@ -92,6 +92,9 @@ footer { color: var(--ink-2); font-size: .85rem; margin-top: 28px; }
     body.appendChild(el("h2", "", "What this does not tell you"));
     var ul = el("ul", "limits");
     [
+      d.redone_after_gate + " of these questions were first refused by a match-score cutoff I had set without testing it. It refused a third of all questions before the model was asked, so I removed it for these four fixed questions and asked the model again. The counts above are the combined result.",
+      "Many \u201cnot stated\u201d dose answers are search misses, not silent labels: the model only sees the 3 best-matching passages, and a rough check found that for about half of them another passage that was not shown does state a dose. Showing more passages is the obvious fix and has not been tried.",
+      "The checks miss claims with no numbers. In a small read of the answers I found one that adds a plain-words explanation not in the quoted label text, and it passed both checks.",
       "Only two automatic checks were run: the answer must cite a label passage, and every number in it must appear in that passage. A wrong answer with no numbers, or a wrong claim that cites a real passage, passes.",
       "No person has read these answers to judge whether they are correct. That hand-checked sample is planned, not done, so there is no accuracy figure yet.",
       "\u201cHeld back\u201d is the check working, not an error rate: it shows how often the model wrote a number that was not in its own source.",

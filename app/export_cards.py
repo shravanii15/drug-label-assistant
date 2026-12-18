@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import collections
 import json
+import re
 from pathlib import Path
 
 from app.export_passages import slug
@@ -34,6 +35,11 @@ def read_answers(path: Path = ANSWERS) -> list[dict]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
+def tidy(text: str) -> str:
+    """Collapse a citation the model repeated back to back, "[1]  [1]" -> "[1]"."""
+    return re.sub(r"(\[\d+(?:,\s*\d+)*\])(?:\s*\1)+", r"\1", text).strip()
+
+
 def view(record: dict) -> dict:
     """What the page needs for one answer, with an explicit display state."""
     answered = record["status"] == "answered"
@@ -44,7 +50,7 @@ def view(record: dict) -> dict:
     else:
         state = "not_stated"
     return {"qid": record["qid"], "title": TITLES[record["qid"]], "question": record["question"], "state": state,
-            "reason": record["reason"], "text": record["text"] if state == "answer" else "",
+            "reason": record["reason"], "text": tidy(record["text"]) if state == "answer" else "",
             "sources": record["sources"] if state != "not_stated" else []}
 
 
@@ -60,6 +66,7 @@ def summarize(records: list[dict]) -> dict:
     seconds = [r["seconds"] for r in records if r.get("seconds") is not None]
     return {
         "total_answers": total, "drugs": len({r["drug"] for r in records}),
+        "redone_after_gate": sum(1 for r in records if r.get("first_run_reason") == "weak_match"),
         "states": {k: by_state[k] for k in ("answer", "unchecked", "not_stated")},
         "reasons": dict(collections.Counter(r["reason"] for r in records)),
         "per_question": per_q,

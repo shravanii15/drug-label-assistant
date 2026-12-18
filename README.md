@@ -35,7 +35,24 @@ Then open http://127.0.0.1:8000. Not built yet: the "Can you beat the detectors?
 
 ## Results
 
-Not built yet. The first results table will come from the evaluation harness (planned for week 4), reported on a held-out set with bootstrap intervals. Weak results will be reported as they are.
+First measured results: the 800 plain-language answers on the drug pages (200 human-verified drugs, four questions each), written by `llama3.2:3b` on Google Colab, Tesla T4 on 2026-12-18. Counts come from `data/cards/answers.jsonl` through `app/export_cards.py`.
+
+| Question | Asked | Shown as an answer | Held back (a number not in the quote) | Not stated |
+|---|---|---|---|---|
+| What it is used for | 200 | 154 (77.0%) | 9 | 37 |
+| Usual dose and how it is taken | 200 | 111 (55.5%) | 22 | 67 |
+| Who should not take it | 200 | 158 (79.0%) | 4 | 38 |
+| What not to take with it | 200 | 160 (80.0%) | 6 | 34 |
+| **All** | **800** | **583 (72.9%)** | **41** | **176** |
+
+What these numbers mean, and do not mean:
+- "Shown as an answer" means the answer cites a label passage and every number in it appears in that passage. It does not mean the answer is correct. No person has judged these answers yet, so there is no accuracy figure.
+- The checks miss claims that contain no numbers. In a small read of the answers I found one (tizanidine) that adds a plain-words explanation not in the quoted label text, and it passed.
+- 273 of the 800 questions were first refused by a match-score cutoff (0.55) that I had set without testing it, which refused 34% of questions before the model was asked. I removed it for these four fixed questions and asked again; the first run is kept in `data/cards/answers_run1_gate055.jsonl`. The table is the combined result.
+- Many "not stated" dose answers are search misses, not silent labels. A rough, one-off check (not part of the pipeline) found that for 32 of the 67 refused dose questions another dosage passage that the model was not shown states a dose. Showing more than the top 3 passages is the obvious fix and has not been tried.
+- One model, one set of four questions, one date.
+
+Not built yet: the evaluation harness (detectors compared against baselines, a second-model judge, injected failures, a hand-labeled sample, confidence intervals). It is planned, and weak results will be reported as they are.
 
 ## How to run
 
@@ -63,7 +80,7 @@ Build and test the models with dbt (run from the `dbt` folder):
 ..\.venv\Scripts\dbt test --profiles-dir .
 ```
 
-Current test counts: 103 pytest tests (all pass; the 23 browser-search tests run inside one of them) and 52 dbt tests (48 pass, 4 warnings, 0 fail). The warnings are real: 6 of 2,915 labels have a blank section (1 contraindications, 1 dosage, 3 drug interactions, 1 indications) even though openFDA reported the field as present.
+Current test counts: 106 pytest tests (all pass; the 23 browser-search tests run inside one of them) and 52 dbt tests (48 pass, 4 warnings, 0 fail). The warnings are real: 6 of 2,915 labels have a blank section (1 contraindications, 1 dosage, 3 drug interactions, 1 indications) even though openFDA reported the field as present.
 
 A single reproduce command and a Makefile are not built yet.
 
