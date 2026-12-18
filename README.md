@@ -56,54 +56,39 @@ What these numbers mean, and do not mean:
 - 7 answers hit the model's length limit and ended mid-sentence; the page drops the unfinished last sentence and says so. Another answer explains to the reader why it used a brand-name label, which the checks cannot catch.
 - One model, one set of four questions, one date.
 
-Not built yet: the evaluation harness (detectors compared against baselines, a second-model judge, injected failures, a hand-labeled sample, confidence intervals). It is planned, and weak results will be reported as they are.
+### First accuracy check (labeled by Claude, not by a person)
 
-## How to run
+I picked 100 of the written answers at random (25 per question, fixed seed, `eval/make_label_sample.py`) and judged each one against the label text it cited. **The judge was Claude, not a human**, and I read every item once with no second reader. Labels are in `eval/claude_labels.jsonl`; `python -m eval.score_labels` reproduces the numbers. Intervals are 95% bootstrap intervals.
 
-Setup on Windows, from the project folder:
-
-```
-python -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.txt
-.venv\Scripts\python -m pytest
-```
-
-Pull and load the data (needs a free openFDA API key in a `.env` file as `OPENFDA_API_KEY=...`):
-
-```
-.venv\Scripts\python -m ingest.check_drugs     # checks every drug against openFDA
-.venv\Scripts\python -m ingest.fetch_labels    # dated raw snapshot into data/raw/
-.venv\Scripts\python -m ingest.load_duckdb     # raw snapshot into data/warehouse.duckdb
-```
-
-Build and test the models with dbt (run from the `dbt` folder):
-
-```
-..\.venv\Scripts\dbt seed --profiles-dir .
-..\.venv\Scripts\dbt run --profiles-dir .
-..\.venv\Scripts\dbt test --profiles-dir .
-```
-
-Current test counts: 114 pytest tests (all pass; the 23 browser-search tests run inside one of them) and 52 dbt tests (48 pass, 4 warnings, 0 fail). The warnings are real: 6 of 2,915 labels have a blank section (1 contraindications, 1 dosage, 3 drug interactions, 1 indications) even though openFDA reported the field as present.
-
-A single reproduce command and a Makefile are not built yet.
-
-## Data sources
-
-| Source | Link | Pulled | What we use |
+| | Answers | Share | 95% interval |
 |---|---|---|---|
-| openFDA drug label API | https://open.fda.gov/apis/drug/label/ | 2026-12-01 and 2026-12-17 | Human prescription drug labels |
+| Correct | 57 | 57% | 47% to 67% |
+| Partly correct or incomplete | 33 | 33% | |
+| Wrong or not supported by the cited text | 10 | 10% | |
 
-Two snapshots are loaded: 986 labels for the first 200 drugs (2026-12-01) and 1,929 labels for 390 more (2026-12-17), 2,915 labels for 590 generic drugs in all. Each drug has up to 5 single-ingredient labels, newest first. The raw files and their SHA-256 hashes are recorded in a manifest. No patient data is used. All data is public.
+| Question | Correct (of 25) | 95% interval |
+|---|---|---|
+| What it is used for | 21 (84%) | 68% to 96% |
+| Usual dose | 14 (56%) | 36% to 76% |
+| Who should not take it | 15 (60%) | 40% to 80% |
+| What not to take with it | 7 (28%) | 12% to 48% |
 
-The drug list has two review statuses, counted separately. 200 drugs are `human_verified`: drafted by a model and then reviewed by the author. 390 are `rule_checked` only: they were added automatically from openFDA's most-labelled generic names and passed rules (a single-ingredient name, at least 5 complete labels), but no person has reviewed them. They have no therapeutic area (`unclassified`), and many are hospital injectables, because the ranking is by label count, not by how well known a drug is. Each drug records who or what checked it and when (see `ingest/drugs.csv`). Drugs that failed a label availability check are logged with the reason in `ingest/drugs_removed.csv`.
+What the check showed:
+- The "every number is in the quote" check flagged 6 of the 100 answers, and all 6 were not fully correct. But it caught only 2 of the 10 wrong answers, so it is a weak detector on its own: most wrong answers contain no number to check.
+- Typical wrong answers: a dose taken from an injection section for a tablet question (dicyclomine), a claim that is not in the cited text (acyclovir antacids), "should not take" when the label only says there is no interaction (temazepam) or to monitor (empagliflozin, olanzapine, repaglinide).
+- Many "partly correct" answers turn "use with caution" or "monitor" into "should not be taken", or list only some contraindications. Interaction answers were the weakest.
+- A few answers carry stray text from the model ("Note: I've kept the answer concise...").
+
+Limits of this check: one model as the only judge, no human review, 100 answers from 200 reviewed drugs, one date. The "partly correct" line is a judgment call. A person reading the same sample (the page is `data/eval/label.html`, built by `eval/make_label_sample.py`) would replace these labels and could change the figures.
+
+Not built yet: the rest of the evaluation harness (more detectors compared against baselines, a judge from a second model family, injected failures). It is planned, and weak results will be reported as they are.
 
 ## Limitations and threats to validity
 
 - Public label data only, from one source, pulled on one date.
 - One assistant, one domain, one embedding model.
 - Small local models on a laptop CPU, so quality and speed are limited.
-- A small hand-labeled set is planned for checking detectors on real errors. Its size is not known yet.
+- The accuracy check above uses 100 answers judged by Claude alone. No person has labeled any answer yet.
 - Label tables are included as plain text, but only simply. openFDA stores tables as HTML in separate fields. They are turned into text with one line per row and cells split by " | " (1,120 dosage tables and 576 interaction tables across the 2,915 labels). Merged cells, footnotes and layout are not preserved, so a question whose answer depends on table layout can still be answered wrongly.
 - 15 of the 590 drugs have fewer than five usable labels (6 human-verified, 9 rule-checked; hydrocodone has one), because most of their prescription labels are combination products or too few exist.
 - openFDA states its data is unvalidated and should not be used for medical decisions.
