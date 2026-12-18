@@ -108,3 +108,23 @@ def test_from_inputs_resumes(tmp_path):
     first = M.run_from_inputs(inputs, lambda p: "x [1]", out, limit=3)
     second = M.run_from_inputs(inputs, lambda p: "x [1]", out)
     assert first["left"] == 5 and second["written_now"] == 5 and second["left"] == 0
+
+
+def test_redo_inputs_hold_only_weak_match_questions_and_merge_replaces_them(tmp_path):
+    con = make_con()
+    inputs = tmp_path / "in.jsonl"
+    M.export_inputs(con, VECTORS, inputs)
+    first = tmp_path / "first.jsonl"
+    M.run_from_inputs(inputs, lambda p: "Reduces pain [1].", first, min_score=2.0)      # gate refuses whatever has passages
+    reasons = [json.loads(x)["reason"] for x in first.read_text().splitlines()]
+    assert sorted(set(reasons)) == ["no_passages", "weak_match"] and reasons.count("weak_match") == 4
+    redo = tmp_path / "redo.jsonl"
+    assert M.weak_match_inputs(first, inputs, redo) == 4                                 # not the no_passages ones
+    second = tmp_path / "second.jsonl"
+    M.run_from_inputs(redo, lambda p: "Reduces pain [1].", second, min_score=0.0)
+    final = tmp_path / "final.jsonl"
+    assert M.merge_runs(first, second, final) == {"kept": 4, "replaced": 4}
+    rows = [json.loads(x) for x in final.read_text().splitlines()]
+    replaced = [r for r in rows if "first_run_reason" in r]
+    assert len(rows) == 8 and len(replaced) == 4 and {r["first_run_reason"] for r in replaced} == {"weak_match"}
+    assert {r["status"] for r in replaced} == {"answered"} and {r["min_score"] for r in replaced} == {0.0}

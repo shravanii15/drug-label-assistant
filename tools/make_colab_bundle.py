@@ -29,5 +29,6 @@ def build(out: Path = OUT, inputs: Path = INPUTS) -> list[str]:
 
 
 if __name__ == "__main__":
-    names = build()
+    import sys
+    names = build(inputs=Path(sys.argv[1]) if len(sys.argv) > 1 else INPUTS)
     print(f"{len(names)} files, {OUT.stat().st_size / 1e6:.2f} MB -> {OUT}")

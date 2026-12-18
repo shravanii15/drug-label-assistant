@@ -26,7 +26,7 @@ from typing import Callable
 import duckdb
 import requests
 
-from rag.answer import GENERATE_URL, GENERATOR, Answer, answer, build_prompt
+from rag.answer import GENERATE_URL, GENERATOR, MIN_SCORE, Answer, answer, build_prompt
 from rag.embed import MODEL as EMBED_MODEL, ollama_embed, unload_model
 from rag.retrieve import Passage
 from ingest.load_duckdb import WAREHOUSE
@@ -108,7 +108,7 @@ def pending(con: duckdb.DuckDBPyConnection, path: Path = OUT) -> list[tuple[str,
 
 
 def record(drug: str, qid: str, result: Answer, passages: list[Passage], seconds: float, model: str,
-           runtime: str = "local laptop (CPU)") -> dict:
+           runtime: str = "local laptop (CPU)", min_score: float = MIN_SCORE) -> dict:
     quotes = [s.quote for s in result.sources]
     return {
         "drug": drug, "qid": qid, "question": QUESTIONS[qid][0].format(drug=drug),
@@ -117,7 +117,7 @@ def record(drug: str, qid: str, result: Answer, passages: list[Passage], seconds
         "top_score": result.top_score,
         "sources": [{"n": s.number, "section": s.section, "set_id": s.set_id, "quote": s.quote} for s in result.sources],
         "retrieved": [{"chunk_id": p.chunk_id, "section": p.section, "score": round(p.score, 4)} for p in passages],
-        "model": model, "runtime": runtime, "seconds": round(seconds, 1),
+        "model": model, "runtime": runtime, "min_score": min_score, "seconds": round(seconds, 1),
         "generated_on": dt.date.today().isoformat(),
     }
 
@@ -162,7 +162,8 @@ def export_inputs(con: duckdb.DuckDBPyConnection, vectors: dict[str, list[float]
 
 
 def run_from_inputs(inputs: Path, generate: Generator, path: Path, limit: int | None = None,
-                    guard: Callable[[], None] | None = None, model: str = GENERATOR, runtime: str = "other") -> dict:
+                    guard: Callable[[], None] | None = None, model: str = GENERATOR, runtime: str = "other",
+                    min_score: float = MIN_SCORE) -> dict:
     """Same as run(), but the passages come from an inputs file made by export_inputs."""
     done = done_pairs(path)
     todo = []
@@ -183,13 +184,45 @@ def run_from_inputs(inputs: Path, generate: Generator, path: Path, limit: int | 
                 guard()
             ps = [Passage(p["chunk_id"], r["drug"], p["section"], p["text"], p["set_id"], p["score"]) for p in r["passages"]]
             t = time.time()
-            result = answer(QUESTIONS[r["qid"]][0].format(drug=r["drug"]), r["drug"], ps, generate)
-            fh.write(json.dumps(record(r["drug"], r["qid"], result, ps, time.time() - t, model, runtime),
+            result = answer(QUESTIONS[r["qid"]][0].format(drug=r["drug"]), r["drug"], ps, generate, min_score)
+            fh.write(json.dumps(record(r["drug"], r["qid"], result, ps, time.time() - t, model, runtime, min_score),
                                 ensure_ascii=False) + "\n")
             fh.flush()
             count += 1
             print(f"  {count}/{len(todo)} {r['drug']} / {r['qid']}: {result.status} ({result.reason}) {time.time() - t:.0f}s", flush=True)
     return {"written_now": count, "left": total_pending - count, "seconds": round(time.time() - started, 1)}
+
+
+def weak_match_inputs(first_run: Path, inputs: Path, out: Path) -> int:
+    """Inputs file holding only the questions the first run refused before asking the model."""
+    redo = {(r["drug"], r["qid"]) for r in map(json.loads, filter(str.strip, first_run.read_text(encoding="utf-8").splitlines()))
+            if r["reason"] == "weak_match"}
+    n = 0
+    with out.open("w", encoding="utf-8") as fh:
+        for line in inputs.read_text(encoding="utf-8").splitlines():
+            if line.strip() and (json.loads(line)["drug"], json.loads(line)["qid"]) in redo:
+                fh.write(line + "\n")
+                n += 1
+    return n
+
+
+def merge_runs(first_run: Path, second_run: Path, out: Path) -> dict:
+    """The final answers: the second run replaces the first for the questions it redid.
+    Replaced records are marked so the first-run refusal stays visible."""
+    second = {(r["drug"], r["qid"]): r for r in map(json.loads, filter(str.strip, second_run.read_text(encoding="utf-8").splitlines()))}
+    kept = replaced = 0
+    with out.open("w", encoding="utf-8") as fh:
+        for line in first_run.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            key = (r["drug"], r["qid"])
+            if key in second:
+                new = dict(second[key]); new["first_run_reason"] = r["reason"]; new["first_run_min_score"] = r.get("min_score", MIN_SCORE)
+                fh.write(json.dumps(new, ensure_ascii=False) + "\n"); replaced += 1
+            else:
+                fh.write(line + "\n"); kept += 1
+    return {"kept": kept, "replaced": replaced}
 
 
 def make_generator(keep_alive: str = "15m") -> Generator:
@@ -213,6 +246,7 @@ if __name__ == "__main__":
     ap.add_argument("--from-inputs", type=Path, help="write answers from an inputs file (no warehouse needed)")
     ap.add_argument("--out", type=Path, default=OUT)
     ap.add_argument("--runtime", default="local laptop (CPU)", help="where the model ran, recorded in every answer")
+    ap.add_argument("--min-score", type=float, default=MIN_SCORE, help="refuse without asking the model below this match score")
     ap.add_argument("--no-ram-check", action="store_true", help="for a cloud machine, not the laptop")
     args = ap.parse_args()
 
@@ -230,7 +264,7 @@ if __name__ == "__main__":
             require_headroom(min_ram_gb=START_RAM_GB)
         try:
             print(run_from_inputs(args.from_inputs, make_generator(), args.out, limit=args.limit, guard=guard,
-                                  runtime=args.runtime))
+                                  runtime=args.runtime, min_score=args.min_score))
         finally:
             unload_generator()
     else:
