@@ -3,124 +3,128 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Drug label answers, with the proof</title>
-<meta name="description" content="Search a condition, a brand or a drug. Get plain answers taken from the FDA label, with the exact label text as proof. If the label does not say, it tells you. Not medical advice.">
+<title>Label Check: simple answers from your medicine's FDA label</title>
+<meta name="description" content="Search a condition or a medicine. Get simple answers with the proof from its FDA label. Not medical advice.">
 <style>
-:root { color-scheme: light; --ink: #14202b; --ink-2: #51606d; --grid: #e6ebf0; --border: rgba(20,32,43,0.12); --brand: #0f5bb0; --brand-2: #257de0; --tint: #eef5fd; --soft: #f6f8fa; --warn: #fbb315; --ok: #1f8a5b; --focus: #1757ac; }
+:root { color-scheme: light; --ink: #14202b; --ink-2: #51606d; --grid: #e6ebf0; --border: rgba(20,32,43,0.12); --brand: #0f5bb0; --brand-2: #257de0; --tint: #eef5fd; --focus: #1757ac;
+  --use: #0f5bb0; --use-t: #eaf3fe; --dose: #1b7a4b; --dose-t: #e7f6ee; --avoid: #b3261e; --avoid-t: #fdecea; --mix: #a35a00; --mix-t: #fff3dd; }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-body { margin: 0; background: #fff; color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
 a { color: var(--brand); }
 a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
-.top { border-bottom: 1px solid var(--grid); }
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
 .nav { display: flex; gap: 20px; align-items: center; padding: 14px 0; font-size: .95rem; flex-wrap: wrap; }
-.nav .logo { font-weight: 700; color: var(--ink); text-decoration: none; margin-right: auto; }
+.nav .logo { font-weight: 700; color: var(--ink); text-decoration: none; margin-right: auto; display: flex; align-items: center; gap: 8px; }
+.nav .logo span.mark { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--brand); color: #fff; }
 .nav a { color: var(--ink-2); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
 .nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--brand-2); font-weight: 600; }
-.hero { background: linear-gradient(180deg, var(--tint) 0%, #fff 100%); padding: 56px 0 40px; }
-h1 { font-size: clamp(1.9rem, 5vw, 2.9rem); line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 14px; max-width: 18em; }
-.lead { font-size: 1.15rem; color: var(--ink-2); max-width: 36em; margin: 0 0 26px; }
-.search { display: flex; gap: 10px; max-width: 640px; }
-.search input { flex: 1 1 auto; font: inherit; font-size: 1.05rem; padding: 14px 16px; min-height: 52px; border: 1.5px solid #9db1c4; border-radius: 12px; background: #fff; }
-.search button { font: inherit; font-weight: 600; color: #fff; background: var(--brand); border: 0; border-radius: 12px; padding: 0 26px; min-height: 52px; cursor: pointer; }
+.hero { background: linear-gradient(180deg, var(--tint), #fff); padding: 44px 0 30px; text-align: center; }
+h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 10px; }
+.lead { font-size: 1.2rem; color: var(--ink-2); margin: 0 auto 24px; max-width: 30em; }
+.search { display: flex; gap: 10px; max-width: 600px; margin: 0 auto; }
+.search input { flex: 1 1 auto; font: inherit; font-size: 1.1rem; padding: 14px 16px; min-height: 56px; border: 2px solid #9db1c4; border-radius: 14px; background: #fff; }
+.search button { font: inherit; font-weight: 700; color: #fff; background: var(--brand); border: 0; border-radius: 14px; padding: 0 24px; min-height: 56px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
 .search button:hover { background: #0b4a91; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; align-items: center; color: var(--ink-2); font-size: .92rem; }
-.chip { font: inherit; font-size: .92rem; color: var(--ink); background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; justify-content: center; }
+.chip { font: inherit; font-size: .95rem; color: var(--ink); background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
 .chip:hover { border-color: var(--brand-2); background: var(--tint); }
-.notice { margin: 22px 0 0; max-width: 640px; font-size: .9rem; color: var(--ink-2); border-left: 4px solid var(--warn); padding: 4px 0 4px 12px; }
-section { padding: 36px 0 8px; }
-h2 { font-size: 1.45rem; letter-spacing: -0.01em; margin: 0 0 6px; }
-.sec-sub { color: var(--ink-2); margin: 0 0 20px; max-width: 40em; }
-.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
-.tile { border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; background: #fff; }
-.tile b { display: block; font-size: 2rem; line-height: 1.1; letter-spacing: -0.02em; color: var(--brand); }
-.tile span { color: var(--ink-2); font-size: .92rem; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-.ex { border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; background: #fff; }
-.ex .q { font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); }
-.ex h3 { margin: 0; font-size: 1.1rem; text-transform: capitalize; }
-.ex p { margin: 0; font-size: .95rem; }
-.ex a.go { margin-top: auto; padding-top: 6px; font-weight: 600; font-size: .92rem; text-decoration: none; }
-.ex a.go:hover { text-decoration: underline; }
-.ex.honest { background: var(--soft); }
-.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; counter-reset: s; }
-.step { border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
-.step::before { counter-increment: s; content: counter(s); display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--tint); color: var(--brand); font-weight: 700; margin-bottom: 8px; }
-.step h3 { margin: 0 0 4px; font-size: 1.05rem; }
-.step p { margin: 0; color: var(--ink-2); font-size: .95rem; }
-.trust { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-.trust div { border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
-.trust h3 { margin: 0 0 4px; font-size: 1.05rem; }
-.trust p { margin: 0; color: var(--ink-2); font-size: .95rem; }
-.cta { text-align: center; padding: 44px 0 20px; }
-.cta a.big { display: inline-block; font-weight: 600; color: #fff; background: var(--brand); text-decoration: none; border-radius: 12px; padding: 14px 30px; }
-.cta a.big:hover { background: #0b4a91; }
-footer { border-top: 1px solid var(--grid); margin-top: 36px; padding: 20px 0 40px; color: var(--ink-2); font-size: .85rem; }
-.muted { color: var(--ink-2); font-size: .85rem; }
-@media (max-width: 520px) { .search { flex-direction: column; } .search button { min-height: 50px; } .hero { padding-top: 36px; } }
+.safe { display: inline-flex; align-items: center; gap: 8px; margin: 20px 0 0; font-size: .92rem; background: var(--mix-t); color: #6b3b00; padding: 7px 14px; border-radius: 999px; }
+h2 { font-size: 1.5rem; margin: 0 0 16px; text-align: center; letter-spacing: -0.01em; }
+section { padding: 34px 0 6px; }
+.four { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.q { border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+.q .ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: #fff; }
+.q b { font-size: 1.05rem; line-height: 1.25; color: var(--ink); }
+.q.use { background: var(--use-t); color: var(--use); } .q.dose { background: var(--dose-t); color: var(--dose); }
+.q.avoid { background: var(--avoid-t); color: var(--avoid); } .q.mix { background: var(--mix-t); color: var(--mix); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; text-align: center; }
+.step .ico { width: 64px; height: 64px; margin: 0 auto 10px; border-radius: 50%; display: grid; place-items: center; background: var(--tint); color: var(--brand); }
+.step b { display: block; font-size: 1.1rem; }
+.step span.s { color: var(--ink-2); font-size: .95rem; }
+.demo { border: 1px solid var(--border); border-radius: 18px; padding: 18px; box-shadow: 0 6px 24px rgba(20,32,43,.06); max-width: 720px; margin: 0 auto; }
+.demo h3 { margin: 0 0 12px; font-size: 1.15rem; display: flex; align-items: center; gap: 8px; text-transform: capitalize; }
+.row { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--grid); }
+.row .ico { flex: 0 0 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; }
+.row.use .ico { background: var(--use-t); color: var(--use); } .row.dose .ico { background: var(--dose-t); color: var(--dose); }
+.row.avoid .ico { background: var(--avoid-t); color: var(--avoid); } .row.mix .ico { background: var(--mix-t); color: var(--mix); }
+.row.none .ico { background: #eef0f2; color: #6a7783; }
+.row small { display: block; color: var(--ink-2); font-size: .82rem; font-weight: 600; }
+.row p { margin: 0; }
+.demo .more { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-weight: 700; text-decoration: none; }
+.trust { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.pill { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--border); border-radius: 999px; padding: 9px 16px; font-weight: 600; font-size: .95rem; }
+.pill svg { color: var(--dose); }
+.nums { text-align: center; color: var(--ink-2); margin: 16px 0 0; font-size: .95rem; }
+.nums b { color: var(--ink); }
+.cta { text-align: center; padding: 30px 0 10px; }
+.cta a.big { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: #fff; background: var(--brand); text-decoration: none; border-radius: 14px; padding: 15px 32px; font-size: 1.1rem; }
+footer { border-top: 1px solid var(--grid); margin-top: 34px; padding: 18px 0 36px; color: var(--ink-2); font-size: .82rem; text-align: center; }
+@media (max-width: 520px) { .search { flex-direction: column; } .search button { justify-content: center; } }
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <nav class="nav" aria-label="Pages"><a class="logo" href="index.html">Label Check</a>
-    <a href="index.html" aria-current="page">Home</a> <a href="ask.html">Find a drug</a> <a href="results.html">Results</a> <a href="coverage.html">Coverage</a></nav>
-</div></header>
+<div class="wrap">
+  <nav class="nav" aria-label="Pages"><a class="logo" href="index.html"><span class="mark" data-icon="pill" data-size="18"></span>Label Check</a>
+    <a href="index.html" aria-current="page">Home</a> <a href="ask.html">Find a medicine</a> <a href="results.html">Results</a> <a href="coverage.html">Coverage</a></nav>
+</div>
 
 <main>
 <div class="hero"><div class="wrap">
-  <h1>What does your medicine&rsquo;s FDA label actually say?</h1>
-  <p class="lead">Search by condition, brand or drug name. Get plain answers taken from the official label, with the exact label text shown as proof. If the label does not say, it tells you instead of guessing.</p>
+  <h1>Understand your medicine, fast.</h1>
+  <p class="lead">Type a health problem or a medicine. Get simple answers, with proof from the official FDA label.</p>
   <form class="search" id="search" role="search" autocomplete="off">
-    <input id="q" type="search" aria-label="Search by condition, brand name or drug name" placeholder="Try: high blood pressure, Lipitor, or warfarin">
-    <button type="submit">Search</button>
+    <input id="q" type="search" aria-label="A health problem, a brand name or a medicine" placeholder="Try: high blood pressure">
+    <button type="submit"><span data-icon="search" data-size="20"></span>Search</button>
   </form>
-  <div class="chips" id="chips"><span>Try:</span></div>
-  <p class="notice"><strong>Not medical advice.</strong> This is a portfolio project. Do not use it to decide about medicines or your health. Ask a pharmacist or doctor.</p>
+  <div class="chips" id="chips"></div>
+  <div class="safe"><span data-icon="warn" data-size="18"></span><span><b>Not medical advice.</b> Ask a pharmacist or doctor.</span></div>
 </div></div>
 
 <div class="wrap">
-  <section aria-labelledby="h-stats">
-    <h2 id="h-stats">What is in here</h2>
-    <p class="sec-sub">Counted from the data behind this site, not typed in.</p>
-    <div class="tiles" id="tiles"></div>
+  <section aria-labelledby="h-four">
+    <h2 id="h-four">You get 4 simple answers</h2>
+    <div class="four">
+      <div class="q use"><span class="ico" data-icon="heart" data-size="26"></span><b>What it is for</b></div>
+      <div class="q dose"><span class="ico" data-icon="clock" data-size="26"></span><b>How much to take</b></div>
+      <div class="q avoid"><span class="ico" data-icon="ban" data-size="26"></span><b>Who should not take it</b></div>
+      <div class="q mix"><span class="ico" data-icon="warn" data-size="26"></span><b>What not to mix it with</b></div>
+    </div>
   </section>
 
-  <section aria-labelledby="h-ex">
-    <h2 id="h-ex">See what an answer looks like</h2>
-    <p class="sec-sub">Real answers from the saved set. Open a drug to see the label quote behind each one.</p>
-    <div class="cards" id="examples"></div>
+  <section aria-labelledby="h-demo">
+    <h2 id="h-demo">Here is a real one</h2>
+    <div class="demo" id="demo"><p class="nums">Loading an example&hellip;</p></div>
   </section>
 
   <section aria-labelledby="h-how">
     <h2 id="h-how">How it works</h2>
     <div class="steps">
-      <div class="step"><h3>Find your drug</h3><p>Type a condition, a brand name or a drug name. You get matching drugs from the FDA label text.</p></div>
-      <div class="step"><h3>Read plain answers</h3><p>For each reviewed drug: what it is used for, the usual dose, who should not take it, and what not to mix it with.</p></div>
-      <div class="step"><h3>Check the proof</h3><p>Every answer sits next to the label passage it came from, with a link to the full official label.</p></div>
+      <div class="step"><span class="ico" data-icon="search" data-size="30"></span><b>1. Search</b><span class="s">A problem or a medicine</span></div>
+      <div class="step"><span class="ico" data-icon="eye" data-size="30"></span><b>2. Read</b><span class="s">Four simple answers</span></div>
+      <div class="step"><span class="ico" data-icon="file" data-size="30"></span><b>3. Check</b><span class="s">The label text is right there</span></div>
     </div>
   </section>
 
   <section aria-labelledby="h-trust">
-    <h2 id="h-trust">Why you can check it, not just trust it</h2>
-    <p class="sec-sub" id="trustsub"></p>
+    <h2 id="h-trust">Built to be checked</h2>
     <div class="trust">
-      <div><h3>It shows its source</h3><p>Answers are written from retrieved label text only, and the passage is shown with every answer.</p></div>
-      <div><h3>It says when it can&rsquo;t tell</h3><p id="trust-refuse">When the label text it searched does not clearly say, it says so.</p></div>
-      <div><h3>It is tested, and the limits are public</h3><p>Automatic checks catch some mistakes, not all. Nobody has judged these answers by hand yet. The Results page shows exactly what was and was not measured.</p></div>
+      <span class="pill"><span data-icon="file" data-size="20"></span>Shows its source</span>
+      <span class="pill"><span data-icon="help" data-size="20"></span>Says &ldquo;not sure&rdquo; when it is</span>
+      <span class="pill"><span data-icon="shield" data-size="20"></span>Tested, with limits shown</span>
     </div>
+    <p class="nums" id="nums"></p>
   </section>
 
-  <div class="cta"><a class="big" href="ask.html">Find a drug</a>
-    <p class="muted" style="margin-top:14px">or see the <a href="results.html">results</a> and the <a href="coverage.html">label coverage</a></p></div>
+  <div class="cta"><a class="big" href="ask.html"><span data-icon="search" data-size="22"></span>Find a medicine</a></div>
 </div>
 </main>
 
 <footer><div class="wrap">
-  Data: <a href="https://open.fda.gov/apis/drug/label/" rel="noopener noreferrer">openFDA drug label API</a>, pulled in December 2026. Labels change, so the official label is the source of truth.
-  Answers were written by a small AI model and checked automatically; they can still be wrong or incomplete. This site does not give medical advice.
+  Source: <a href="https://open.fda.gov/apis/drug/label/" rel="noopener noreferrer">openFDA drug labels</a>, December 2026. Answers are written by a small AI model and checked by computer. They can be wrong or incomplete. Not medical advice.
 </div></footer>
 
+<script src="icons.js"></script>
 <script>
 (function () {
   "use strict";
@@ -128,48 +132,46 @@ footer { border-top: 1px solid var(--grid); margin-top: 36px; padding: 20px 0 40
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
   function get(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error(url); return r.json(); }).catch(function () { return null; }); }
   function go(q) { q = (q || "").trim(); location.href = "ask.html" + (q ? "?find=" + encodeURIComponent(q) : ""); }
-  var n = function (x) { return Number(x).toLocaleString("en-US"); };
+  Icons.fill();
 
   $("search").addEventListener("submit", function (e) { e.preventDefault(); go($("q").value); });
   ["high blood pressure", "Lipitor", "depression", "warfarin", "heartburn"].forEach(function (t) {
     var b = el("button", "chip", t); b.type = "button"; b.addEventListener("click", function () { go(t); }); $("chips").appendChild(b);
   });
 
-  Promise.all([get("data/coverage.json"), get("data/cards_index.json"), get("data/results.json")]).then(function (r) {
-    var cov = r[0], cards = r[1], res = r[2], tiles = $("tiles");
-    function tile(big, label) { tiles.appendChild((function () { var t = el("div", "tile"); t.appendChild(el("b", "", big)); t.appendChild(el("span", "", label)); return t; })()); }
-    if (cov) { tile(n(cov.drug_count), "prescription drugs you can look up"); tile(n(cov.label_count), "official FDA labels read"); }
-    if (cards) tile(n(cards.drugs.length), "drugs with ready-made plain answers");
-    if (res) {
-      tile(n(res.total_answers), "answers written and checked");
-      tile(Math.round(100 * res.states.not_stated / res.total_answers) + "%", "answers left as \u201cnot stated\u201d");
-      $("trustsub").textContent = "Of " + n(res.total_answers) + " answers, " + n(res.states.answer) + " passed the checks, " + n(res.states.unchecked) +
-        " were held back because a number was not in the quote, and " + n(res.states.not_stated) + " were left as \u201cnot stated\u201d.";
-      $("trust-refuse").textContent = n(res.states.not_stated) + " of " + n(res.total_answers) + " answers were left as \u201cnot stated\u201d. That does not mean the label is silent. It means the text searched did not clearly say.";
-    }
-    if (!tiles.children.length) $("h-stats").parentNode.style.display = "none";
+  // First sentence of an answer, without the [1] markers.
+  function first(text) {
+    var t = String(text).replace(/\s*\[[\d,\s]+\]/g, "").replace(/\s+/g, " ").trim();
+    var m = t.match(/^(.+?[.!?])(\s|$)/);
+    var s = m ? m[1] : t;
+    return s.length > 170 ? s.slice(0, 167).replace(/\s+\S*$/, "") + "\u2026" : s;
+  }
+  var KINDS = { use: ["heart", "use", "What it is for"], dose: ["clock", "dose", "How much to take"], avoid: ["ban", "avoid", "Who should not take it"], interactions: ["warn", "mix", "What not to mix it with"] };
+
+  get("data/cards/warfarin.json").then(function (card) {
+    var demo = $("demo"); demo.textContent = "";
+    if (!card) { demo.parentNode.style.display = "none"; return; }
+    var h = el("h3"), pi = el("span"); pi.setAttribute("data-icon", "pill"); pi.setAttribute("data-size", "22"); h.appendChild(pi);
+    h.appendChild(document.createTextNode("warfarin")); demo.appendChild(h);
+    card.answers.forEach(function (a) {
+      var k = KINDS[a.qid], shown = a.state === "answer";
+      var row = el("div", "row " + (shown ? k[1] : "none"));
+      var ico = el("span", "ico"); ico.setAttribute("data-icon", shown ? k[0] : "help"); ico.setAttribute("data-size", "22"); row.appendChild(ico);
+      var body = el("div"); body.appendChild(el("small", "", k[2]));
+      body.appendChild(el("p", "", shown ? first(a.text) : "Not clearly stated in the label text I searched."));
+      row.appendChild(body); demo.appendChild(row);
+    });
+    var more = el("a", "more", "Open warfarin to see the proof "); more.href = "ask.html?drug=warfarin";
+    var ar = el("span"); ar.setAttribute("data-icon", "arrow"); ar.setAttribute("data-size", "18"); more.appendChild(ar);
+    demo.appendChild(more); Icons.fill();
   });
 
-  var FEATURED = ["atorvastatin", "warfarin", "ibuprofen", "lisinopril"];
-  FEATURED.forEach(function (d) {
-    get("data/cards/" + d + ".json").then(function (card) {
-      if (!card) return;
-      var use = card.answers.filter(function (a) { return a.qid === "use" && a.state === "answer"; })[0];
-      if (!use) return;
-      var c = el("div", "ex"); c.appendChild(el("span", "q", "What is it used for?")); c.appendChild(el("h3", "", d));
-      c.appendChild(el("p", "", use.text.replace(/\s*\[[\d,\s]+\]/g, "")));
-      var a = el("a", "go", "See the label proof \u2192"); a.href = "ask.html?drug=" + encodeURIComponent(d); c.appendChild(a);
-      $("examples").appendChild(c);
-    });
-  });
-  get("data/cards/metformin.json").then(function (card) {
-    if (!card) return;
-    var dose = card.answers.filter(function (a) { return a.qid === "dose" && a.state === "not_stated"; })[0];
-    if (!dose) return;
-    var c = el("div", "ex honest"); c.appendChild(el("span", "q", "When it can\u2019t tell")); c.appendChild(el("h3", "", "metformin")); c.appendChild(el("p", "", "Usual dose and how it is taken"));
-    c.appendChild(el("p", "", "The label text I searched does not clearly say. That does not mean the label is silent. Check the full official label."));
-    var a = el("a", "go", "Open metformin \u2192"); a.href = "ask.html?drug=metformin"; c.appendChild(a);
-    $("examples").appendChild(c);
+  Promise.all([get("data/coverage.json"), get("data/cards_index.json"), get("data/results.json")]).then(function (r) {
+    var cov = r[0], res = r[2], n = function (x) { return Number(x).toLocaleString("en-US"); }, bits = [];
+    if (cov) bits.push("<b>" + n(cov.drug_count) + "</b> medicines");
+    if (r[1]) bits.push("<b>" + n(r[1].drugs.length) + "</b> with ready answers");
+    if (res) bits.push("<b>" + n(res.total_answers) + "</b> answers checked by computer");
+    if (bits.length) $("nums").innerHTML = bits.join(" &nbsp;&middot;&nbsp; ");
   });
 })();
 </script>
