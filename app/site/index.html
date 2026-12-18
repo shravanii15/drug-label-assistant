@@ -130,7 +130,7 @@ section { padding: 52px 0 6px; }
 @keyframes ring { from { transform: scale(.4); opacity: .9; } to { transform: scale(1.1); opacity: 0; } }
 .micbig { width: 76px; height: 76px; border-radius: 50%; background: linear-gradient(135deg, var(--brand-2), var(--brand)); display: grid; place-items: center; color: #fff; z-index: 1; }
 
-.services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .svc.s5 .pic { background: #fde6ea; color: #c0182f; } .svc.s6 .pic { background: #e5eaff; color: #3a4fd6; }
 .svc { display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: inherit; border: 1px solid var(--grid); border-radius: 22px; padding: 20px; background: #fff; transition: transform .2s, box-shadow .2s; }
 .svc:hover { transform: translateY(-6px); box-shadow: 0 22px 44px rgba(10,60,100,.14); }
@@ -165,7 +165,7 @@ section { padding: 52px 0 6px; }
 @media (max-width: 700px) { .rc { transform-origin: center; } .rc:nth-child(n) { } .ring3d { width: 210px; } }
 @media (prefers-reduced-motion: reduce) { .ringwrap { height: auto; display: block; } .ring3d { width: auto; height: auto; display: grid; gap: 10px; } .rc { position: static; transform: none !important; } }
 </style>
-<link rel="stylesheet" href="theme.css?v=7">
+<link rel="stylesheet" href="theme.css?v=8">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -213,13 +213,6 @@ section { padding: 52px 0 6px; }
   </div></div>
 </div>
 
-<div class="strip"><div class="wrap"><div class="in" id="strip">
-  <div><b data-n="590">0</b><span>prescription medicines</span></div>
-  <div><b data-n="2915">0</b><span>official labels read</span></div>
-  <div><b data-n="4">0</b><span>plain answers for each</span></div>
-  <div><b data-n="0">0</b><span>sign-ups or fees</span></div>
-</div></div></div>
-
 <div class="wrap">
   <section class="reveal" aria-labelledby="h-prob"><div class="sec-h"><span class="tag">Start here</span><h2 id="h-prob">Where does it bother you?</h2><p>Tilt the body with your mouse, flip it to see the back, then tap a glowing dot.</p></div><iframe class="bodyframe" src="body.html?embed=1" title="Interactive body map: tap a part of the body to find medicines for common problems" loading="lazy"></iframe><p style="text-align:center;margin-top:10px"><a href="body.html">Open the body map full size &rarr;</a></p><div class="tiles" id="tiles" hidden></div></section>
 
@@ -247,28 +240,14 @@ section { padding: 52px 0 6px; }
   </section>
 
   <section class="reveal" aria-labelledby="h-svc">
-    <div class="sec-h"><span class="tag">What you can do</span><h2 id="h-svc">Everything in one place</h2></div>
+    <div class="sec-h"><span class="tag">What you can do</span><h2 id="h-svc">Your tools</h2></div>
     <div class="services">
       <a class="svc s1" href="ask.html"><span class="pic" data-art="use" data-size="46"></span><h3>Find a medicine</h3><p>Search by name, brand or problem. Four colour-coded answers and the proof.</p><span class="more">Open &rarr;</span></a>
       <a class="svc s2" href="check.html"><span class="pic" data-art="mix" data-size="46"></span><h3>Check together</h3><p>Taking several? See where their labels warn about each other. Print a sheet for your pharmacist.</p><span class="more">Open &rarr;</span></a>
       <a class="svc s3" href="#" id="svc-chat"><span class="pic" data-icon="help" data-size="30"></span><h3>Chat helper</h3><p>Ask in plain words, or talk. It answers only from label text and knows emergency numbers.</p><span class="more">Start chat &rarr;</span></a>
-      <a class="svc s5" href="body.html"><span class="pic" data-icon="heart" data-size="30"></span><h3>Body map</h3><p>Tap a spot on a 3D body to see common problems there and the medicines to read about.</p><span class="more">Explore &rarr;</span></a>
       <a class="svc s6" href="plan.html"><span class="pic" data-icon="clock" data-size="30"></span><h3>Pill planner</h3><p>Drop your medicines into a morning-to-bedtime pillbox. Saved only in your browser.</p><span class="more">Plan my day &rarr;</span></a>
-      <a class="svc s4" href="ask.html?drug=sertraline"><span class="pic" data-icon="speaker" data-size="30"></span><h3>Listen to answers</h3><p>Answers have a Listen button that reads them aloud, for easier reading.</p><span class="more">Try it &rarr;</span></a>
     </div>
   </section>
-
-  <section class="reveal" aria-labelledby="h-ring">
-    <div class="sec-h"><span class="tag">Four answers, every medicine</span><h2 id="h-ring">Spin the cards</h2><p>Drag to turn them. Real wording from the sertraline (Zoloft) label.</p></div>
-    <div class="ringwrap" id="ringwrap"><div class="ring3d" id="ring3d">
-      <div class="rc c-use"><span data-art="use" data-size="54"></span><b>What it is for</b><p>Used to treat several mental health conditions, including depression, obsessive-compulsive disorder and panic disorder.</p></div>
-      <div class="rc c-dose"><span data-art="dose" data-size="54"></span><b>How much to take</b><p>The label gives a usual daily dose and says how it is taken. Read it, and follow your prescriber.</p></div>
-      <div class="rc c-avoid"><span data-art="avoid" data-size="54"></span><b>Who should not take it</b><p>Not for people taking MAOIs, or within 14 days of stopping them, and not with pimozide.</p></div>
-      <div class="rc c-mix"><span data-art="mix" data-size="54"></span><b>What not to mix it with</b><p>The label lists medicines to watch, such as protein-bound drugs like warfarin.</p></div>
-    </div></div>
-  </section>
-
-  <section class="reveal" aria-labelledby="h-today"><div class="sec-h"><span class="tag">Fresh every day</span><h2 id="h-today">Medicine of the day</h2></div><div class="today" id="today"><p>Loading today&rsquo;s medicine&hellip;</p></div></section>
 
   <section class="reveal" aria-labelledby="h-honest">
     <div class="sec-h"><span class="tag">Straight talk</span><h2 id="h-honest">We measured how often it is wrong</h2><p>Most health sites do not show you this. We read 200 AI answers against the label text.</p></div>
@@ -399,7 +378,7 @@ section { padding: 52px 0 6px; }
   if (reduce) { demoOn = false; var c0 = CONVOS[1]; pbub("me").textContent = c0.me; fillBot(pbub("bot"), c0); } else playDemo();
 
   /* counters */
-  var strip = $("strip"), counted = false;
+  var strip = $("strip"), counted = true;
   function runCounters() { if (counted) return; counted = true; Array.prototype.forEach.call(strip.querySelectorAll("b"), function (b) { count(b, Number(b.getAttribute("data-n")), 1400); }); }
 
   /* narrated explainer: scenes, captions, progress, optional voice-over */
@@ -441,7 +420,7 @@ section { padding: 52px 0 6px; }
 
   /* medicine of the day */
   function today() {
-    var box = $("today"); if (!CARDS.length) { box.parentNode.style.display = "none"; return; }
+    var box = $("today"); if (!box) return; if (!CARDS.length) { box.parentNode.style.display = "none"; return; }
     var day = Math.floor(Date.now() / 86400000), name = CARDS.slice().sort()[day % CARDS.length], d = DRUGS.filter(function (x) { return x.drug === name; })[0];
     if (!d) { box.parentNode.style.display = "none"; return; }
     get("data/cards/" + encodeURIComponent(d.file) + ".json").then(function (card) {
@@ -478,11 +457,11 @@ section { padding: 52px 0 6px; }
 
   /* reveal on scroll */
   var els = document.querySelectorAll(".reveal");
-  if (!("IntersectionObserver" in window)) { Array.prototype.forEach.call(els, function (e) { e.classList.add("in"); }); runCounters(); }
+  if (!("IntersectionObserver" in window)) { Array.prototype.forEach.call(els, function (e) { e.classList.add("in"); }); }
   else {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.08 });
     Array.prototype.forEach.call(els, function (e) { io.observe(e); });
-    var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { runCounters(); io2.disconnect(); } }); }, { threshold: 0.3 }); io2.observe(strip);
+    var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { runCounters(); io2.disconnect(); } }); }, { threshold: 0.3 }); if (strip) io2.observe(strip);
   }
 })();
 </script>
