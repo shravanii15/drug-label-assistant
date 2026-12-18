@@ -26,6 +26,10 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 .hero .search { margin: 0; max-width: none; }
 .hero .lead { margin: 0 0 22px; }
 .hero .demo { max-width: none; background: #fff; margin: 0; }
+.combo { display: flex; align-items: center; gap: 14px; margin: 18px 0 0; padding: 14px 16px; border-radius: 14px; background: var(--mix-t); color: #6b3b00; text-decoration: none; border: 1px solid #f2d9a8; }
+.combo:hover { background: #ffecc2; }
+.combo .ico { flex: 0 0 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: #fff; color: var(--mix); }
+.combo b { color: var(--ink); }
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
 .tile { display: flex; align-items: center; gap: 12px; font: inherit; font-weight: 600; text-align: left; color: var(--ink); background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 14px; cursor: pointer; text-decoration: none; }
 .tile:hover { border-color: var(--brand-2); background: var(--tint); }
@@ -77,7 +81,7 @@ footer { border-top: 1px solid var(--grid); margin-top: 34px; padding: 18px 0 36
 <body>
 <div class="wrap">
   <nav class="nav" aria-label="Pages"><a class="logo" href="index.html"><span class="mark" data-icon="pill" data-size="18"></span>Label Check</a>
-    <a href="index.html" aria-current="page">Home</a> <a href="ask.html">Find a medicine</a> <a href="results.html">Results</a> <a href="coverage.html">Coverage</a></nav>
+    <a href="index.html" aria-current="page">Home</a> <a href="check.html">Check together</a> <a href="ask.html">Find a medicine</a> <a href="results.html">Results</a> <a href="coverage.html">Coverage</a></nav>
 </div>
 
 <main>
@@ -90,6 +94,7 @@ footer { border-top: 1px solid var(--grid); margin-top: 34px; padding: 18px 0 36
       <button type="submit"><span data-icon="search" data-size="20"></span>Search</button>
     </form>
     <div class="chips" id="chips"></div>
+    <a class="combo" href="check.html"><span class="ico" data-icon="warn" data-size="26"></span><span><b>Taking more than one medicine?</b><br>Check if their labels warn about each other. Get one sheet for your pharmacist.</span><span data-icon="arrow" data-size="20"></span></a>
     <div class="safe"><span data-icon="warn" data-size="18"></span><span><b>Not medical advice.</b> Ask a pharmacist or doctor.</span></div>
   </div>
   <div class="demo" id="demo"><p class="nums">Loading an example&hellip;</p></div>
@@ -130,7 +135,7 @@ footer { border-top: 1px solid var(--grid); margin-top: 34px; padding: 18px 0 36
     <p class="nums" id="nums"></p>
   </section>
 
-  <div class="cta"><a class="big" href="ask.html"><span data-icon="search" data-size="22"></span>Find a medicine</a></div>
+  <div class="cta"><a class="big" href="check.html"><span data-icon="warn" data-size="22"></span>Check my medicines together</a></div>
 </div>
 </main>
 
@@ -138,7 +143,7 @@ footer { border-top: 1px solid var(--grid); margin-top: 34px; padding: 18px 0 36
   Source: <a href="https://open.fda.gov/apis/drug/label/" rel="noopener noreferrer">openFDA drug labels</a>, December 2026. Answers are written by a small AI model and checked by computer. They can be wrong or incomplete. Not medical advice.
 </div></footer>
 
-<script src="icons.js?v=8"></script>
+<script src="icons.js?v=10"></script>
 <script>
 (function () {
   "use strict";

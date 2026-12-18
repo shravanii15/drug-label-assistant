@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can I take these together? | Label Check</title>
+<meta name="description" content="Add the medicines you take. See where their FDA labels warn about each other. Not medical advice.">
+<style>
+:root { color-scheme: light; --ink: #14202b; --ink-2: #51606d; --grid: #e6ebf0; --border: rgba(20,32,43,0.12); --brand: #0f5bb0; --brand-2: #257de0; --tint: #eef5fd; --soft: #f6f8fa; --mark: #fff0b3; --focus: #1757ac;
+  --warn: #a35a00; --warn-t: #fff3dd; --ok: #1b7a4b; --ok-t: #e7f6ee; --none: #6a7783; --none-t: #eef0f2; --bad: #b3261e; --bad-t: #fdecea; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f7f9fb; color: var(--ink); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--brand); }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.top { background: #fff; border-bottom: 1px solid var(--grid); }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+.nav { display: flex; gap: 22px; align-items: center; padding: 12px 0; font-size: .95rem; flex-wrap: wrap; }
+.nav .logo { font-weight: 700; color: var(--ink); text-decoration: none; margin-right: auto; display: flex; align-items: center; gap: 8px; }
+.nav .logo span.mark { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--brand); color: #fff; }
+.nav a { color: var(--ink-2); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+.nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--brand-2); font-weight: 600; }
+h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.1; letter-spacing: -0.02em; margin: 28px 0 8px; }
+.lead { font-size: 1.15rem; color: var(--ink-2); margin: 0 0 18px; max-width: 38em; }
+.safe { display: flex; align-items: center; gap: 8px; font-size: .9rem; background: var(--warn-t); color: #6b3b00; padding: 7px 14px; border-radius: 10px; margin: 0 0 18px; }
+.panel { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin: 0 0 16px; }
+.panel h2 { margin: 0 0 4px; font-size: 1.2rem; }
+.step { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--brand); color: #fff; font-size: .85rem; font-weight: 700; margin-right: 8px; }
+.sub { color: var(--ink-2); margin: 0 0 12px; font-size: .95rem; }
+.search { display: flex; gap: 8px; position: relative; }
+.search input { flex: 1 1 auto; min-width: 0; font: inherit; font-size: 1.05rem; padding: 12px 14px; min-height: 50px; border: 2px solid #9db1c4; border-radius: 12px; background: #fff; }
+.drop { position: absolute; top: 54px; left: 0; right: 0; z-index: 5; background: #fff; border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 8px 24px rgba(20,32,43,.12); overflow: hidden; }
+.drop button { display: flex; flex-direction: column; align-items: flex-start; width: 100%; text-align: left; font: inherit; color: inherit; background: #fff; border: 0; border-bottom: 1px solid var(--grid); padding: 10px 14px; cursor: pointer; }
+.drop button:last-child { border-bottom: 0; }
+.drop button:hover { background: var(--tint); }
+.drop b { text-transform: capitalize; }
+.drop small { color: var(--ink-2); }
+.mine { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; min-height: 40px; }
+.pill { display: inline-flex; align-items: center; gap: 8px; background: var(--tint); border: 1px solid #cfe0f5; border-radius: 999px; padding: 6px 8px 6px 14px; font-weight: 600; text-transform: capitalize; }
+.pill small { font-weight: 400; color: var(--ink-2); text-transform: none; }
+.pill button { font: inherit; border: 0; background: #fff; color: var(--ink-2); width: 26px; height: 26px; border-radius: 50%; cursor: pointer; line-height: 1; }
+.pill button:hover { background: var(--bad-t); color: var(--bad); }
+.empty { color: var(--ink-2); }
+.try { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; font-size: .9rem; color: var(--ink-2); }
+.chip { font: inherit; font-size: .92rem; color: var(--ink); background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.chip:hover { border-color: var(--brand-2); background: var(--tint); }
+.sum { border-radius: 14px; padding: 14px 16px; font-weight: 600; margin: 0 0 14px; display: flex; gap: 10px; align-items: center; }
+.sum.warn { background: var(--warn-t); color: #6b3b00; } .sum.none { background: var(--none-t); color: #3a4650; } .sum.hint { background: var(--tint); color: var(--brand); }
+.pair { border: 1px solid var(--border); border-radius: 14px; margin: 0 0 12px; overflow: hidden; background: #fff; }
+.pair .h { display: flex; align-items: center; gap: 10px; padding: 12px 16px; font-weight: 700; text-transform: capitalize; flex-wrap: wrap; }
+.pair .h .tag { font-size: .8rem; font-weight: 700; border-radius: 999px; padding: 2px 10px; text-transform: none; margin-left: auto; }
+.pair.warn .h { background: var(--warn-t); } .pair.warn .tag { background: #fff; color: var(--warn); }
+.pair.none .h { background: var(--none-t); } .pair.none .tag { background: #fff; color: var(--none); }
+.pair .b { padding: 6px 16px 14px; }
+.pair .src { margin: 10px 0 4px; font-size: .85rem; font-weight: 700; color: var(--ink-2); text-transform: capitalize; }
+.pair .q { margin: 0 0 6px; padding: 8px 12px; background: #f7f9fb; border-left: 3px solid var(--warn); border-radius: 4px; font-size: .95rem; overflow-wrap: anywhere; }
+.pair p.note { margin: 10px 0 0; color: var(--ink-2); font-size: .95rem; }
+mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1px; }
+.meds { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.med { border: 1px solid var(--border); border-radius: 14px; padding: 14px; background: #fff; }
+.med h3 { margin: 0; text-transform: capitalize; font-size: 1.15rem; }
+.med .g { color: var(--brand); font-weight: 600; font-size: .95rem; margin: 0 0 6px; }
+.med p { margin: 4px 0; font-size: .95rem; }
+.med .k { font-size: .78rem; font-weight: 700; color: var(--ink-2); text-transform: uppercase; letter-spacing: .03em; margin-top: 8px; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.btn { font: inherit; font-weight: 700; color: #fff; background: var(--brand); border: 0; border-radius: 12px; padding: 11px 18px; cursor: pointer; text-decoration: none; display: inline-block; }
+.btn.alt { background: #fff; color: var(--brand); border: 1px solid var(--brand); }
+.limits { color: var(--ink-2); font-size: .9rem; padding-left: 20px; margin: 8px 0 0; }
+.limits li { margin: 0 0 6px; }
+.hidden { display: none; }
+footer { color: var(--ink-2); font-size: .82rem; padding: 10px 0 36px; }
+@media print { .top, .search, .try, .actions, .mine button, .safe + .panel:first-of-type { display: none !important; } body { background: #fff; } .panel, .pair, .med { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <nav class="nav" aria-label="Pages"><a class="logo" href="index.html"><span class="mark" data-icon="pill" data-size="18"></span>Label Check</a>
+    <a href="index.html">Home</a> <a href="check.html" aria-current="page">Check together</a> <a href="ask.html">Find a medicine</a> <a href="results.html">Results</a> <a href="coverage.html">Coverage</a></nav>
+</div></div>
+
+<div class="wrap">
+  <h1>Taking more than one medicine?</h1>
+  <p class="lead">Add what you take. See where the official FDA labels warn about the others, and get one sheet to show your pharmacist.</p>
+  <div class="safe"><span data-icon="warn" data-size="18"></span><span><b>Not medical advice.</b> A missing warning does not mean it is safe. Ask a pharmacist or doctor.</span></div>
+
+  <div class="panel" id="addpanel">
+    <h2><span class="step">1</span>Add your medicines</h2>
+    <p class="sub">Type a medicine or a brand name, like Zoloft or ibuprofen. Add at least two.</p>
+    <div class="search"><input id="add" type="search" autocomplete="off" aria-label="Add a medicine" placeholder="Start typing a medicine name"><div class="drop hidden" id="drop"></div></div>
+    <div class="mine" id="mine" aria-live="polite"></div>
+    <div class="try" id="try"><span>Try an example:</span></div>
+  </div>
+
+  <div id="results" aria-live="polite"></div>
+  <footer id="foot"></footer>
+</div>
+
+<script src="icons.js?v=10"></script>
+<script src="search.js?v=10"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var index, plain = {}, cardIndex = null, chosen = [], cache = {}, token = 0;
+  var EXAMPLES = [["Zoloft + ibuprofen + warfarin", ["sertraline", "ibuprofen", "warfarin"]], ["Lisinopril + naproxen", ["lisinopril", "naproxen"]], ["Simvastatin + clarithromycin", ["simvastatin", "clarithromycin"]]];
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  function find(name) { name = String(name).toLowerCase(); return index.drugs.filter(function (d) { return d.drug === name; })[0]; }
+  function load(file) {
+    if (cache[file]) return Promise.resolve(cache[file]);
+    return fetch("data/passages/" + encodeURIComponent(file) + ".json").then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(function (d) { cache[file] = d; return d; });
+  }
+  // Groups of medicines. Labels often warn about a whole group instead of naming each member.
+  var GROUPS = [
+    { title: "NSAID pain relievers", words: ["NSAIDs", "NSAID", "nonsteroidal anti-inflammatory"], members: ["ibuprofen", "naproxen", "meloxicam", "diclofenac", "celecoxib", "ketorolac", "indomethacin", "etodolac", "nabumetone", "piroxicam", "sulindac", "oxaprozin", "mefenamic acid", "fenoprofen"] },
+    { title: "blood thinners", words: ["anticoagulants", "anticoagulant"], members: ["warfarin", "apixaban", "rivaroxaban", "dabigatran", "enoxaparin", "heparin"] },
+    { title: "SSRI and SNRI antidepressants", words: ["SSRIs", "SNRIs", "SSRI", "SNRI"], members: ["sertraline", "fluoxetine", "citalopram", "escitalopram", "paroxetine", "fluvoxamine", "venlafaxine", "duloxetine", "desvenlafaxine"] },
+    { title: "ACE inhibitors", words: ["ACE inhibitors", "ACE inhibitor"], members: ["lisinopril", "enalapril", "ramipril", "benazepril", "captopril", "quinapril", "fosinopril"] },
+    { title: "statins", words: ["statins", "statin"], members: ["atorvastatin", "simvastatin", "rosuvastatin", "pravastatin", "lovastatin", "fluvastatin", "pitavastatin"] },
+    { title: "benzodiazepines", words: ["benzodiazepines", "benzodiazepine"], members: ["alprazolam", "lorazepam", "diazepam", "clonazepam", "temazepam", "triazolam", "chlordiazepoxide", "clorazepate", "midazolam"] },
+    { title: "opioid pain medicines", words: ["opioids", "opioid"], members: ["oxycodone", "hydrocodone", "morphine", "tramadol", "hydromorphone", "fentanyl", "methadone", "oxymorphone", "tapentadol", "buprenorphine"] },
+    { title: "water pills (diuretics)", words: ["diuretics", "diuretic"], members: ["furosemide", "hydrochlorothiazide", "torsemide", "bumetanide", "chlorthalidone", "spironolactone", "triamterene", "metolazone"] }
+  ];
+  function groupOf(d) { return GROUPS.filter(function (g) { return g.members.indexOf(d.drug) >= 0; })[0] || null; }
+  function namesOf(d) { var n = [d.drug]; (d.brands || []).forEach(function (b) { n.push(b); }); var first = d.drug.split(" ")[0]; if (first !== d.drug) n.push(first); return n; }
+  function highlight(text, name) {
+    var frag = document.createDocumentFragment(), re = new RegExp("(^|[^A-Za-z])(" + name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?![A-Za-z])", "i"), m = re.exec(text);
+    if (!m) { frag.appendChild(document.createTextNode(text)); return frag; }
+    var at = m.index + m[1].length;
+    frag.appendChild(document.createTextNode(text.slice(0, at))); frag.appendChild(el("mark", "", m[2])); frag.appendChild(document.createTextNode(text.slice(at + m[2].length)));
+    return frag;
+  }
+
+  function saveUrl() { var u = new URL(location.href); if (chosen.length) u.searchParams.set("m", chosen.map(function (d) { return d.drug; }).join(",")); else u.searchParams.delete("m"); history.replaceState(null, "", u); }
+
+  function renderMine() {
+    var box = $("mine"); box.textContent = "";
+    if (!chosen.length) { box.appendChild(el("span", "empty", "Nothing added yet.")); return; }
+    chosen.forEach(function (d) {
+      var p = el("span", "pill"); p.appendChild(document.createTextNode(d.drug));
+      if (plain[d.drug]) p.appendChild(el("small", "", plain[d.drug]));
+      var x = el("button", "", "\u00d7"); x.type = "button"; x.setAttribute("aria-label", "Remove " + d.drug);
+      x.addEventListener("click", function () { chosen = chosen.filter(function (c) { return c !== d; }); update(); }); p.appendChild(x); box.appendChild(p);
+    });
+  }
+
+  function medCard(d, passages, card) {
+    var c = el("div", "med"); c.appendChild(el("h3", "", d.drug));
+    if (plain[d.drug]) c.appendChild(el("p", "g", plain[d.drug]));
+    var use = card && card.answers.filter(function (a) { return a.qid === "use" && a.state === "answer"; })[0];
+    c.appendChild(el("div", "k", "What it is for"));
+    if (use) c.appendChild(el("p", "", String(use.text).replace(/\s*\[[\d,\s]+\]/g, "").split(/(?<=[.!?])\s/)[0]));
+    else if (d.uses) c.appendChild(el("p", "", d.uses.replace(/^\s*(\d+(\.\d+)?\s*)?INDICATIONS\s*(AND|&)\s*USAGE:?\s*/i, "").slice(0, 200).replace(/\s+\S*$/, "") + "\u2026"));
+    var a = el("a", "", "All four answers and the label"); a.href = "ask.html?drug=" + encodeURIComponent(d.drug); a.style.fontSize = ".9rem"; c.appendChild(a);
+    return c;
+  }
+
+  function pairCard(A, B, pa, pb) {
+    var ab = LabelSearch.sentencesMentioning(pa.passages, namesOf(B), 3), ba = LabelSearch.sentencesMentioning(pb.passages, namesOf(A), 3);
+    var gB = groupOf(B), gA = groupOf(A), gab = [], gba = [];
+    if (!ab.length && gB && groupOf(A) !== gB) gab = LabelSearch.sentencesMentioning(pa.passages, gB.words, 2);
+    if (!ba.length && gA && groupOf(B) !== gA) gba = LabelSearch.sentencesMentioning(pb.passages, gA.words, 2);
+    var named = ab.length + ba.length > 0, grouped = gab.length + gba.length > 0, hit = named || grouped, c = el("div", "pair " + (hit ? "warn" : "none"));
+    var h = el("div", "h"); h.appendChild(document.createTextNode(A.drug + " + " + B.drug)); h.appendChild(el("span", "tag", named ? "A label names the other" : grouped ? "A label warns about this type of medicine" : "Not named in these label sections")); c.appendChild(h);
+    var b = el("div", "b");
+    function side(from, to, hits) { hits.forEach(function (x, i) {
+      if (i === 0) b.appendChild(el("p", "src", "The " + from.drug + " label says (" + (x.section === "contraindications" ? "who should not take it" : "interactions") + "):"));
+      var q = el("p", "q"); q.appendChild(highlight(x.text, x.matched)); b.appendChild(q); }); }
+    side(A, B, ab); side(B, A, ba);
+    function gside(from, to, g, hits) { hits.forEach(function (x, i) {
+      if (i === 0) b.appendChild(el("p", "src", "The " + from.drug + " label warns about " + g.title + ", which includes " + to.drug + ":"));
+      var q = el("p", "q"); q.appendChild(highlight(x.text, x.matched)); b.appendChild(q); }); }
+    if (gab.length) gside(A, B, gB, gab); if (gba.length) gside(B, A, gA, gba);
+    b.appendChild(el("p", "note", hit ? "Read the full label and ask your pharmacist what this means for you. It may or may not be a reason to avoid the pair." : "The interaction and \u201cwho should not take it\u201d sections of these two labels do not name each other. Labels often warn about a whole group (for example \u201cNSAIDs\u201d or \u201cblood thinners\u201d) without naming each one, and this check cannot see those. This is not a promise that the pair is safe."));
+    c.appendChild(b); return c;
+  }
+
+  function update() {
+    renderMine(); saveUrl();
+    var out = $("results"); out.textContent = "";
+    if (chosen.length < 2) { if (chosen.length === 1) out.appendChild(el("div", "sum hint", "Add one more medicine to check them together.")); return; }
+    var my = ++token; out.appendChild(el("div", "sum hint", "Checking the labels..."));
+    var cardP = function (d) { return cardIndex && cardIndex.drugs.indexOf(d.drug) >= 0 ? fetch("data/cards/" + encodeURIComponent(d.file) + ".json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }) : Promise.resolve(null); };
+    Promise.all(chosen.map(function (d) { return Promise.all([load(d.file), cardP(d)]); })).then(function (loaded) {
+      if (my !== token) return;
+      out.textContent = "";
+      var pairs = [], hits = 0;
+      for (var i = 0; i < chosen.length; i++) for (var j = i + 1; j < chosen.length; j++) { var pc = pairCard(chosen[i], chosen[j], loaded[i][0], loaded[j][0]); if (pc.className.indexOf("warn") > 0) hits++; pairs.push(pc); }
+      out.appendChild(el("div", "sum " + (hits ? "warn" : "none"), hits ? hits + " of " + pairs.length + (pairs.length > 1 ? " pairs have" : " pair has") + " a label that names the other medicine. Read those first." : "No label names another medicine on your list. That is not a promise it is safe."));
+      var p1 = el("div", "panel"); p1.appendChild(el("h2", "", "2  Which ones go together?"));
+      p1.firstChild.insertBefore(el("span", "step", "2"), p1.firstChild.firstChild); p1.firstChild.childNodes[1].textContent = "Do any of these warn about each other?";
+      pairs.sort(function (a, b) { return (b.className.indexOf("warn") > 0) - (a.className.indexOf("warn") > 0); }).forEach(function (pc) { p1.appendChild(pc); });
+      out.appendChild(p1);
+      var p2 = el("div", "panel"); var h2 = el("h2"); h2.appendChild(el("span", "step", "3")); h2.appendChild(document.createTextNode("Your list, in plain words")); p2.appendChild(h2);
+      p2.appendChild(el("p", "sub", "Show this to your pharmacist or doctor."));
+      var g = el("div", "meds"); chosen.forEach(function (d, k) { g.appendChild(medCard(d, loaded[k][0], loaded[k][1])); }); p2.appendChild(g);
+      var act = el("div", "actions"); var pr = el("button", "btn", "Print or save this sheet"); pr.type = "button"; pr.addEventListener("click", function () { window.print(); });
+      var cp = el("button", "btn alt", "Copy a link to this list"); cp.type = "button"; cp.addEventListener("click", function () { if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function () { cp.textContent = "Link copied"; }); });
+      act.appendChild(pr); act.appendChild(cp); p2.appendChild(act); out.appendChild(p2);
+    }).catch(function () { if (my === token) { out.textContent = ""; out.appendChild(el("div", "sum none", location.protocol === "file:" ? "Open this page through a web address, not by double-clicking the file." : "Could not load a label. Check your connection and try again.")); } });
+  }
+
+  function add(d) { if (chosen.indexOf(d) < 0 && chosen.length < 8) chosen.push(d); $("add").value = ""; $("drop").classList.add("hidden"); update(); }
+
+  function suggest() {
+    var q = $("add").value.trim(), box = $("drop"); box.textContent = "";
+    if (q.length < 2) { box.classList.add("hidden"); return; }
+    var res = LabelSearch.findDrugs(q, index.drugs, 40).filter(function (r) { return r.kind === "name" || r.kind === "brand"; }).slice(0, 6);
+    if (!res.length) { var n = el("button", "", "No medicine found"); n.disabled = true; box.appendChild(n); var sg = LabelSearch.suggest(q, index.drugs, 2); if (sg.length) { n.textContent = "No medicine found. Did you mean " + sg[0].via + "?"; n.disabled = false; n.addEventListener("click", function () { $("add").value = sg[0].via; suggest(); }); } box.classList.remove("hidden"); return; }
+    res.forEach(function (r) { var b = el("button"); b.type = "button"; b.appendChild(el("b", "", r.drug.drug)); b.appendChild(el("small", "", (r.kind === "brand" ? "Brand name of this medicine" : "") + (plain[r.drug.drug] ? (r.kind === "brand" ? ". " : "") + plain[r.drug.drug] : "")));
+      b.addEventListener("click", function () { add(r.drug); }); box.appendChild(b); });
+    box.classList.remove("hidden");
+  }
+
+  function init() {
+    Icons.fill();
+    $("add").addEventListener("input", suggest);
+    $("add").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); var f = $("drop").querySelector("button:not([disabled])"); if (f) f.click(); } if (e.key === "Escape") $("drop").classList.add("hidden"); });
+    document.addEventListener("click", function (e) { if (!$("addpanel").contains(e.target)) $("drop").classList.add("hidden"); });
+    EXAMPLES.forEach(function (ex) { var b = el("button", "chip", ex[0]); b.type = "button"; b.addEventListener("click", function () { chosen = ex[1].map(find).filter(Boolean); update(); }); $("try").appendChild(b); });
+    $("foot").textContent = "Source: openFDA drug labels, snapshot " + index.snapshot_date + ". This page only finds places where one label names another medicine in its interaction or \u201cwho should not take it\u201d text. It does not judge risk. Not medical advice.";
+    var m = new URLSearchParams(location.search).get("m"); if (m) chosen = m.split(",").map(find).filter(Boolean).slice(0, 8);
+    update();
+  }
+
+  fetch("data/cards_index.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+    .then(function (c) { cardIndex = c; return fetch("data/plain.json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); })
+    .then(function (pl) { plain = pl || {}; return fetch("data/drugs.json"); })
+    .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+    .then(function (d) { index = d; try { init(); } catch (e) { if (window.console) console.error(e); $("results").appendChild(el("div", "sum none", "Something went wrong on this page. Please refresh it (Ctrl+F5).")); } })
+    .catch(function () { $("results").appendChild(el("div", "sum none", location.protocol === "file:" ? "Open this page through a web address, not by double-clicking the file." : "Could not load the medicine list. Check your connection and try again.")); });
+})();
+</script>
+</body>
+</html>

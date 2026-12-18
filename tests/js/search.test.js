@@ -161,3 +161,16 @@ test("far-off or very short words get no suggestion", () => {
 test("a form word alone finds nothing", () => {
   assert.deepStrictEqual(S.findDrugs("gel", D), []);
 });
+
+test("sentencesMentioning finds sentences that name the other medicine, whole words only", () => {
+  const ps = [
+    { s: "drug_interactions", t: "Warfarin levels may rise. Concomitant use with aspirin increases bleeding risk. Nothing else here." },
+    { s: "indications_and_usage", t: "Aspirin is mentioned here but this is not an interaction section." },
+    { s: "contraindications", t: "Do not use with Coumadin or similar." },
+  ];
+  const r = S.sentencesMentioning(ps, ["aspirin", "Coumadin"], 5);
+  assert.strictEqual(r.length, 2);
+  assert.ok(/bleeding/.test(r[0].text));
+  assert.strictEqual(S.sentencesMentioning(ps, ["pirin"], 5).length, 0);
+  assert.deepStrictEqual(S.sentencesMentioning(ps, ["ab"], 5), []);
+});

@@ -269,7 +269,23 @@
     return (start > 0 ? "\u2026" : "") + text.slice(start, end) + (end < text.length ? "\u2026" : "");
   }
 
-  var api = { search: search, root: root6, tokens: tokens, queryTerms: queryTerms, hintedSections: hintedSections, stem: stem,
+  // Sentences in the interaction and contraindication text that name any of the given medicines (whole words).
+  function sentencesMentioning(passages, names, max) {
+    var list = names.filter(function (n) { return n && n.length >= 4; }).map(function (n) { return n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); });
+    if (!list.length) return [];
+    var re = new RegExp("(^|[^A-Za-z])(" + list.join("|") + ")(?![A-Za-z])", "i"), out = [], seen = {};
+    passages.forEach(function (p) {
+      var base = String(p.s).replace(/_tables$/, "");
+      if (base !== "drug_interactions" && base !== "contraindications") return;
+      String(p.t).replace(/\s+/g, " ").split(/(?<=[.!?])\s+(?=[A-Z0-9(])/).forEach(function (sent) {
+        var m = re.exec(sent), key = sent.slice(0, 80);
+        if (m && !seen[key] && out.length < (max || 3)) { seen[key] = 1; out.push({ section: base, text: sent.length > 420 ? sent.slice(0, 420).replace(/\s+\S*$/, "") + "\u2026" : sent, matched: m[2] }); }
+      });
+    });
+    return out;
+  }
+
+  var api = { sentencesMentioning: sentencesMentioning, search: search, root: root6, tokens: tokens, queryTerms: queryTerms, hintedSections: hintedSections, stem: stem,
               findDrugs: findDrugs, queryGroups: queryGroups, snippet: snippet, suggest: suggest, stripForms: stripForms };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.LabelSearch = api;
 })(typeof self !== "undefined" ? self : this);
