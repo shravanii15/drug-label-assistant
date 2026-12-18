@@ -4,26 +4,26 @@
   "use strict";
   if (window.__labelChat) return; window.__labelChat = true;
   var BASE = (function () { var s = document.currentScript; return s && s.src ? s.src.replace(/[^\/]*(\?.*)?$/, "") : ""; })();
-  var CSS = ".lc-fab{position:fixed;right:18px;bottom:18px;z-index:9998;width:64px;height:64px;border:0;border-radius:50%;cursor:pointer;color:#fff;background:linear-gradient(135deg,#0f5bb0,#7a4cff);box-shadow:0 10px 30px rgba(15,91,176,.45);display:grid;place-items:center}" +
+  var CSS = ".lc-fab{position:fixed;right:18px;bottom:18px;z-index:9998;width:64px;height:64px;border:0;border-radius:50%;cursor:pointer;color:#fff;background:linear-gradient(135deg,#0a6c9e,#12b3a8);box-shadow:0 10px 30px rgba(15,91,176,.45);display:grid;place-items:center}" +
     ".lc-fab:hover{transform:scale(1.06)}.lc-fab:focus-visible,.lc-x:focus-visible,.lc-chip:focus-visible,.lc-send:focus-visible,.lc-in:focus-visible{outline:3px solid #14202b;outline-offset:2px}" +
-    ".lc-fab::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(122,76,255,.5);animation:lcp 2.2s ease-out infinite}@keyframes lcp{from{transform:scale(.85);opacity:1}to{transform:scale(1.35);opacity:0}}" +
+    ".lc-fab::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(18,179,168,.5);animation:lcp 2.2s ease-out infinite}@keyframes lcp{from{transform:scale(.85);opacity:1}to{transform:scale(1.35);opacity:0}}" +
     ".lc-tip{position:fixed;right:92px;bottom:30px;z-index:9997;background:#fff;color:#14202b;border-radius:14px 14px 4px 14px;padding:9px 14px;font:600 .9rem system-ui,sans-serif;box-shadow:0 8px 24px rgba(20,32,43,.2);animation:lcin .5s both .8s}" +
     ".lc-panel{position:fixed;right:18px;bottom:96px;z-index:9999;width:392px;max-width:calc(100vw - 24px);height:600px;max-height:calc(100vh - 116px);background:#fff;border-radius:20px;box-shadow:0 24px 70px rgba(10,20,50,.35);display:none;flex-direction:column;overflow:hidden;font:15px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;color:#14202b;border:1px solid rgba(20,32,43,.1)}" +
     ".lc-panel.open{display:flex;animation:lcin .25s both}@keyframes lcin{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}" +
-    ".lc-head{display:flex;align-items:center;gap:10px;padding:12px 14px;color:#fff;background:linear-gradient(135deg,#0f5bb0,#7a4cff)}" +
-    ".lc-av{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#0f5bb0;flex:0 0 40px}.lc-head b{display:block;line-height:1.2}.lc-head small{opacity:.9;font-size:.78rem}" +
+    ".lc-head{display:flex;align-items:center;gap:10px;padding:12px 14px;color:#fff;background:linear-gradient(135deg,#0a6c9e,#12b3a8)}" +
+    ".lc-av{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#0a6c9e;flex:0 0 40px}.lc-head b{display:block;line-height:1.2}.lc-head small{opacity:.9;font-size:.78rem}" +
     ".lc-x{margin-left:auto;border:0;background:rgba(255,255,255,.2);color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1.1rem}" +
     ".lc-msgs{flex:1 1 auto;overflow:auto;padding:14px;background:#f4f7fb;display:flex;flex-direction:column;gap:10px}" +
     ".lc-b{max-width:88%;padding:10px 13px;border-radius:16px;animation:lcin .25s both;overflow-wrap:anywhere}.lc-b.bot{background:#fff;border:1px solid rgba(20,32,43,.08);border-bottom-left-radius:4px;align-self:flex-start}" +
-    ".lc-b.me{background:#0f5bb0;color:#fff;border-bottom-right-radius:4px;align-self:flex-end}.lc-b p{margin:0 0 6px}.lc-b p:last-child{margin:0}" +
+    ".lc-b.me{background:#0a6c9e;color:#fff;border-bottom-right-radius:4px;align-self:flex-end}.lc-b p{margin:0 0 6px}.lc-b p:last-child{margin:0}" +
     ".lc-b.wide{max-width:96%;width:96%}.lc-dots{display:inline-flex;gap:4px;padding:4px 2px}.lc-dots i{width:7px;height:7px;border-radius:50%;background:#8aa0bb;animation:lcd 1s infinite}.lc-dots i:nth-child(2){animation-delay:.15s}.lc-dots i:nth-child(3){animation-delay:.3s}@keyframes lcd{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-5px);opacity:1}}" +
     ".lc-card{border-radius:12px;padding:10px 12px;margin:6px 0 0;border-left:5px solid}.lc-card h4{margin:0 0 4px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}" +
-    ".lc-card.use{background:#eaf3fe;border-color:#0f5bb0;color:#0f5bb0}.lc-card.dose{background:#e7f6ee;border-color:#1b7a4b;color:#1b7a4b}.lc-card.avoid{background:#fdecea;border-color:#b3261e;color:#b3261e}.lc-card.mix{background:#fff3dd;border-color:#a35a00;color:#a35a00}.lc-card.sos{background:#fdecea;border-color:#b3261e;color:#7a140e}" +
+    ".lc-card.use{background:#eaf3fe;border-color:#0a6c9e;color:#0a6c9e}.lc-card.dose{background:#e7f6ee;border-color:#1b7a4b;color:#1b7a4b}.lc-card.avoid{background:#fdecea;border-color:#b3261e;color:#b3261e}.lc-card.mix{background:#fff3dd;border-color:#a35a00;color:#a35a00}.lc-card.sos{background:#fdecea;border-color:#b3261e;color:#7a140e}" +
     ".lc-card p{color:#14202b;margin:0 0 4px}.lc-card details{margin-top:4px;color:#51606d;font-size:.86rem}.lc-card summary{cursor:pointer;font-weight:600}.lc-card .q{margin:6px 0 0;padding:6px 8px;background:rgba(255,255,255,.7);border-radius:6px;white-space:pre-wrap;color:#14202b}" +
     ".lc-ok{display:inline-block;font-size:.76rem;font-weight:700;color:#1b7a4b;margin-top:4px}.lc-link{font-weight:700;font-size:.88rem}" +
-    ".lc-chips{display:flex;gap:8px;flex-wrap:wrap;padding:8px 12px;background:#f4f7fb;border-top:1px solid rgba(20,32,43,.06)}.lc-chip{font:inherit;font-size:.84rem;border:1px solid #c9d6e6;background:#fff;color:#14202b;border-radius:999px;padding:5px 11px;cursor:pointer}.lc-chip:hover{border-color:#0f5bb0;background:#eef5fd}" +
-    ".lc-form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid rgba(20,32,43,.08);background:#fff}.lc-in{flex:1;min-width:0;font:inherit;border:2px solid #b7c6d9;border-radius:12px;padding:9px 12px}.lc-send{border:0;border-radius:12px;background:#0f5bb0;color:#fff;font-weight:800;padding:0 16px;cursor:pointer}" +
-    ".lc-note{font-size:.74rem;color:#51606d;text-align:center;padding:0 10px 8px;background:#fff}.lc-pick{display:block;width:100%;text-align:left;font:inherit;background:#fff;border:1px solid #c9d6e6;border-radius:10px;padding:7px 10px;margin:5px 0 0;cursor:pointer}.lc-pick:hover{border-color:#0f5bb0;background:#eef5fd}.lc-pick b{text-transform:capitalize}.lc-pick span{color:#0f5bb0;font-size:.84rem;display:block}" +
+    ".lc-chips{display:flex;gap:8px;flex-wrap:wrap;padding:8px 12px;background:#f4f7fb;border-top:1px solid rgba(20,32,43,.06)}.lc-chip{font:inherit;font-size:.84rem;border:1px solid #c9d6e6;background:#fff;color:#14202b;border-radius:999px;padding:5px 11px;cursor:pointer}.lc-chip:hover{border-color:#0a6c9e;background:#eef5fd}" +
+    ".lc-form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid rgba(20,32,43,.08);background:#fff}.lc-in{flex:1;min-width:0;font:inherit;border:2px solid #b7c6d9;border-radius:12px;padding:9px 12px}.lc-send{border:0;border-radius:12px;background:#0a6c9e;color:#fff;font-weight:800;padding:0 16px;cursor:pointer}" +
+    ".lc-note{font-size:.74rem;color:#51606d;text-align:center;padding:0 10px 8px;background:#fff}.lc-pick{display:block;width:100%;text-align:left;font:inherit;background:#fff;border:1px solid #c9d6e6;border-radius:10px;padding:7px 10px;margin:5px 0 0;cursor:pointer}.lc-pick:hover{border-color:#0a6c9e;background:#eef5fd}.lc-pick b{text-transform:capitalize}.lc-pick span{color:#0a6c9e;font-size:.84rem;display:block}" +
     "@media(max-width:520px){.lc-panel{right:8px;left:8px;width:auto;bottom:88px;height:calc(100vh - 104px)}.lc-tip{display:none}}@media print{.lc-fab,.lc-panel,.lc-tip{display:none!important}}@media(prefers-reduced-motion:reduce){.lc-fab::after,.lc-b,.lc-panel.open,.lc-tip{animation:none!important}}";
   var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
 
@@ -44,6 +44,41 @@
   var note = el("div", "lc-note", "Not medical advice. In an emergency call 911.");
   [head, msgs, chips, form, note].forEach(function (n) { panel.appendChild(n); });
   document.body.appendChild(tip); document.body.appendChild(panel); document.body.appendChild(fab);
+
+  /* Voice: read replies aloud (off until switched on) and speak a question (asks permission first). Needs voice.js. */
+  var voiceOn = false;
+  (function () {
+    function withVoice(cb) { if (window.Voice) return cb(); script(BASE + "voice.js?v=1").then(cb, function () {}); }
+    var css = document.createElement("style"); css.textContent = ".lc-vbtn{border:0;background:rgba(255,255,255,.2);color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;display:grid;place-items:center;margin-left:auto}.lc-vbtn.on{background:#fff;color:#0a6c9e}.lc-vbtn+.lc-x{margin-left:6px}.lc-mic{border:0;background:#e8f4f9;color:#074e75;width:42px;border-radius:12px;cursor:pointer;display:grid;place-items:center}.lc-mic.on{background:#ffe4e8;color:#c0182f}";
+    document.head.appendChild(css);
+    var SPK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
+    var MIC = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>';
+    withVoice(function () {
+      if (!Voice.canSpeak && !Voice.canListen) return;
+      if (Voice.canSpeak) {
+        var vb = el("button", "lc-vbtn"); vb.type = "button"; vb.innerHTML = SPK; vb.setAttribute("aria-pressed", "false"); vb.setAttribute("aria-label", "Read replies aloud: off"); head.insertBefore(vb, closeBtn);
+        vb.addEventListener("click", function () { voiceOn = !voiceOn; vb.classList.toggle("on", voiceOn); vb.setAttribute("aria-pressed", String(voiceOn)); vb.setAttribute("aria-label", "Read replies aloud: " + (voiceOn ? "on" : "off")); if (!voiceOn) Voice.stop(); else Voice.speak("Voice is on."); });
+        new MutationObserver(function (list) {
+          if (!voiceOn) return;
+          list.forEach(function (m) { Array.prototype.forEach.call(m.addedNodes, function (n) {
+            if (n.nodeType !== 1 || !/\bbot\b/.test(n.className) || n.querySelector(".lc-dots")) return;
+            setTimeout(function () { if (voiceOn && !n.querySelector(".lc-dots")) Voice.speak((n.innerText || n.textContent || "").replace(/Read more|See the proof[^\n]*/g, "")); }, 1300);
+          }); });
+        }).observe(msgs, { childList: true });
+      }
+      if (Voice.canListen) {
+        var mb = el("button", "lc-mic"); mb.type = "button"; mb.innerHTML = MIC; mb.setAttribute("aria-label", "Speak your question"); form.insertBefore(mb, send);
+        var rec = null;
+        mb.addEventListener("click", function () {
+          if (rec) { try { rec.stop(); } catch (e) {} return; }
+          var r = Voice.listen(function (t, fin) { input.value = t; if (fin) { form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event("submit", { cancelable: true })); } }, function (st, info) {
+            if (st === "listening") mb.classList.add("on"); if (st === "done" || st === "error") { mb.classList.remove("on"); rec = null; }
+          });
+          rec = r || null;
+        });
+      }
+    });
+  })();
 
   var S = { ready: null, drugs: [], plain: {}, cards: [], byName: null, last: null, opened: false, cache: {} };
   var KIND = { use: ["use", "What it is for"], dose: ["dose", "How much to take"], avoid: ["avoid", "Who should not take it"], interactions: ["mix", "What not to mix it with"] };

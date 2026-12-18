@@ -1,0 +1,20 @@
+/* Shared clinic look. Loaded after each page's own styles, so it wins on colours, type and the shared bar and footer. */
+:root { --brand: #0a6c9e; --brand-2: #12b3a8; --brand-d: #074e75; --tint: #e8f4f9; --soft: #f2f8fb; --ink: #0f2a3a; --ink-2: #4d6475; --grid: #dfeaf0; --border: rgba(15,42,58,.12); --focus: #0a4f7a; --use: #0a6c9e; --use-t: #e6f2f9; }
+body { font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; color: var(--ink); }
+h1, h2, h3 { letter-spacing: -0.02em; }
+.lc-sos { background: #7a1020; color: #fff; font: 600 .84rem/1.3 system-ui, sans-serif; text-align: center; padding: 7px 12px; }
+.lc-sos a { color: #fff; }
+.lc-sos span { opacity: .92; font-weight: 500; }
+.top { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--grid); box-shadow: 0 2px 14px rgba(15,42,58,.05); }
+.nav .logo .mark, .nav .logo span.mark { background: linear-gradient(135deg, var(--brand), var(--brand-2)); }
+.nav a[aria-current="page"] { border-bottom-color: var(--brand-2); }
+.lc-foot { margin-top: 56px; background: #0b2433; color: #cfe1ea; font: .92rem/1.55 system-ui, sans-serif; }
+.lc-foot .in { max-width: 1180px; margin: 0 auto; padding: 34px 20px 26px; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; }
+.lc-foot h4 { margin: 0 0 8px; color: #fff; font-size: .95rem; }
+.lc-foot a { color: #8fd6e8; text-decoration: none; display: block; padding: 2px 0; }
+.lc-foot a:hover { text-decoration: underline; }
+.lc-foot p { margin: 0 0 8px; }
+.lc-foot .fine { grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,.12); padding-top: 14px; font-size: .8rem; color: #98b4c2; }
+.lc-foot .num { display: inline-block; background: rgba(255,255,255,.1); border-radius: 8px; padding: 2px 8px; color: #fff; font-weight: 700; }
+@media (max-width: 760px) { .lc-foot .in { grid-template-columns: 1fr; } }
+@media print { .lc-sos, .lc-foot { display: none; } }

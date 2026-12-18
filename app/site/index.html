@@ -3,251 +3,300 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Label Check: simple answers from your medicine's FDA label</title>
-<meta name="description" content="Search a condition or a medicine. Get simple answers with the proof from its FDA label. Not medical advice.">
+<title>Label Check: understand your medicine in plain words</title>
+<meta name="description" content="Search a medicine or a health problem. Get four plain answers from the official FDA label, with the proof. Not medical advice.">
 <style>
-:root { color-scheme: light; --ink: #14202b; --ink-2: #51606d; --grid: #e6ebf0; --border: rgba(20,32,43,0.12); --brand: #0f5bb0; --brand-2: #257de0; --tint: #eef5fd; --focus: #1757ac;
-  --use: #0f5bb0; --use-t: #eaf3fe; --dose: #1b7a4b; --dose-t: #e7f6ee; --avoid: #b3261e; --avoid-t: #fdecea; --mix: #a35a00; --mix-t: #fff3dd; }
+:root { color-scheme: light; --ink: #0f2a3a; --ink-2: #4d6475; --grid: #dfeaf0; --brand: #0a6c9e; --brand-d: #074e75; --brand-2: #12b3a8; --tint: #e8f4f9; --soft: #f2f8fb; --focus: #0a4f7a;
+  --use: #0a6c9e; --use-t: #e6f2f9; --dose: #1b7a4b; --dose-t: #e7f6ee; --avoid: #b3261e; --avoid-t: #fdecea; --mix: #a35a00; --mix-t: #fff3dd; }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.55 "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; }
 a { color: var(--brand); }
-a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
-.nav { display: flex; gap: 20px; align-items: center; padding: 14px 0; font-size: .95rem; flex-wrap: wrap; }
-.nav .logo { font-weight: 700; color: var(--ink); text-decoration: none; margin-right: auto; display: flex; align-items: center; gap: 8px; }
-.nav .logo span.mark { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--brand); color: #fff; }
-.nav a { color: var(--ink-2); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
-.nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--brand-2); font-weight: 600; }
-.hero { background: linear-gradient(180deg, var(--tint), #fff); padding: 40px 0 26px; }
-.split { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 36px; align-items: center; }
-.hero .left { text-align: left; }
-.hero .chips { justify-content: flex-start; }
-.hero .search { margin: 0; max-width: none; }
-.hero .lead { margin: 0 0 22px; }
-.hero .demo { max-width: none; background: #fff; margin: 0; }
-.combo { display: flex; align-items: center; gap: 14px; margin: 18px 0 0; padding: 14px 16px; border-radius: 14px; background: var(--mix-t); color: #6b3b00; text-decoration: none; border: 1px solid #f2d9a8; }
-.combo:hover { background: #ffecc2; }
-.combo .ico { flex: 0 0 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: #fff; color: var(--mix); }
-.combo b { color: var(--ink); }
-.combo.lab { background: #eef1ff; color: #2a2f7a; border-color: #cfd5ff; margin-top: 10px; }
-.combo.lab:hover { background: #e2e7ff; }
-.combo.lab .ico { color: #4a4fd8; }
-.herohead { display: flex; align-items: center; gap: 18px; margin: 0 0 10px; }
-.herohead h1 { margin: 0; }
-.heroart { color: var(--brand); flex: 0 0 auto; }
-.q .pic { display: block; }
-@media (max-width: 520px) { .heroart { display: none; } }
-.sugg { position: absolute; top: 62px; left: 0; right: 0; z-index: 20; background: #fff; border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 14px 40px rgba(20,32,43,.18); overflow: hidden; text-align: left; }
+.nav { display: flex; gap: 22px; align-items: center; padding: 12px 0; font-size: .95rem; flex-wrap: wrap; }
+.nav .logo { font-weight: 800; font-size: 1.1rem; color: var(--ink); text-decoration: none; margin-right: auto; display: flex; align-items: center; gap: 9px; }
+.nav .logo .mark { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #fff; }
+.nav a { color: var(--ink-2); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; font-weight: 500; }
+.nav a:hover { color: var(--ink); }
+.nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--brand-2); font-weight: 700; }
+.nav button.cta { font: inherit; font-weight: 700; color: #fff; border: 0; background: linear-gradient(135deg, var(--brand), #3a6fe0); border-radius: 12px; padding: 9px 16px; cursor: pointer; }
+.nav button.cta:hover { filter: brightness(1.08); }
+
+.hero { position: relative; overflow: hidden; background: radial-gradient(900px 480px at 85% 10%, #d6f3ef 0%, transparent 60%), radial-gradient(800px 500px at 0% 0%, #dcebfb 0%, transparent 60%), linear-gradient(180deg, #f3fafc, #fff); padding: 46px 0 40px; }
+.split { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 40px; align-items: center; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: .85rem; font-weight: 700; color: var(--brand-d); background: #fff; border: 1px solid var(--grid); border-radius: 999px; padding: 5px 14px 5px 8px; box-shadow: 0 4px 14px rgba(15,42,58,.06); }
+.eyebrow i { width: 9px; height: 9px; border-radius: 50%; background: #25c27a; box-shadow: 0 0 0 0 rgba(37,194,122,.6); animation: live 1.8s infinite; display: block; }
+@keyframes live { 70% { box-shadow: 0 0 0 9px rgba(37,194,122,0); } 100% { box-shadow: 0 0 0 0 rgba(37,194,122,0); } }
+h1 { font-size: clamp(2.2rem, 5.4vw, 3.7rem); line-height: 1.04; letter-spacing: -0.035em; margin: 16px 0 14px; }
+h1 em { font-style: normal; background: linear-gradient(90deg, var(--brand), var(--brand-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lead { font-size: 1.2rem; color: var(--ink-2); margin: 0 0 24px; max-width: 34em; }
+.search { position: relative; display: flex; gap: 8px; background: #fff; padding: 8px; border-radius: 18px; box-shadow: 0 18px 50px rgba(10,60,100,.16); border: 1px solid var(--grid); }
+.search input { flex: 1 1 auto; min-width: 0; font: inherit; font-size: 1.1rem; padding: 12px 14px; border: 0; background: transparent; }
+.search input:focus-visible { outline: none; }
+.search .mic, .search .go { font: inherit; border: 0; cursor: pointer; border-radius: 12px; min-height: 52px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.search .mic { width: 52px; background: var(--soft); color: var(--brand-d); } .search .mic:hover { background: var(--tint); }
+.search .mic[hidden] { display: none; }
+.search .mic.on { background: #ffe4e8; color: #c0182f; animation: pulse 1.2s infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 8px rgba(192,24,47,.15); } }
+.search .go { padding: 0 24px; font-weight: 800; color: #fff; background: linear-gradient(135deg, var(--brand), var(--brand-2)); }
+.search .go:hover { filter: brightness(1.07); }
+.sugg { position: absolute; top: 70px; left: 0; right: 0; z-index: 30; background: #fff; border: 1px solid var(--grid); border-radius: 16px; box-shadow: 0 18px 44px rgba(15,42,58,.2); overflow: hidden; }
+.sugg[hidden] { display: none; }
 .sugg button { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; font: inherit; color: inherit; background: #fff; border: 0; border-bottom: 1px solid var(--grid); padding: 10px 14px; cursor: pointer; }
 .sugg button:last-child { border-bottom: 0; } .sugg button:hover, .sugg button.on { background: var(--tint); }
-.sugg .ic { flex: 0 0 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--tint); color: var(--brand); }
+.sugg .ic { flex: 0 0 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--tint); color: var(--brand); }
 .sugg b { text-transform: capitalize; display: block; line-height: 1.2; } .sugg small { color: var(--brand); font-weight: 600; }
-.chatbtn { display: flex; align-items: center; gap: 12px; margin: 14px 0 0; width: 100%; text-align: left; font: inherit; color: #fff; background: linear-gradient(135deg, #0f5bb0, #7a4cff); border: 0; border-radius: 14px; padding: 12px 16px; cursor: pointer; box-shadow: 0 10px 26px rgba(15,91,176,.3); }
-.chatbtn:hover { filter: brightness(1.08); transform: translateY(-1px); } .chatbtn small { opacity: .9; }
-.float { position: absolute; pointer-events: none; opacity: .9; animation: floaty 7s ease-in-out infinite; }
-@keyframes floaty { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-16px) rotate(calc(var(--r, 0deg) + 8deg)); } }
-.hero { position: relative; overflow: hidden; }
-.today { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 18px; align-items: stretch; border: 1px solid var(--border); border-radius: 20px; padding: 18px; box-shadow: 0 6px 24px rgba(20,32,43,.06); }
-.today .tl { border-radius: 14px; background: linear-gradient(160deg, #eef5fd, #f3ecff); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 14px; color: var(--brand); }
-.today .tl small { color: var(--ink-2); display: block; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: .72rem; }
-.today .tl h3 { margin: 6px 0 2px; font-size: 1.5rem; text-transform: capitalize; color: var(--ink); } .today .tl p { margin: 0; font-weight: 600; }
-.today .tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.today .tr div { border-radius: 12px; padding: 10px 12px; font-size: .95rem; } .today .tr b { display: block; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; }
-.today .tr .use { background: var(--use-t); color: var(--use); } .today .tr .dose { background: var(--dose-t); color: var(--dose); } .today .tr .avoid { background: var(--avoid-t); color: var(--avoid); }
-.today .tr .go { background: var(--brand); color: #fff; display: flex; align-items: center; justify-content: center; text-decoration: none; font-weight: 700; }
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s, transform .6s; } .reveal.in { opacity: 1; transform: none; }
-@media (max-width: 760px) { .today { grid-template-columns: 1fr; } .today .tr { grid-template-columns: 1fr; } }
-@media (prefers-reduced-motion: reduce) { .float { animation: none; } .reveal { opacity: 1; transform: none; transition: none; } }
-.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
-.tile { display: flex; align-items: center; gap: 12px; font: inherit; font-weight: 600; text-align: left; color: var(--ink); background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 14px; cursor: pointer; text-decoration: none; }
-.tile:hover { border-color: var(--brand-2); background: var(--tint); }
-.tile .ico { flex: 0 0 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--tint); color: var(--brand); }
-@media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
-h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 10px; }
-.lead { font-size: 1.2rem; color: var(--ink-2); margin: 0 auto 24px; max-width: 30em; }
-.search { display: flex; gap: 10px; max-width: 600px; margin: 0 auto; }
-.search input { flex: 1 1 auto; font: inherit; font-size: 1.1rem; padding: 14px 16px; min-height: 56px; border: 2px solid #9db1c4; border-radius: 14px; background: #fff; }
-.search button { font: inherit; font-weight: 700; color: #fff; background: var(--brand); border: 0; border-radius: 14px; padding: 0 24px; min-height: 56px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
-.search button:hover { background: #0b4a91; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; justify-content: center; }
-.chip { font: inherit; font-size: .95rem; color: var(--ink); background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+.listen { margin: 8px 4px 0; min-height: 22px; color: var(--brand-d); font-weight: 600; font-size: .95rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.chip { font: inherit; font-size: .93rem; color: var(--ink); background: #fff; border: 1px solid var(--grid); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
 .chip:hover { border-color: var(--brand-2); background: var(--tint); }
-.safe { display: inline-flex; align-items: center; gap: 8px; margin: 20px 0 0; font-size: .92rem; background: var(--mix-t); color: #6b3b00; padding: 7px 14px; border-radius: 999px; }
-h2 { font-size: 1.5rem; margin: 0 0 16px; text-align: center; letter-spacing: -0.01em; }
-section { padding: 34px 0 6px; }
-.four { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-.q { border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
-.q .ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: #fff; }
-.q b { font-size: 1.05rem; line-height: 1.25; color: var(--ink); }
-.q.use { background: var(--use-t); color: var(--use); } .q.dose { background: var(--dose-t); color: var(--dose); }
-.q.avoid { background: var(--avoid-t); color: var(--avoid); } .q.mix { background: var(--mix-t); color: var(--mix); }
-.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; text-align: center; }
-.step .ico { width: 64px; height: 64px; margin: 0 auto 10px; border-radius: 50%; display: grid; place-items: center; background: var(--tint); color: var(--brand); }
-.step b { display: block; font-size: 1.1rem; }
-.step span.s { color: var(--ink-2); font-size: .95rem; }
-.demo { border: 1px solid var(--border); border-radius: 18px; padding: 18px; box-shadow: 0 6px 24px rgba(20,32,43,.06); max-width: 720px; margin: 0 auto; }
-.demo h3 { margin: 0 0 12px; font-size: 1.15rem; display: flex; align-items: center; gap: 6px; }
-.row { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--grid); }
-.row .ico { flex: 0 0 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; }
-.row.use .ico { background: var(--use-t); color: var(--use); } .row.dose .ico { background: var(--dose-t); color: var(--dose); }
-.row.avoid .ico { background: var(--avoid-t); color: var(--avoid); } .row.mix .ico { background: var(--mix-t); color: var(--mix); }
-.row.none .ico { background: #eef0f2; color: #6a7783; }
-.row small { display: block; color: var(--ink-2); font-size: .82rem; font-weight: 600; }
-.row p { margin: 0; }
-.demo .more { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-weight: 700; text-decoration: none; }
-.trust { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-.pill { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--border); border-radius: 999px; padding: 9px 16px; font-weight: 600; font-size: .95rem; }
-.pill svg { color: var(--dose); }
-.nums { text-align: center; color: var(--ink-2); margin: 16px 0 0; font-size: .95rem; }
-.nums b { color: var(--ink); }
-.cta { text-align: center; padding: 30px 0 10px; }
-.cta a.big { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: #fff; background: var(--brand); text-decoration: none; border-radius: 14px; padding: 15px 32px; font-size: 1.1rem; }
-footer { border-top: 1px solid var(--grid); margin-top: 34px; padding: 18px 0 36px; color: var(--ink-2); font-size: .82rem; text-align: center; }
-@media (max-width: 520px) { .search { flex-direction: column; } .search button { justify-content: center; } }
+.trust { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 22px 0 0; color: var(--ink-2); font-size: .93rem; font-weight: 600; }
+.trust span { display: inline-flex; align-items: center; gap: 7px; } .trust svg { color: var(--brand-2); }
+.float { position: absolute; pointer-events: none; animation: floaty 7s ease-in-out infinite; }
+@keyframes floaty { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-16px) rotate(calc(var(--r, 0deg) + 8deg)); } }
+
+.stagewrap { position: relative; display: grid; place-items: center; min-height: 560px; }
+.glow { position: absolute; width: 440px; height: 440px; max-width: 100%; border-radius: 50%; background: radial-gradient(circle, rgba(18,179,168,.35), transparent 65%); filter: blur(10px); }
+.phone { position: relative; width: 322px; height: 560px; border-radius: 44px; background: #0d2433; padding: 11px; box-shadow: 0 40px 80px rgba(10,60,100,.35), inset 0 0 0 2px #27475c; }
+.screen { width: 100%; height: 100%; border-radius: 34px; background: #f4f8fb; overflow: hidden; display: flex; flex-direction: column; position: relative; }
+.notch { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 96px; height: 22px; background: #0d2433; border-radius: 12px; z-index: 3; }
+.ph-head { padding: 38px 14px 10px; color: #fff; background: linear-gradient(135deg, var(--brand), #4b6fe0); display: flex; align-items: center; gap: 10px; }
+.ph-av { width: 34px; height: 34px; border-radius: 50%; background: #fff; color: var(--brand); display: grid; place-items: center; flex: 0 0 34px; }
+.ph-head b { display: block; font-size: .92rem; line-height: 1.1; } .ph-head small { font-size: .72rem; opacity: .9; }
+.ph-msgs { flex: 1; padding: 12px; display: flex; flex-direction: column; gap: 9px; overflow: hidden; justify-content: flex-end; }
+.pb { max-width: 92%; padding: 9px 12px; border-radius: 15px; font-size: .86rem; line-height: 1.4; animation: popin .3s both; }
+.pb.me { align-self: flex-end; background: var(--brand); color: #fff; border-bottom-right-radius: 4px; }
+.pb.bot { align-self: flex-start; background: #fff; border: 1px solid var(--grid); border-bottom-left-radius: 4px; }
+.pb .card { margin-top: 6px; border-left: 4px solid; border-radius: 9px; padding: 7px 9px; font-size: .8rem; }
+.pb .card b { display: block; font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px; }
+.pb .card.use { background: var(--use-t); border-color: var(--use); color: var(--use); } .pb .card.mix { background: var(--mix-t); border-color: var(--mix); color: var(--mix); }
+.pb .card span { color: var(--ink); display: block; }
+.pb .ok { display: block; margin-top: 4px; font-size: .7rem; font-weight: 700; color: var(--dose); }
+@keyframes popin { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: none; } }
+.dotsx { display: inline-flex; gap: 4px; } .dotsx i { width: 6px; height: 6px; border-radius: 50%; background: #8aa0bb; animation: bounce 1s infinite; } .dotsx i:nth-child(2) { animation-delay: .15s; } .dotsx i:nth-child(3) { animation-delay: .3s; }
+@keyframes bounce { 0%, 60%, 100% { transform: none; opacity: .5; } 30% { transform: translateY(-4px); opacity: 1; } }
+.ph-in { margin: 8px 10px 12px; background: #fff; border: 1px solid var(--grid); border-radius: 14px; padding: 9px 12px; font-size: .84rem; color: var(--ink-2); min-height: 38px; display: flex; align-items: center; }
+.ph-in .caret { width: 2px; height: 14px; background: var(--brand); animation: blink 1s steps(2) infinite; display: inline-block; margin-left: 1px; } @keyframes blink { 50% { opacity: 0; } }
+.badge { position: absolute; background: #fff; border-radius: 16px; box-shadow: 0 16px 40px rgba(10,60,100,.2); padding: 10px 14px; font-size: .84rem; font-weight: 700; display: flex; align-items: center; gap: 9px; animation: floaty2 6s ease-in-out infinite; z-index: 4; }
+.badge small { display: block; font-weight: 500; color: var(--ink-2); font-size: .74rem; }
+.badge .bi { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; flex: 0 0 34px; }
+.badge.b1 { left: -28px; top: 120px; } .badge.b1 .bi { background: var(--dose-t); color: var(--dose); }
+.badge.b2 { right: -34px; top: 300px; animation-delay: -2s; } .badge.b2 .bi { background: var(--mix-t); color: var(--mix); }
+.badge.b3 { left: -14px; bottom: 56px; animation-delay: -4s; } .badge.b3 .bi { background: #fde6ea; }
+@keyframes floaty2 { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.beat path { fill: none; stroke: #e0344f; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 160; stroke-dashoffset: 160; animation: draw 2.2s linear infinite; }
+@keyframes draw { to { stroke-dashoffset: -160; } }
+
+section { padding: 52px 0 6px; }
+.sec-h { text-align: center; max-width: 40em; margin: 0 auto 26px; }
+.sec-h h2 { font-size: clamp(1.7rem, 3.6vw, 2.4rem); line-height: 1.1; margin: 0 0 8px; letter-spacing: -0.03em; }
+.sec-h p { color: var(--ink-2); margin: 0; font-size: 1.08rem; }
+.sec-h .tag { display: inline-block; font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--brand-2); margin-bottom: 6px; }
+.strip { background: linear-gradient(135deg, #0a4f7a, #0a6c9e 55%, #0f9a98); color: #fff; }
+.strip .in { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 26px 0; text-align: center; }
+.strip b { display: block; font-size: 2.3rem; line-height: 1.1; font-variant-numeric: tabular-nums; } .strip span { opacity: .9; font-size: .93rem; }
+
+.video { max-width: 920px; margin: 0 auto; border-radius: 24px; overflow: hidden; background: #0b2433; box-shadow: 0 30px 70px rgba(10,60,100,.3); }
+.vstage { position: relative; height: 380px; background: radial-gradient(600px 300px at 70% 0%, #14506b, transparent 70%), linear-gradient(160deg, #0b2f46, #0b2433); overflow: hidden; }
+.sc { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; visibility: hidden; transition: opacity .5s; padding: 10px; }
+.sc.on { opacity: 1; visibility: visible; }
+.vcap { padding: 14px 20px 6px; color: #fff; font-size: 1.12rem; font-weight: 600; min-height: 66px; background: #0b2433; }
+.vbar { display: flex; gap: 6px; align-items: center; padding: 6px 16px 14px; background: #0b2433; flex-wrap: wrap; }
+.vbar .seg { flex: 1 1 24px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.18); overflow: hidden; border: 0; padding: 0; cursor: pointer; }
+.vbar .seg i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--brand-2), #7ad7ff); }
+.vbar .seg.done i { width: 100%; } .vbar .seg.now i { width: 100%; transition: width 6.5s linear; }
+.vbtn { font: inherit; font-weight: 700; color: #fff; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); border-radius: 10px; padding: 7px 12px; cursor: pointer; }
+.vbtn:hover { background: rgba(255,255,255,.2); } .vbtn.play { background: linear-gradient(135deg, var(--brand-2), var(--brand)); border: 0; min-width: 76px; }
+.vlab { color: #cfe1ea; font-size: .88rem; display: inline-flex; gap: 6px; align-items: center; margin-left: auto; cursor: pointer; }
+.scn { color: #fff; text-align: center; width: min(560px, 92%); }
+.mock { background: #fff; color: var(--ink); border-radius: 16px; padding: 12px 14px; box-shadow: 0 16px 40px rgba(0,0,0,.35); text-align: left; }
+.sc.on .typed { overflow: hidden; white-space: nowrap; display: inline-block; vertical-align: bottom; width: 0; animation: typing 1.6s steps(6) .4s forwards; border-right: 2px solid var(--brand); } @keyframes typing { to { width: 6.2ch; } }
+.sc .pop { opacity: 0; transform: translateY(14px) scale(.96); } .sc.on .pop { animation: popin .5s forwards; animation-delay: var(--d, 0s); }
+.four { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; text-align: left; }
+.four div { border-radius: 14px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; font-weight: 700; font-size: .95rem; }
+.four .u { background: var(--use-t); color: var(--use); } .four .d { background: var(--dose-t); color: var(--dose); } .four .a { background: var(--avoid-t); color: var(--avoid); } .four .m { background: var(--mix-t); color: var(--mix); }
+.paper { background: #fff; color: var(--ink); border-radius: 12px; padding: 14px 16px; text-align: left; font-size: .86rem; box-shadow: 0 16px 40px rgba(0,0,0,.35); }
+.paper .ln { height: 8px; border-radius: 4px; background: #dfe8ee; margin: 7px 0; } .paper .hl { background: #ffe58a; border-radius: 4px; padding: 2px 6px; display: inline-block; }
+.sc.on .hl { animation: glowhl 1.6s ease-in-out infinite; } @keyframes glowhl { 50% { box-shadow: 0 0 0 6px rgba(255,229,138,.5); } }
+.pillrow { display: flex; justify-content: center; height: 120px; position: relative; width: 320px; max-width: 100%; margin: 0 auto; }
+.pillrow .p1, .pillrow .p2 { position: absolute; top: 40px; } .pillrow .p1 { left: 0; } .pillrow .p2 { right: 0; }
+.sc.on .p1 { animation: slideR 1.4s ease-in-out forwards; } .sc.on .p2 { animation: slideL 1.4s ease-in-out forwards; }
+@keyframes slideR { to { left: 80px; } } @keyframes slideL { to { right: 80px; } }
+.warnpop { position: absolute; top: -6px; left: 50%; transform: translateX(-50%) scale(0); } .sc.on .warnpop { animation: wp .5s 1.3s forwards cubic-bezier(.3,1.6,.5,1); } @keyframes wp { to { transform: translateX(-50%) scale(1); } }
+.waves { position: relative; width: 160px; height: 160px; margin: 0 auto; display: grid; place-items: center; }
+.waves i { position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(122,215,255,.7); opacity: 0; } .sc.on .waves i { animation: ring 2s infinite; } .waves i:nth-child(2) { animation-delay: .6s !important; } .waves i:nth-child(3) { animation-delay: 1.2s !important; }
+@keyframes ring { from { transform: scale(.4); opacity: .9; } to { transform: scale(1.1); opacity: 0; } }
+.micbig { width: 76px; height: 76px; border-radius: 50%; background: linear-gradient(135deg, var(--brand-2), var(--brand)); display: grid; place-items: center; color: #fff; z-index: 1; }
+
+.services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.svc { display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: inherit; border: 1px solid var(--grid); border-radius: 22px; padding: 20px; background: #fff; transition: transform .2s, box-shadow .2s; }
+.svc:hover { transform: translateY(-6px); box-shadow: 0 22px 44px rgba(10,60,100,.14); }
+.svc .pic { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; }
+.svc h3 { margin: 0; font-size: 1.15rem; } .svc p { margin: 0; color: var(--ink-2); font-size: .95rem; } .svc .more { margin-top: auto; font-weight: 700; color: var(--brand); }
+.svc.s1 .pic { background: var(--use-t); color: var(--use); } .svc.s2 .pic { background: var(--mix-t); color: var(--mix); } .svc.s3 .pic { background: #efe8ff; color: #6a3fd8; } .svc.s4 .pic { background: var(--dose-t); color: var(--dose); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+.tile { display: flex; align-items: center; gap: 12px; font: inherit; font-weight: 600; text-align: left; color: var(--ink); background: #fff; border: 1px solid var(--grid); border-radius: 16px; padding: 14px; cursor: pointer; text-decoration: none; transition: transform .15s, box-shadow .15s; }
+.tile:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(10,60,100,.12); border-color: var(--brand-2); }
+.tile .ico { flex: 0 0 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--tint); color: var(--brand); }
+.today { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 18px; border: 1px solid var(--grid); border-radius: 24px; padding: 18px; box-shadow: 0 10px 36px rgba(10,60,100,.08); background: #fff; }
+.today .tl { border-radius: 18px; background: linear-gradient(160deg, #e6f4f9, #ece9ff); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16px; color: var(--brand); }
+.today .tl small { color: var(--ink-2); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .72rem; } .today .tl h3 { margin: 6px 0 2px; font-size: 1.6rem; text-transform: capitalize; color: var(--ink); } .today .tl p { margin: 0; font-weight: 600; }
+.today .tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.today .tr div { border-radius: 14px; padding: 12px 14px; font-size: .96rem; } .today .tr b { display: block; font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 2px; }
+.today .tr .use { background: var(--use-t); color: var(--use); } .today .tr .dose { background: var(--dose-t); color: var(--dose); } .today .tr .avoid { background: var(--avoid-t); color: var(--avoid); }
+.today .tr .go { background: var(--brand); color: #fff; display: flex; align-items: center; justify-content: center; text-decoration: none; font-weight: 700; text-align: center; border-radius: 14px; padding: 12px 14px; }
+.honest { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; } .hn { border-radius: 22px; padding: 22px; background: var(--soft); border: 1px solid var(--grid); } .hn b { font-size: 2.6rem; line-height: 1.05; display: block; font-variant-numeric: tabular-nums; color: var(--brand-d); } .hn span { color: var(--ink-2); }
+.faq { max-width: 820px; margin: 0 auto; } .faq details { border: 1px solid var(--grid); border-radius: 16px; padding: 14px 18px; margin: 0 0 10px; background: #fff; } .faq summary { cursor: pointer; font-weight: 700; } .faq p { margin: 8px 0 0; color: var(--ink-2); }
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s, transform .7s; } .reveal.in { opacity: 1; transform: none; }
+@media (max-width: 980px) { .split { grid-template-columns: 1fr; } .services { grid-template-columns: repeat(2, 1fr); } .honest { grid-template-columns: 1fr; } .today { grid-template-columns: 1fr; } .today .tr { grid-template-columns: 1fr; } .strip .in { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .badge { display: none; } .services { grid-template-columns: 1fr; } .vstage { height: 420px; } .search .go .t { display: none; } .four { grid-template-columns: 1fr; } .phone { transform: scale(.92); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } .sc .pop { opacity: 1; transform: none; } .sc.on .typed { width: 6.2ch; } }
 </style>
+<link rel="stylesheet" href="theme.css?v=1">
 </head>
 <body>
-<div class="wrap">
-  <nav class="nav" aria-label="Pages"><a class="logo" href="index.html"><span class="mark" data-icon="pill" data-size="18"></span>Label Check</a>
-    <a href="index.html" aria-current="page">Home</a> <a href="check.html">Check together</a> <a href="ask.html">Find a medicine</a> <a href="results.html">Results</a> <a href="coverage.html">Coverage</a></nav>
-</div>
+<header class="top"><div class="wrap">
+  <nav class="nav" aria-label="Pages"><a class="logo" href="index.html"><span class="mark" data-icon="pill" data-size="20"></span>Label Check</a>
+    <a href="index.html" aria-current="page">Home</a> <a href="check.html">Check together</a> <a href="ask.html">Find a medicine</a> <a href="results.html">Results</a> <a href="coverage.html">Coverage</a>
+    <button class="cta" type="button" id="navchat">Chat with us</button></nav>
+</div></header>
 
 <main>
-<div class="hero"><svg class="float" style="left:3%;top:18px;--r:-20deg" width="46" height="46" viewBox="0 0 96 96" aria-hidden="true"><g fill="none" stroke="#257de0" stroke-width="5" stroke-linecap="round"><rect x="10" y="34" width="76" height="28" rx="14" fill="#cfe3fb"/><path d="M48 34v28"/></g></svg><svg class="float" style="right:4%;bottom:14px;--r:25deg;animation-delay:-3s" width="54" height="54" viewBox="0 0 96 96" aria-hidden="true"><g fill="none" stroke="#7a4cff" stroke-width="5" stroke-linecap="round"><rect x="10" y="34" width="76" height="28" rx="14" fill="#e6dcff"/><path d="M48 34v28"/></g></svg><svg class="float" style="left:46%;top:6px;--r:10deg;animation-delay:-5s" width="30" height="30" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="34" fill="#dff5e9" stroke="#1b7a4b" stroke-width="6"/></svg><div class="wrap"><div class="split">
-  <div class="left">
-    <div class="herohead"><span class="heroart" data-art="bottle" data-size="104"></span><h1>Understand your medicine, fast.</h1></div>
-    <p class="lead">Type a health problem or a medicine. Get simple answers, with proof from the official FDA label.</p>
-    <form class="search" id="search" role="search" autocomplete="off" style="position:relative">
-      <input id="q" type="search" aria-label="A health problem, a brand name or a medicine" placeholder="Try: high blood pressure">
-      <button type="submit"><span data-icon="search" data-size="20"></span>Search</button>
-      <div class="sugg" id="sugg" role="listbox" hidden></div>
-    </form>
-    <div class="chips" id="chips"></div>
-    <button type="button" class="chatbtn" id="chatbtn"><span data-icon="help" data-size="22"></span><span><b>Not sure? Chat with the helper</b><br><small>Ask in plain words. It answers only from FDA label text.</small></span></button>
-    <a class="combo" href="check.html"><span class="ico" data-icon="warn" data-size="26"></span><span><b>Taking more than one medicine?</b><br>Check if their labels warn about each other. Get one sheet for your pharmacist.</span><span data-icon="arrow" data-size="20"></span></a>
-    <div class="safe"><span data-icon="warn" data-size="18"></span><span><b>Not medical advice.</b> Ask a pharmacist or doctor.</span></div>
-  </div>
-  <div class="demo" id="demo"><p class="nums">Loading an example&hellip;</p></div>
+<div class="hero">
+  <svg class="float" style="left:2%;top:26px;--r:-20deg" width="52" height="52" viewBox="0 0 96 96" aria-hidden="true"><g fill="none" stroke="#257de0" stroke-width="5" stroke-linecap="round"><rect x="10" y="34" width="76" height="28" rx="14" fill="#cfe3fb"/><path d="M48 34v28"/></g></svg>
+  <svg class="float" style="left:44%;top:10px;--r:10deg;animation-delay:-5s" width="30" height="30" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="34" fill="#d9f4ee" stroke="#12b3a8" stroke-width="7"/></svg>
+  <div class="wrap"><div class="split">
+    <div>
+      <span class="eyebrow"><i></i>Based on official FDA drug labels</span>
+      <h1>Understand your medicine, <em>in plain words.</em></h1>
+      <p class="lead">Search a medicine or a health problem and get four simple answers, with the proof from the label. Type it, say it, or just chat.</p>
+      <form class="search" id="search" role="search" autocomplete="off">
+        <input id="q" type="search" aria-label="A health problem, a brand name or a medicine" placeholder="Try: high blood pressure">
+        <button type="button" class="mic" id="mic" aria-label="Search with your voice" hidden><span data-icon="mic" data-size="22"></span></button>
+        <button type="submit" class="go"><span data-icon="search" data-size="20"></span><span class="t">Search</span></button>
+        <div class="sugg" id="sugg" role="listbox" hidden></div>
+      </form>
+      <div class="listen" id="listen" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <div class="trust">
+        <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/></svg>Shows its proof</span>
+        <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>No sign-up, no waiting</span>
+        <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg>Says &ldquo;not sure&rdquo; when it is</span>
+      </div>
+    </div>
+    <div class="stagewrap">
+      <div class="glow"></div>
+      <div class="badge b1"><span class="bi" data-icon="shield" data-size="20"></span><span>Checked against the label<small>Every answer, every time</small></span></div>
+      <div class="badge b2"><span class="bi" data-icon="warn" data-size="20"></span><span>Medicines that clash<small>Found in the labels</small></span></div>
+      <div class="badge b3"><span class="bi"><svg class="beat" viewBox="0 0 90 24" width="30" height="20" aria-hidden="true"><path d="M2 12h20l5-9 8 18 6-12 5 3h42"/></svg></span><span>Live answers<small>In plain words</small></span></div>
+      <div class="phone" role="img" aria-label="Animated example of a chat about medicines">
+        <div class="screen"><div class="notch"></div>
+          <div class="ph-head"><span class="ph-av" data-icon="pill" data-size="20"></span><span><b>Label Check helper</b><small>Answers only from FDA labels</small></span></div>
+          <div class="ph-msgs" id="phmsgs"></div>
+          <div class="ph-in"><span id="phin"></span><span class="caret"></span></div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<div class="strip"><div class="wrap"><div class="in" id="strip">
+  <div><b data-n="590">0</b><span>prescription medicines</span></div>
+  <div><b data-n="2915">0</b><span>official labels read</span></div>
+  <div><b data-n="4">0</b><span>plain answers for each</span></div>
+  <div><b data-n="0">0</b><span>sign-ups or fees</span></div>
 </div></div></div>
 
 <div class="wrap">
-  <section aria-labelledby="h-today" class="reveal">
-    <h2 id="h-today">Medicine of the day</h2>
-    <div class="today" id="today"><p class="nums">Loading today&rsquo;s medicine&hellip;</p></div>
-  </section>
-
-  <section aria-labelledby="h-four" class="reveal">
-    <h2 id="h-four">You get 4 simple answers</h2>
-    <div class="four">
-      <div class="q use"><span class="pic" data-art="use" data-size="72"></span><b>What it is for</b></div>
-      <div class="q dose"><span class="pic" data-art="dose" data-size="72"></span><b>How much to take</b></div>
-      <div class="q avoid"><span class="pic" data-art="avoid" data-size="72"></span><b>Who should not take it</b></div>
-      <div class="q mix"><span class="pic" data-art="mix" data-size="72"></span><b>What not to mix it with</b></div>
+  <section class="reveal" aria-labelledby="h-video">
+    <div class="sec-h"><span class="tag">See how it works</span><h2 id="h-video">A 40-second tour</h2><p>Press play. Turn on the voice-over to have it read aloud.</p></div>
+    <div class="video" id="video">
+      <div class="vstage" id="vstage">
+        <div class="sc"><div class="scn"><div class="mock"><span data-icon="search" data-size="18"></span> <span class="typed">Zoloft</span></div>
+          <div class="mock pop" style="--d:2s;margin-top:10px;display:flex;gap:10px;align-items:center"><span class="ph-av" style="background:var(--tint);color:var(--brand)" data-icon="pill" data-size="20"></span><span><b>Sertraline</b><br><small style="color:var(--brand);font-weight:700">depression and anxiety</small></span></div></div></div>
+        <div class="sc"><div class="scn"><div class="four">
+          <div class="u pop" style="--d:.1s"><span data-art="use" data-size="52"></span>What it is for</div><div class="d pop" style="--d:.5s"><span data-art="dose" data-size="52"></span>How much to take</div>
+          <div class="a pop" style="--d:.9s"><span data-art="avoid" data-size="52"></span>Who should not take it</div><div class="m pop" style="--d:1.3s"><span data-art="mix" data-size="52"></span>What not to mix it with</div></div></div></div>
+        <div class="sc"><div class="scn"><div class="paper"><b>FDA label</b><div class="ln" style="width:92%"></div><div class="ln" style="width:70%"></div><span class="hl">&hellip;the label&rsquo;s own words, highlighted as proof&hellip;</span><div class="ln" style="width:84%"></div></div>
+          <div class="mock pop" style="--d:1s;margin-top:12px;color:var(--dose);font-weight:800">&#10003; Checked against the label text</div></div></div>
+        <div class="sc"><div class="scn"><div class="pillrow"><span class="p1" data-art="mix" data-size="64" style="color:#7ad7ff"></span><span class="p2" data-art="mix" data-size="64" style="color:#ffc857"></span>
+          <span class="warnpop" data-icon="warn" data-size="40" style="color:#ffc857"></span></div><div class="mock pop" style="--d:1.6s;font-weight:700">A label names the other medicine. Ask your pharmacist.</div></div></div>
+        <div class="sc"><div class="scn"><div class="waves"><i></i><i></i><i></i><span class="micbig" data-icon="mic" data-size="34"></span></div><div class="mock pop" style="--d:.6s;margin-top:12px">&ldquo;What is sertraline for?&rdquo;</div></div></div>
+        <div class="sc"><div class="scn"><span data-icon="shield" data-size="84" style="color:#7ad7ff"></span><div style="font-size:1.4rem;font-weight:800;margin-top:6px">Not medical advice</div><div style="opacity:.9">Always check with a pharmacist or doctor.<br>Emergency? Call 911.</div></div></div>
+      </div>
+      <div class="vcap" id="vcap" aria-live="polite"></div>
+      <div class="vbar" id="vbar"><button type="button" class="vbtn play" id="vplay">Play</button><button type="button" class="vbtn" id="vprev" aria-label="Previous scene">&larr;</button><button type="button" class="vbtn" id="vnext" aria-label="Next scene">&rarr;</button>
+        <span id="vsegs" style="display:contents"></span>
+        <label class="vlab"><input type="checkbox" id="vvoice"> Voice-over</label></div>
     </div>
   </section>
 
-  <section aria-labelledby="h-prob" class="reveal">
-    <h2 id="h-prob">Or start from a health problem</h2>
-    <div class="tiles" id="tiles"></div>
-  </section>
-
-  <section aria-labelledby="h-how" class="reveal">
-    <h2 id="h-how">How it works</h2>
-    <div class="steps">
-      <div class="step"><span class="ico" data-icon="search" data-size="30"></span><b>1. Search</b><span class="s">A problem or a medicine</span></div>
-      <div class="step"><span class="ico" data-icon="eye" data-size="30"></span><b>2. Read</b><span class="s">Four simple answers</span></div>
-      <div class="step"><span class="ico" data-icon="file" data-size="30"></span><b>3. Check</b><span class="s">The label text is right there</span></div>
+  <section class="reveal" aria-labelledby="h-svc">
+    <div class="sec-h"><span class="tag">What you can do</span><h2 id="h-svc">Everything in one place</h2></div>
+    <div class="services">
+      <a class="svc s1" href="ask.html"><span class="pic" data-art="use" data-size="46"></span><h3>Find a medicine</h3><p>Search by name, brand or problem. Four colour-coded answers and the proof.</p><span class="more">Open &rarr;</span></a>
+      <a class="svc s2" href="check.html"><span class="pic" data-art="mix" data-size="46"></span><h3>Check together</h3><p>Taking several? See where their labels warn about each other. Print a sheet for your pharmacist.</p><span class="more">Open &rarr;</span></a>
+      <a class="svc s3" href="#" id="svc-chat"><span class="pic" data-icon="help" data-size="30"></span><h3>Chat helper</h3><p>Ask in plain words, or talk. It answers only from label text and knows emergency numbers.</p><span class="more">Start chat &rarr;</span></a>
+      <a class="svc s4" href="ask.html?drug=sertraline"><span class="pic" data-icon="speaker" data-size="30"></span><h3>Listen to answers</h3><p>Answers have a Listen button that reads them aloud, for easier reading.</p><span class="more">Try it &rarr;</span></a>
     </div>
   </section>
 
-  <section aria-labelledby="h-trust" class="reveal">
-    <h2 id="h-trust">Built to be checked</h2>
-    <div class="trust">
-      <span class="pill"><span data-icon="file" data-size="20"></span>Shows its source</span>
-      <span class="pill"><span data-icon="help" data-size="20"></span>Says &ldquo;not sure&rdquo; when it is</span>
-      <span class="pill"><span data-icon="shield" data-size="20"></span>Tested, with limits shown</span>
-    </div>
-    <p class="nums" id="nums"></p>
+  <section class="reveal" aria-labelledby="h-prob"><div class="sec-h"><span class="tag">Start from how you feel</span><h2 id="h-prob">Browse by health problem</h2></div><div class="tiles" id="tiles"></div></section>
+
+  <section class="reveal" aria-labelledby="h-today"><div class="sec-h"><span class="tag">Fresh every day</span><h2 id="h-today">Medicine of the day</h2></div><div class="today" id="today"><p>Loading today&rsquo;s medicine&hellip;</p></div></section>
+
+  <section class="reveal" aria-labelledby="h-honest">
+    <div class="sec-h"><span class="tag">Straight talk</span><h2 id="h-honest">We measured how often it is wrong</h2><p>Most health sites do not show you this. We read 200 AI answers against the label text.</p></div>
+    <div class="honest" id="honest"></div>
+    <p style="text-align:center;margin-top:14px"><a href="results.html">See the full results and the limits &rarr;</a></p>
   </section>
 
-  <div class="cta"><a class="big" href="check.html"><span data-icon="warn" data-size="22"></span>Check my medicines together</a></div>
+  <section class="reveal" aria-labelledby="h-faq"><div class="sec-h"><span class="tag">Good questions</span><h2 id="h-faq">Before you start</h2></div>
+    <div class="faq">
+      <details><summary>Is this medical advice?</summary><p>No. It shows what an official label says in simpler words. It cannot know your health, your other medicines or your doctor&rsquo;s plan. Ask a pharmacist or doctor before you change anything.</p></details>
+      <details><summary>Where do the answers come from?</summary><p>From FDA drug labels, pulled from openFDA in December 2026. A small AI model writes the short answers from label text only, and a computer check confirms every number is in the label. Where it cannot, the site shows the label&rsquo;s own words or says it is not stated.</p></details>
+      <details><summary>Is the chat helper an AI that talks?</summary><p>No. It finds the medicine and the question you mean, then shows the checked answer or the label text. That is why it cannot make things up, and why it cannot answer everything.</p></details>
+      <details><summary>What happens to my voice and my typing?</summary><p>Typing stays in your browser; this site has no server to store it. Reading an answer aloud uses your device&rsquo;s own voice. Voice input is optional: your browser (Chrome or Edge) sends the audio to its own speech service, and the site asks your permission first.</p></details>
+      <details><summary>Why do some cards show the label word for word?</summary><p>When our checks could not confirm an AI answer, or when a topic was often answered wrongly (like interactions), the site shows the label itself instead.</p></details>
+    </div>
+  </section>
 </div>
 </main>
 
-<footer><div class="wrap">
-  Source: <a href="https://open.fda.gov/apis/drug/label/" rel="noopener noreferrer">openFDA drug labels</a>, December 2026. Answers are written by a small AI model and checked by computer. They can be wrong or incomplete. Not medical advice.
-</div></footer>
-
-<script src="icons.js?v=14"></script>
+<script src="icons.js?v=15"></script>
 <script src="art.js?v=14"></script>
 <script src="search.js?v=14"></script>
+<script src="voice.js?v=1"></script>
 <script>
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
   function get(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error(url); return r.json(); }).catch(function () { return null; }); }
   function go(q) { q = (q || "").trim(); location.href = "ask.html" + (q ? "?find=" + encodeURIComponent(q) : ""); }
+  function first(text) { var t = String(text).replace(/\s*\[[\d,\s]+\]/g, "").replace(/\s+/g, " ").trim(), m = t.match(/^(.+?[.!?])(\s|$)/), s = m ? m[1] : t; return s.length > 150 ? s.slice(0, 147).replace(/\s+\S*$/, "") + "\u2026" : s; }
+  function count(node, to, ms) { if (reduce) { node.textContent = Number(to).toLocaleString("en-US"); return; } var t0 = null; function st(t) { if (t0 === null) t0 = t; var p = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - p, 3); node.textContent = Math.round(to * e).toLocaleString("en-US"); if (p < 1) requestAnimationFrame(st); } requestAnimationFrame(st); }
   Icons.fill(); Art.fill();
-  [["pulse","Blood pressure","high blood pressure"],["heart","Cholesterol","cholesterol"],["drop","Diabetes","diabetes"],["cloud","Depression","depression"],
-   ["wind","Anxiety","anxiety"],["bolt","Pain","pain"],["bug","Infection","infection"],["wind","Allergy","allergy"],["flame","Heartburn","heartburn"],
-   ["moon","Sleep","sleep"],["drop","Blood thinner","blood thinner"],["bug","Antibiotic","antibiotic"],["bolt","Seizures","seizures"],["pulse","Heart rhythm","irregular heartbeat"]].forEach(function (p) {
-    var a = el("a", "tile"); a.href = "ask.html?find=" + encodeURIComponent(p[2]);
-    var i = el("span", "ico"); i.setAttribute("data-icon", p[0]); i.setAttribute("data-size", "22"); a.appendChild(i); a.appendChild(document.createTextNode(p[1])); $("tiles").appendChild(a);
-  });
-  Icons.fill();
 
-  $("search").addEventListener("submit", function (e) { e.preventDefault(); go($("q").value); });
-  ["high blood pressure", "cholesterol", "depression", "blood thinner", "heartburn"].forEach(function (t) {
-    var b = el("button", "chip", t); b.type = "button"; b.addEventListener("click", function () { go(t); }); $("chips").appendChild(b);
-  });
+  function openChat(e) { if (e) e.preventDefault(); if (window.LabelChat) window.LabelChat.open(); else location.href = "ask.html?chat=1"; }
+  $("navchat").addEventListener("click", openChat); $("svc-chat").addEventListener("click", openChat);
 
-  // First sentence of an answer, without the [1] markers.
-  function first(text) {
-    var t = String(text).replace(/\s*\[[\d,\s]+\]/g, "").replace(/\s+/g, " ").trim();
-    var m = t.match(/^(.+?[.!?])(\s|$)/);
-    var s = m ? m[1] : t;
-    return s.length > 170 ? s.slice(0, 167).replace(/\s+\S*$/, "") + "\u2026" : s;
-  }
-  var KINDS = { use: ["heart", "use", "What it is for"], dose: ["clock", "dose", "How much to take"], avoid: ["ban", "avoid", "Who should not take it"], interactions: ["warn", "mix", "What not to mix it with"] };
-
-  get("data/cards/warfarin.json").then(function (card) {
-    var demo = $("demo"); demo.textContent = "";
-    if (!card) { demo.style.display = "none"; return; }
-    var h = el("h3"), pi = el("span"); pi.setAttribute("data-icon", "pill"); pi.setAttribute("data-size", "22"); h.appendChild(pi);
-    var nm = el("span", "", "warfarin"); nm.style.textTransform = "capitalize"; h.appendChild(nm); h.appendChild(document.createTextNode(" (a blood thinner)")); demo.appendChild(h);
-    card.answers.forEach(function (a) {
-      var k = KINDS[a.qid], shown = a.state === "answer";
-      var row = el("div", "row " + (shown ? k[1] : "none"));
-      var ico = el("span", "ico"); ico.setAttribute("data-icon", shown ? k[0] : "help"); ico.setAttribute("data-size", "22"); row.appendChild(ico);
-      var body = el("div"); body.appendChild(el("small", "", k[2]));
-      body.appendChild(el("p", "", a.qid === "interactions" ? "The label lists many medicines to avoid or watch. Open it to read the label\u2019s own list." : shown ? first(a.text) : "Not clearly stated in the label text I searched."));
-      row.appendChild(body); demo.appendChild(row);
-    });
-    var more = el("a", "more", "Open warfarin to see the proof "); more.href = "ask.html?drug=warfarin";
-    var ar = el("span"); ar.setAttribute("data-icon", "arrow"); ar.setAttribute("data-size", "18"); more.appendChild(ar);
-    demo.appendChild(more); Icons.fill();
-  });
-
-
-  /* ---- live search suggestions, typing placeholder, medicine of the day, reveal on scroll ---- */
-  var DRUGS = [], PLAIN = {}, CARDS = [];
-  var inp = $("q"), sugg = $("sugg"), cur = -1, typingOn = true;
+  /* live search suggestions */
+  var DRUGS = [], PLAIN = {}, CARDS = [], inp = $("q"), sugg = $("sugg"), cur = -1, typingOn = true;
   function openDrug(d) { location.href = "ask.html?drug=" + encodeURIComponent(d.drug); }
   function renderSugg() {
     var q = inp.value.trim(); sugg.textContent = ""; cur = -1;
     if (q.length < 2 || !window.LabelSearch || !DRUGS.length) { sugg.hidden = true; return; }
     var res = LabelSearch.findDrugs(q, DRUGS, 12).filter(function (r) { return r.kind === "name" || r.kind === "brand"; }).slice(0, 5);
-    var ql = q.toLowerCase();
-    if (ql.length >= 4) DRUGS.forEach(function (d) { if (res.length < 5 && PLAIN[d.drug] && PLAIN[d.drug].toLowerCase().indexOf(ql) >= 0 && !res.some(function (r) { return r.drug === d; })) res.push({ drug: d, kind: "plain", via: PLAIN[d.drug] }); });
     if (!res.length) { sugg.hidden = true; return; }
     res.forEach(function (r) {
       var b = el("button"); b.type = "button"; b.setAttribute("role", "option"); var ic = el("span", "ic"); ic.setAttribute("data-icon", "pill"); ic.setAttribute("data-size", "18"); b.appendChild(ic);
       var t = el("span"); t.appendChild(el("b", "", r.drug.drug)); t.appendChild(el("small", "", (r.kind === "brand" ? "Brand name. " : "") + (PLAIN[r.drug.drug] || ""))); b.appendChild(t);
       b.addEventListener("mousedown", function (e) { e.preventDefault(); openDrug(r.drug); }); b._d = r.drug; sugg.appendChild(b);
     });
-    Icons.fill(sugg); sugg.hidden = false;
+    Icons.fill(); sugg.hidden = false;
   }
   inp.addEventListener("input", renderSugg);
   inp.addEventListener("focus", function () { typingOn = false; renderSugg(); });
@@ -258,54 +307,125 @@ footer { border-top: 1px solid var(--grid); margin-top: 34px; padding: 18px 0 36
     if (e.key === "Enter" && cur >= 0) { e.preventDefault(); openDrug(items[cur]._d); }
     if (e.key === "Escape") sugg.hidden = true;
   });
-  // typing placeholder
-  (function () {
-    var words = ["high blood pressure", "Zoloft", "heartburn", "can I take ibuprofen with warfarin", "something for depression", "metformin"], w = 0, c = 0, dir = 1, wait = 0;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    setInterval(function () {
-      if (!typingOn || inp.value) return;
-      if (wait > 0) { wait--; return; }
-      c += dir; if (c >= words[w].length) { dir = -1; wait = 14; } if (c <= 0) { dir = 1; w = (w + 1) % words.length; wait = 4; }
-      inp.placeholder = "Try: " + words[w].slice(0, Math.max(0, c));
-    }, 80);
+  $("search").addEventListener("submit", function (e) { e.preventDefault(); go(inp.value); });
+  ["high blood pressure", "Lipitor", "depression", "blood thinner", "heartburn"].forEach(function (t) { var b = el("button", "chip", t); b.type = "button"; b.addEventListener("click", function () { go(t); }); $("chips").appendChild(b); });
+  if (!reduce) (function () {
+    var words = ["high blood pressure", "Zoloft", "heartburn", "can I take ibuprofen with warfarin", "something for depression", "metformin"], w = 0, c = 0, dir = 1, hold = 0;
+    setInterval(function () { if (!typingOn || inp.value) return; if (hold > 0) { hold--; return; } c += dir; if (c >= words[w].length) { dir = -1; hold = 14; } if (c <= 0) { dir = 1; w = (w + 1) % words.length; hold = 4; } inp.placeholder = "Try: " + words[w].slice(0, Math.max(0, c)); }, 80);
   })();
-  $("chatbtn").addEventListener("click", function () { if (window.LabelChat) window.LabelChat.open(); else location.href = "ask.html?chat=1"; });
-  // medicine of the day
+
+  /* voice search (opt-in; the browser asks for consent inside Voice.listen) */
+  if (window.Voice && Voice.canListen) {
+    var mic = $("mic"), rec = null; mic.hidden = false;
+    mic.addEventListener("click", function () {
+      if (rec) { try { rec.stop(); } catch (e) {} return; }
+      var r = Voice.listen(function (t, fin) { inp.value = t; renderSugg(); $("listen").textContent = "Heard: \u201c" + t + "\u201d"; if (fin) setTimeout(function () { go(t); }, 600); }, function (st, info) {
+        if (st === "listening") { mic.classList.add("on"); $("listen").textContent = "Listening\u2026 say a medicine or a problem."; }
+        if (st === "done" || st === "error") { mic.classList.remove("on"); rec = null; if (st === "error") $("listen").textContent = info === "not-allowed" ? "The microphone is blocked. You can type instead." : "I could not hear that. Try again or type."; }
+      });
+      rec = r || null;
+    });
+  }
+
+  /* phone demo: a looping scripted chat that uses real label wording */
+  var PH = $("phmsgs"), PI = $("phin");
+  var CONVOS = [
+    { me: "Can I take ibuprofen with warfarin?", bot: "Both labels were checked.", cls: "mix", head: "A label names the other", body: "The warfarin label says: \u201cThe effects of warfarin and NSAIDs on GI bleeding are synergistic\u2026\u201d", ok: "Ask your pharmacist what this means for you." },
+    { me: "What is sertraline for?", bot: "Sertraline is a medicine for depression and anxiety.", cls: "use", head: "What it is for", body: "Used to treat depression, obsessive-compulsive disorder, panic disorder and more.", ok: "\u2713 Checked against the label text" }
+  ];
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function pbub(cls) { var b = el("div", "pb " + cls); PH.appendChild(b); while (PH.children.length > 4) PH.removeChild(PH.firstChild); return b; }
+  function fillBot(t, c) { t.appendChild(document.createTextNode(c.bot)); var card = el("div", "card " + c.cls); card.appendChild(el("b", "", c.head)); card.appendChild(el("span", "", c.body)); t.appendChild(card); t.appendChild(el("span", "ok", c.ok)); }
+  async function playDemo() {
+    var i = 0;
+    while (true) {
+      var c = CONVOS[i % CONVOS.length]; i++; PH.textContent = "";
+      for (var k = 1; k <= c.me.length; k++) { PI.textContent = c.me.slice(0, k); await wait(38); }
+      await wait(300); PI.textContent = ""; pbub("me").textContent = c.me; await wait(500);
+      var t = pbub("bot"), d = el("span", "dotsx"); for (var j = 0; j < 3; j++) d.appendChild(el("i")); t.appendChild(d); await wait(1100); t.textContent = ""; fillBot(t, c);
+      await wait(5200);
+    }
+  }
+  if (reduce) { var c0 = CONVOS[1]; pbub("me").textContent = c0.me; fillBot(pbub("bot"), c0); } else playDemo();
+
+  /* counters */
+  var strip = $("strip"), counted = false;
+  function runCounters() { if (counted) return; counted = true; Array.prototype.forEach.call(strip.querySelectorAll("b"), function (b) { count(b, Number(b.getAttribute("data-n")), 1400); }); }
+
+  /* narrated explainer: scenes, captions, progress, optional voice-over */
+  var SCENES = [
+    ["Find your medicine: type a name, a brand or a health problem. You can also just talk.", "Type a medicine or a health problem. You can use a brand name, or just talk."],
+    ["Get four simple answers.", "You get four simple answers: what it is for, how much to take, who should not take it, and what not to mix it with."],
+    ["Every answer comes from the official FDA label, and the proof is one tap away.", "Every answer comes from the official F D A label, and the proof is one tap away."],
+    ["Taking more than one medicine? See where their labels warn about each other.", "Taking more than one medicine? Add them all, and we show where their labels warn about each other."],
+    ["Not sure how to ask? Chat with the helper, or use your voice.", "Not sure how to ask? Chat with the helper, or use your voice."],
+    ["Always check with a pharmacist or doctor. Emergency? Call 911.", "This is not medical advice. Always check with a pharmacist or doctor, and call nine one one in an emergency."]
+  ];
+  var scs = Array.prototype.slice.call(document.querySelectorAll("#vstage .sc")), segs = [], vi = 0, playing = false, tok = 0, timer = null;
+  scs.forEach(function (s, k) { var b = el("button", "seg"); b.type = "button"; b.setAttribute("aria-label", "Scene " + (k + 1)); b.appendChild(el("i")); b.addEventListener("click", function () { show(k); }); $("vsegs").appendChild(b); segs.push(b); });
+  function paint() { scs.forEach(function (s, k) { s.classList.toggle("on", k === vi); }); segs.forEach(function (b, k) { b.className = "seg" + (k < vi ? " done" : ""); }); }
+  function show(k) {
+    tok++; var my = tok; clearTimeout(timer); if (window.Voice) Voice.stop();
+    vi = (k + scs.length) % scs.length; $("vcap").textContent = SCENES[vi][0];
+    scs.forEach(function (s) { s.classList.remove("on"); }); void scs[vi].offsetWidth; paint();
+    if (!playing) return;
+    requestAnimationFrame(function () { segs[vi].className = "seg now"; });
+    var minDone = false, spoken = true;
+    function advance() { if (my !== tok || !playing) return; if (minDone && spoken) { if (vi === scs.length - 1) stopVideo(); else show(vi + 1); } }
+    timer = setTimeout(function () { minDone = true; advance(); }, 6500);
+    if ($("vvoice").checked && window.Voice && Voice.canSpeak) { spoken = false; Voice.speak(SCENES[vi][1], { onend: function () { spoken = true; advance(); } }); }
+  }
+  function stopVideo() { playing = false; tok++; clearTimeout(timer); if (window.Voice) Voice.stop(); $("vplay").textContent = "Play"; paint(); }
+  $("vplay").addEventListener("click", function () { if (playing) { stopVideo(); } else { playing = true; $("vplay").textContent = "Pause"; show(vi === scs.length - 1 ? 0 : vi); } });
+  $("vprev").addEventListener("click", function () { show(vi - 1); }); $("vnext").addEventListener("click", function () { show(vi + 1); });
+  $("vvoice").addEventListener("change", function () { if (!$("vvoice").checked && window.Voice) Voice.stop(); else if (playing) show(vi); });
+  if (!(window.Voice && Voice.canSpeak)) $("vvoice").parentNode.style.display = "none";
+  $("vcap").textContent = SCENES[0][0]; scs[0].classList.add("on");
+
+  /* problem tiles */
+  [["pulse","Blood pressure","high blood pressure"],["heart","Cholesterol","cholesterol"],["drop","Diabetes","diabetes"],["cloud","Depression","depression"],["wind","Anxiety","anxiety"],["bolt","Pain","pain"],["bug","Infection","infection"],["wind","Allergy","allergy"],["flame","Heartburn","heartburn"],["moon","Sleep","sleep"],["drop","Blood thinner","blood thinner"],["bug","Antibiotic","antibiotic"]].forEach(function (p) {
+    var a = el("a", "tile"); a.href = "ask.html?find=" + encodeURIComponent(p[2]); var i = el("span", "ico"); i.setAttribute("data-icon", p[0]); i.setAttribute("data-size", "22"); a.appendChild(i); a.appendChild(document.createTextNode(p[1])); $("tiles").appendChild(a);
+  });
+  Icons.fill();
+
+  /* medicine of the day */
   function today() {
     var box = $("today"); if (!CARDS.length) { box.parentNode.style.display = "none"; return; }
     var day = Math.floor(Date.now() / 86400000), name = CARDS.slice().sort()[day % CARDS.length], d = DRUGS.filter(function (x) { return x.drug === name; })[0];
     if (!d) { box.parentNode.style.display = "none"; return; }
     get("data/cards/" + encodeURIComponent(d.file) + ".json").then(function (card) {
-      box.textContent = ""; var tl = el("div", "tl"), pic = el("span"); pic.setAttribute("data-art", "bottle"); pic.setAttribute("data-size", "84"); tl.appendChild(pic);
+      box.textContent = ""; var tl = el("div", "tl"), pic = el("span"); pic.setAttribute("data-art", "bottle"); pic.setAttribute("data-size", "96"); tl.appendChild(pic);
       tl.appendChild(el("small", "", new Date().toLocaleDateString("en-US", { month: "long", day: "numeric" }))); tl.appendChild(el("h3", "", name)); if (PLAIN[name]) tl.appendChild(el("p", "", PLAIN[name])); box.appendChild(tl);
       var tr = el("div", "tr"), by = {}; (card ? card.answers : []).forEach(function (a) { if (a.state === "answer") by[a.qid] = a; });
-      [["use", "What it is for"], ["dose", "How much to take"], ["avoid", "Who should not take it"]].forEach(function (k) {
-        var a = by[k[0]]; if (!a) return; var c = el("div", k[0]); c.appendChild(el("b", "", k[1])); c.appendChild(document.createTextNode(first(a.text).replace(/^(The usual dose of )/, "")));
-        tr.appendChild(c);
-      });
-      var go = el("a", "go", "See all four answers and the proof \u2192"); go.href = "ask.html?drug=" + encodeURIComponent(name); tr.appendChild(go); box.appendChild(tr); Art.fill(box);
+      [["use", "What it is for"], ["dose", "How much to take"], ["avoid", "Who should not take it"]].forEach(function (k) { var a = by[k[0]]; if (!a) return; var c = el("div", k[0]); c.appendChild(el("b", "", k[1])); c.appendChild(document.createTextNode(first(a.text))); tr.appendChild(c); });
+      var gl = el("a", "go", "See all four answers and the proof \u2192"); gl.href = "ask.html?drug=" + encodeURIComponent(name); tr.appendChild(gl); box.appendChild(tr); Art.fill(box);
     });
   }
-  Promise.all([get("data/drugs.json"), get("data/plain.json"), get("data/cards_index.json")]).then(function (r) {
-    DRUGS = r[0] ? r[0].drugs : []; PLAIN = r[1] || {}; CARDS = r[2] ? r[2].drugs : []; today(); renderSugg();
+
+  /* honest numbers, straight from the evaluation file */
+  get("data/evaluation.json").then(function (e) {
+    var box = $("honest"); if (!e || !e.fresh) { box.parentNode.style.display = "none"; return; }
+    var a = e.accuracy, f = e.fresh, key = Object.keys(f.detectors).filter(function (k) { return k.indexOf("cascade") === 0; })[0], casc = key ? f.detectors[key] : null;
+    var total = a.n + f.n, correct = a.labels.correct + f.labels.correct, wrong = a.labels.wrong + f.labels.wrong;
+    [[Math.round(100 * correct / total) + "%", "of " + total + " AI answers were fully correct. Another " + Math.round(100 * (total - correct - wrong) / total) + "% were incomplete or overstated."],
+     [Math.round(100 * wrong / total) + "%", "were plainly wrong. The site shows the label itself where the AI is weakest, like interactions."],
+     [casc ? Math.round(100 * casc.not_correct.recall) + "%" : "n/a", "of the imperfect answers in a fresh test were caught by simple automatic checks."]].forEach(function (h) {
+      var d = el("div", "hn"); d.appendChild(el("b", "", h[0])); d.appendChild(el("span", "", h[1])); box.appendChild(d);
+    });
   });
-  // reveal on scroll
-  (function () {
-    var els = document.querySelectorAll(".reveal");
-    if (!("IntersectionObserver" in window)) { Array.prototype.forEach.call(els, function (e) { e.classList.add("in"); }); return; }
+  Promise.all([get("data/drugs.json"), get("data/plain.json"), get("data/cards_index.json")]).then(function (r) { DRUGS = r[0] ? r[0].drugs : []; PLAIN = r[1] || {}; CARDS = r[2] ? r[2].drugs : []; today(); renderSugg(); });
+
+  /* reveal on scroll */
+  var els = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) { Array.prototype.forEach.call(els, function (e) { e.classList.add("in"); }); runCounters(); }
+  else {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.08 });
     Array.prototype.forEach.call(els, function (e) { io.observe(e); });
-  })();
-
-  Promise.all([get("data/coverage.json"), get("data/cards_index.json"), get("data/results.json")]).then(function (r) {
-    var cov = r[0], res = r[2], n = function (x) { return Number(x).toLocaleString("en-US"); }, bits = [];
-    if (cov) bits.push("<b>" + n(cov.drug_count) + "</b> medicines");
-    if (r[1]) bits.push("<b>" + n(r[1].drugs.length) + "</b> with ready answers");
-    if (res) bits.push("<b>" + n(res.total_answers) + "</b> answers checked by computer");
-    if (bits.length) $("nums").innerHTML = bits.join(" &nbsp;&middot;&nbsp; ");
-  });
+    var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { runCounters(); io2.disconnect(); } }); }, { threshold: 0.3 }); io2.observe(strip);
+  }
 })();
 </script>
-<script src="chat.js?v=1" defer></script>
+<script src="shell.js?v=1"></script>
+<script src="chat.js?v=2" defer></script>
 </body>
 </html>
