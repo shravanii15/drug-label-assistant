@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detector Lab: can you beat the automatic checks? | Label Check</title>
+<meta name="description" content="Judge real AI answers against the FDA label, then drag the sliders and see which cheap checks catch the bad ones. Not medical advice.">
+<style>
+:root { color-scheme: dark; --bg: #0a0f1f; --bg2: #101833; --panel: #131c3a; --line: rgba(160,190,255,.16); --ink: #eef3ff; --ink2: #a9b8d9;
+  --cyan: #4de1ff; --pink: #ff58d8; --lime: #6dffb0; --amber: #ffc857; --red: #ff6382; --focus: #ffffff; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); background: radial-gradient(1200px 600px at 15% -10%, #1b2a6b 0%, transparent 60%), radial-gradient(900px 500px at 100% 10%, #4a1a63 0%, transparent 55%), var(--bg);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; min-height: 100vh; }
+a { color: var(--cyan); }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.nav { display: flex; gap: 22px; align-items: center; padding: 14px 0; font-size: .95rem; flex-wrap: wrap; }
+.nav .logo { font-weight: 800; color: var(--ink); text-decoration: none; margin-right: auto; display: flex; align-items: center; gap: 8px; }
+.nav .logo .mark { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg, var(--cyan), var(--pink)); color: #0a0f1f; }
+.nav a { color: var(--ink2); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+.nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--cyan); font-weight: 700; }
+.hero { padding: 26px 0 8px; }
+.eyebrow { display: inline-block; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; background: rgba(77,225,255,.07); }
+h1 { font-size: clamp(2.1rem, 6vw, 3.6rem); line-height: 1.04; letter-spacing: -0.03em; margin: 14px 0 10px; }
+h1 .g { background: linear-gradient(90deg, var(--cyan), var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lead { color: var(--ink2); font-size: 1.15rem; max-width: 46em; margin: 0 0 18px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 18px 0 8px; }
+.stat { background: linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+.stat b { display: block; font-size: 2.1rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--ink2); font-size: .88rem; }
+.stat.c1 b { color: var(--lime); } .stat.c2 b { color: var(--amber); } .stat.c3 b { color: var(--red); } .stat.c4 b { color: var(--cyan); }
+.warn { margin: 14px 0 0; padding: 10px 14px; border: 1px solid rgba(255,200,87,.35); background: rgba(255,200,87,.08); border-radius: 12px; color: #ffe2a3; font-size: .92rem; }
+section { margin: 34px 0 0; }
+h2 { font-size: 1.6rem; letter-spacing: -0.02em; margin: 0 0 4px; }
+.sub { color: var(--ink2); margin: 0 0 14px; }
+.card { background: linear-gradient(170deg, rgba(255,255,255,.07), rgba(255,255,255,.025)); border: 1px solid var(--line); border-radius: 20px; padding: 18px; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+.btn { font: inherit; font-weight: 800; border: 0; border-radius: 14px; padding: 13px 20px; cursor: pointer; color: #0a0f1f; background: linear-gradient(90deg, var(--cyan), #8fb6ff); }
+.btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+.btn.pink { background: linear-gradient(90deg, var(--pink), #ff9a7a); }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.start { text-align: center; padding: 26px 10px; }
+.start p { color: var(--ink2); max-width: 36em; margin: 0 auto 16px; }
+.hud { display: flex; gap: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 10px; }
+.dots { display: flex; gap: 6px; }
+.dots i { width: 22px; height: 8px; border-radius: 4px; background: rgba(255,255,255,.14); display: block; }
+.dots i.now { background: var(--cyan); box-shadow: 0 0 12px var(--cyan); } .dots i.ok { background: var(--lime); } .dots i.no { background: var(--red); } .dots i.near { background: var(--amber); }
+.score { font-weight: 800; font-variant-numeric: tabular-nums; }
+.duel { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.box { background: rgba(8,12,28,.55); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+.box h3 { margin: 0 0 6px; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink2); }
+.q { font-weight: 700; margin: 0 0 8px; text-transform: capitalize; }
+.ans { font-size: 1.12rem; margin: 0; }
+.quote { max-height: 250px; overflow: auto; font-size: .95rem; color: #d6e0ff; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 8px; padding-right: 6px; }
+.quote small { display: block; color: var(--cyan); font-weight: 700; margin-bottom: 2px; }
+.verdicts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.vbtn { flex: 1 1 150px; font: inherit; font-weight: 800; border-radius: 14px; border: 2px solid var(--line); background: rgba(255,255,255,.05); color: var(--ink); padding: 14px; cursor: pointer; }
+.vbtn:hover:not(:disabled) { transform: translateY(-2px); }
+.vbtn small { display: block; font-weight: 500; color: var(--ink2); }
+.vbtn.correct:hover:not(:disabled) { border-color: var(--lime); box-shadow: 0 0 22px rgba(109,255,176,.35); }
+.vbtn.partial:hover:not(:disabled) { border-color: var(--amber); box-shadow: 0 0 22px rgba(255,200,87,.35); }
+.vbtn.wrong:hover:not(:disabled) { border-color: var(--red); box-shadow: 0 0 22px rgba(255,99,130,.35); }
+.vbtn:disabled { opacity: .5; cursor: default; }
+.vbtn.picked { border-color: var(--cyan); opacity: 1; }
+.reveal { margin-top: 14px; animation: pop .35s ease-out; }
+@keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+.result { font-size: 1.25rem; font-weight: 800; margin: 0 0 8px; }
+.result.good { color: var(--lime); } .result.near { color: var(--amber); } .result.bad { color: var(--red); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+.chip { border-radius: 999px; padding: 5px 12px; font-size: .85rem; font-weight: 700; border: 1px solid var(--line); color: var(--ink2); background: rgba(255,255,255,.04); }
+.chip.hit { color: #0a0f1f; background: var(--red); border-color: var(--red); box-shadow: 0 0 16px rgba(255,99,130,.5); }
+.lab { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 16px; align-items: start; }
+.ctl label { display: flex; gap: 10px; align-items: flex-start; padding: 9px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+.ctl input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--cyan); margin-top: 3px; flex: 0 0 auto; }
+.ctl label small { display: block; color: var(--ink2); font-size: .82rem; }
+.ctl h3 { margin: 14px 0 6px; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink2); }
+.ctl input[type=range] { width: 100%; accent-color: var(--pink); }
+.seg { display: flex; gap: 6px; flex-wrap: wrap; }
+.seg button { font: inherit; font-size: .88rem; border-radius: 999px; padding: 6px 12px; border: 1px solid var(--line); background: transparent; color: var(--ink2); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--cyan); color: #0a0f1f; border-color: var(--cyan); font-weight: 800; }
+.gauges { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.gauge { border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; background: rgba(8,12,28,.5); }
+.gauge b { font-size: 1.8rem; font-variant-numeric: tabular-nums; display: block; line-height: 1.1; }
+.gauge span { color: var(--ink2); font-size: .82rem; }
+.gauge i { display: block; height: 6px; border-radius: 3px; background: rgba(255,255,255,.1); margin-top: 6px; overflow: hidden; }
+.gauge i u { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--cyan), var(--pink)); transition: width .45s cubic-bezier(.2,.8,.2,1); }
+svg.plot { width: 100%; height: auto; display: block; background: rgba(8,12,28,.55); border: 1px solid var(--line); border-radius: 14px; }
+.dot { cursor: pointer; transition: opacity .3s; }
+.dot:hover { stroke: #fff; stroke-width: 2; }
+.ring { fill: none; stroke: #fff; stroke-width: 2; opacity: 0; transition: opacity .25s; pointer-events: none; }
+.ring.on { opacity: .95; }
+.appear { animation: dotin .6s both; }
+@keyframes dotin { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: none; } }
+.axis { fill: var(--ink2); font-size: 12px; }
+.inspect { margin-top: 12px; min-height: 40px; }
+.hidden { display: none; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; color: var(--ink2); font-size: .85rem; margin: 8px 0 0; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+footer { color: var(--ink2); font-size: .85rem; padding: 30px 0 50px; }
+@media (max-width: 880px) { .duel, .lab { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav" aria-label="Pages"><a class="logo" href="index.html"><span class="mark">+</span>Label Check</a>
+    <a href="index.html">Home</a> <a href="check.html">Check together</a> <a href="ask.html">Find a medicine</a> <a href="lab.html" aria-current="page">Detector Lab</a> <a href="results.html">Results</a> <a href="coverage.html">Coverage</a></nav>
+
+  <div class="hero">
+    <span class="eyebrow">Live experiment</span>
+    <h1>Can you beat the <span class="g">detectors?</span></h1>
+    <p class="lead">An AI wrote these answers about medicines. Some are wrong. Cheap automatic checks try to catch the bad ones. Judge real answers yourself, then play with the checks and see which ones earn their keep.</p>
+    <div class="stats" id="stats" aria-live="polite"></div>
+    <p class="warn"><b>Not medical advice.</b> The "right answer" in this lab is a label from Claude, not a doctor, and it can be wrong. This is a measurement experiment, not a guide to taking medicine.</p>
+  </div>
+
+  <section aria-labelledby="g-h">
+    <h2 id="g-h">Round 1: you vs the checks</h2>
+    <p class="sub">Ten real answers. Read the answer, check it against the label text next to it, and pick a verdict. Keys 1, 2, 3 work too.</p>
+    <div class="card" id="game"></div>
+  </section>
+
+  <section aria-labelledby="l-h">
+    <h2 id="l-h">Round 2: the lab</h2>
+    <p class="sub">Every dot is a real answer, placed by how much of its wording appears in the label text. Switch checks on and off. Drag the slider. Watch what gets caught.</p>
+    <div class="lab card">
+      <div class="ctl" id="ctl">
+        <h3>Checks</h3>
+        <label><input type="checkbox" data-r="numbers" checked><span><b>A number is not in the quote</b><small>The oldest check on the site</small></span></label>
+        <label><input type="checkbox" data-r="stray" checked><span><b>Stray model text</b><small>Things like "Note: I kept it short"</small></span></label>
+        <label><input type="checkbox" data-r="over" checked><span><b>"Should not" vs "monitor"</b><small>Answer is harsher than the label</small></span></label>
+        <label><input type="checkbox" data-r="ground" checked><span><b>Low word overlap</b><small>Flags answers whose words are missing from the quote</small></span></label>
+        <h3>Overlap threshold: <span id="tval">0.70</span></h3>
+        <input type="range" id="thr" min="0.2" max="1" step="0.01" value="0.70" aria-label="Word overlap threshold">
+        <h3>Answers</h3>
+        <div class="seg" id="seg"><button type="button" data-b="all" aria-pressed="true">All 200</button><button type="button" data-b="a" aria-pressed="false">First 100</button><button type="button" data-b="b" aria-pressed="false">Fresh 100</button></div>
+        <p class="sub" style="margin-top:12px;font-size:.85rem">Moving the threshold on these same answers is how you fool yourself: you can always find a setting that looks great here. The honest number is the one frozen before the fresh batch (0.70). The "First 100" view looks better because two of the rules were written while reading those very answers. Use "Fresh 100" for the fair test.</p>
+      </div>
+      <div>
+        <div class="gauges" id="gauges"></div>
+        <svg class="plot" id="plot" viewBox="0 0 1000 300" role="img" aria-label="Each answer as a dot, placed by word overlap with the label text"></svg>
+        <div class="legend"><span><i style="background:var(--lime)"></i>correct</span><span><i style="background:var(--amber)"></i>partly correct</span><span><i style="background:var(--red)"></i>wrong</span><span>White ring = flagged by your current checks. Click a dot to inspect it.</span></div>
+        <div class="inspect box hidden" id="inspect"></div>
+      </div>
+    </div>
+  </section>
+  <footer id="foot"></footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  var DATA, ITEMS = [], rules = { numbers: true, stray: true, over: true, ground: true }, thr = 0.7, batch = "all";
+  var LABELS = { correct: "Correct", partial: "Partly correct", wrong: "Wrong" };
+  var LCOLOR = { correct: "#6dffb0", partial: "#ffc857", wrong: "#ff6382" };
+  var QNAME = { use: "What is it used for?", dose: "What is the usual dose?", avoid: "Who should not take it?", interactions: "What should it not be mixed with?" };
+
+  function animate(node, to, fmt, ms) {
+    var from = Number(node.getAttribute("data-v") || 0), t0 = null; ms = ms || 600;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { node.textContent = fmt(to); node.setAttribute("data-v", to); return; }
+    function step(t) { if (t0 === null) t0 = t; var p = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - p, 3), v = from + (to - from) * e; node.textContent = fmt(v); if (p < 1) requestAnimationFrame(step); else node.setAttribute("data-v", to); }
+    requestAnimationFrame(step);
+  }
+  function flagged(it, r, t) { return (r.numbers && it.numbers) || (r.stray && it.stray) || (r.over && it.over) || (r.ground && it.ground < t); }
+
+  /* ---------- stats ---------- */
+  function stats() {
+    var n = ITEMS.length, c = ITEMS.filter(function (i) { return i.label === "correct"; }).length, p = ITEMS.filter(function (i) { return i.label === "partial"; }).length, w = n - c - p, box = $("stats");
+    [["c4", n, "real AI answers judged", 0], ["c1", c, "correct", 0], ["c2", p, "partly correct or incomplete", 0], ["c3", w, "wrong or unsupported", 0]].forEach(function (s) {
+      var d = el("div", "stat " + s[0]), b = el("b", "", "0"), sp = el("span", "", s[2]); d.appendChild(b); d.appendChild(sp); box.appendChild(d); animate(b, s[1], function (v) { return String(Math.round(v)); }, 900);
+    });
+  }
+
+  /* ---------- game ---------- */
+  var round = null;
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function pickRound() {
+    var by = { correct: shuffle(ITEMS.filter(function (i) { return i.label === "correct"; })), partial: shuffle(ITEMS.filter(function (i) { return i.label === "partial"; })), wrong: shuffle(ITEMS.filter(function (i) { return i.label === "wrong"; })) };
+    return shuffle(by.correct.slice(0, 4).concat(by.partial.slice(0, 3), by.wrong.slice(0, 3)));
+  }
+  function startScreen() {
+    var g = $("game"); g.textContent = ""; round = null;
+    var s = el("div", "start"); s.appendChild(el("p", "", "Each round has 10 answers: some correct, some partly right, some wrong. The checks never see the answer key, and neither do you. Think you can do better than a few lines of code?"));
+    var b = el("button", "btn", "Start the round"); b.type = "button"; b.addEventListener("click", begin); s.appendChild(b); g.appendChild(s);
+  }
+  function begin() { round = { items: pickRound(), i: 0, you: [], answered: false }; draw(); }
+  function binaryCorrect(label) { return label === "correct"; }
+  function draw() {
+    var g = $("game"); g.textContent = "";
+    var it = round.items[round.i], hud = el("div", "hud"), dots = el("div", "dots");
+    round.items.forEach(function (x, k) { var d = el("i"); if (k === round.i) d.className = "now"; else if (k < round.you.length) { var v = round.you[k]; d.className = v === x.label ? "ok" : (binaryCorrect(v) === binaryCorrect(x.label) ? "near" : "no"); } dots.appendChild(d); });
+    hud.appendChild(dots);
+    var exact = round.you.filter(function (v, k) { return v === round.items[k].label; }).length;
+    hud.appendChild(el("span", "score", "Answer " + (round.i + 1) + " of 10  |  exact matches: " + exact));
+    g.appendChild(hud);
+    var duel = el("div", "duel"), left = el("div", "box"), right = el("div", "box");
+    left.appendChild(el("h3", "", "The AI's answer")); left.appendChild(el("p", "q", it.drug + ": " + (QNAME[it.qid] || it.question))); left.appendChild(el("p", "ans", it.answer));
+    right.appendChild(el("h3", "", "The label text it cited"));
+    var q = el("div", "quote"); it.quotes.forEach(function (x) { q.appendChild(el("small", "", x.section)); q.appendChild(document.createTextNode(x.text + "\n\n")); }); right.appendChild(q);
+    duel.appendChild(left); duel.appendChild(right); g.appendChild(duel);
+    var v = el("div", "verdicts");
+    [["correct", "1  Correct", "Matches the label"], ["partial", "2  Partly", "Incomplete or overstated"], ["wrong", "3  Wrong", "Not in the label or reversed"]].forEach(function (x) {
+      var b = el("button", "vbtn " + x[0]); b.type = "button"; b.setAttribute("data-v", x[0]); b.appendChild(document.createTextNode(x[1])); b.appendChild(el("small", "", x[2])); b.addEventListener("click", function () { answer(x[0]); }); v.appendChild(b);
+    });
+    g.appendChild(v); round.answered = false;
+  }
+  function answer(v) {
+    if (!round || round.answered) return; round.answered = true;
+    var it = round.items[round.i]; round.you.push(v);
+    Array.prototype.forEach.call(document.querySelectorAll(".vbtn"), function (b) { b.disabled = true; if (b.getAttribute("data-v") === v) b.classList.add("picked"); });
+    var g = $("game"), r = el("div", "reveal"), same = v === it.label, near = !same && binaryCorrect(v) === binaryCorrect(it.label);
+    r.appendChild(el("p", "result " + (same ? "good" : near ? "near" : "bad"), same ? "Same call as Claude: " + LABELS[it.label] : near ? "Close. You said " + LABELS[v] + ", Claude said " + LABELS[it.label] : "Different call. You said " + LABELS[v] + ", Claude said " + LABELS[it.label]));
+    var chips = el("div", "chips");
+    [["number not in quote", it.numbers], ["stray model text", it.stray], ["'should not' vs 'monitor'", it.over], ["low word overlap (" + it.ground.toFixed(2) + ")", it.ground < DATA.frozen_overlap_threshold]].forEach(function (c) { chips.appendChild(el("span", "chip" + (c[1] ? " hit" : ""), (c[1] ? "FLAGGED: " : "quiet: ") + c[0])); });
+    r.appendChild(chips);
+    var last = round.i === 9, nb = el("button", "btn", last ? "See the final score" : "Next answer"); nb.type = "button"; nb.addEventListener("click", function () { if (last) finish(); else { round.i++; draw(); } });
+    r.appendChild(nb); g.appendChild(r); nb.focus({ preventScroll: true });
+    var dots = g.querySelectorAll(".dots i"); if (dots[round.i]) dots[round.i].className = same ? "ok" : near ? "near" : "no";
+  }
+  function finish() {
+    var g = $("game"); g.textContent = "";
+    var items = round.items, you = round.you, n = items.length;
+    var yExact = you.filter(function (v, k) { return v === items[k].label; }).length;
+    var yBin = you.filter(function (v, k) { return binaryCorrect(v) === binaryCorrect(items[k].label); }).length;
+    var cBin = items.filter(function (it) { return flagged(it, { numbers: true, stray: true, over: true, ground: true }, DATA.frozen_overlap_threshold) === !binaryCorrect(it.label); }).length;
+    var s = el("div", "start"); s.appendChild(el("h2", "", yBin > cBin ? "You beat the checks." : yBin === cBin ? "A tie with the checks." : "The checks won this round."));
+    var gg = el("div", "gauges");
+    [["You: caught the not-fully-correct answers", yBin], ["The 4 checks combined, same ten", cBin]].forEach(function (x) {
+      var d = el("div", "gauge"), b = el("b", "", "0/10"); d.appendChild(b); d.appendChild(el("span", "", x[0])); var bar = el("i"), u = el("u"); bar.appendChild(u); d.appendChild(bar); gg.appendChild(d);
+      animate(b, x[1], function (v) { return Math.round(v) + "/10"; }, 700); setTimeout(function () { u.style.width = (x[1] * 10) + "%"; }, 30);
+    });
+    s.appendChild(gg);
+    s.appendChild(el("p", "", "Exact three-way matches with Claude's labels: " + yExact + " of 10. The checks only say \"suspect or not\", so the fair comparison above is correct versus not-fully-correct. Claude's labels are one reader's opinion, so a disagreement is not proof that you were wrong."));
+    var b = el("button", "btn pink", "Play another round"); b.type = "button"; b.addEventListener("click", begin); s.appendChild(b); g.appendChild(s);
+  }
+  document.addEventListener("keydown", function (e) {
+    if (!round) return; var m = { "1": "correct", "2": "partial", "3": "wrong" };
+    if (m[e.key] && !round.answered && document.querySelector(".vbtn")) answer(m[e.key]);
+  });
+
+  /* ---------- lab ---------- */
+  var plotBuilt = false, dotEls = [], ringEls = [], laneY = { correct: 70, partial: 150, wrong: 230 };
+  function subset() { return ITEMS.filter(function (i) { return batch === "all" || i.batch === batch; }); }
+  function xOf(g) { return 60 + g * 900; }
+  function buildPlot() {
+    var svg = $("plot"); svg.textContent = ""; dotEls = []; ringEls = [];
+    var ns = "http://www.w3.org/2000/svg";
+    function mk(tag, attrs) { var e = document.createElementNS(ns, tag); Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); }); return e; }
+    [["correct", "Correct"], ["partial", "Partly"], ["wrong", "Wrong"]].forEach(function (l) {
+      svg.appendChild(mk("line", { x1: 60, x2: 960, y1: laneY[l[0]] + 38, y2: laneY[l[0]] + 38, stroke: "rgba(160,190,255,.12)" }));
+      var t = mk("text", { x: 8, y: laneY[l[0]] + 4, class: "axis" }); t.textContent = l[1]; svg.appendChild(t);
+    });
+    [0, 0.25, 0.5, 0.75, 1].forEach(function (v) { var t = mk("text", { x: xOf(v), y: 292, class: "axis", "text-anchor": "middle" }); t.textContent = v.toFixed(2); svg.appendChild(t); });
+    var cap = mk("text", { x: 510, y: 16, class: "axis", "text-anchor": "middle" }); cap.textContent = "share of the answer's words found in the label text (more overlap, to the right)"; svg.appendChild(cap);
+    svg.appendChild(mk("rect", { id: "shade", x: 60, y: 24, width: 0, height: 250, fill: "rgba(255,88,216,.10)" }));
+    svg.appendChild(mk("line", { id: "tline", x1: 0, x2: 0, y1: 24, y2: 274, stroke: "#ff58d8", "stroke-width": 3 }));
+    ITEMS.forEach(function (it, k) {
+      var jy = ((k * 37) % 61) - 30, cx = xOf(it.ground), cy = laneY[it.label] + jy * 0.9;
+      var g = mk("g", { class: "dot appear", style: "animation-delay:" + (k * 6) + "ms; transform-origin:" + cx + "px " + cy + "px" });
+      var c = mk("circle", { cx: cx, cy: cy, r: 5.5, fill: LCOLOR[it.label], "fill-opacity": .9 });
+      var ring = mk("circle", { cx: cx, cy: cy, r: 9, class: "ring" });
+      var tt = mk("title", {}); tt.textContent = it.drug + " | " + it.qid + " | " + LABELS[it.label] + " | overlap " + it.ground.toFixed(2);
+      g.appendChild(c); g.appendChild(ring); g.appendChild(tt); g.addEventListener("click", function () { inspect(it); }); svg.appendChild(g); dotEls.push(g); ringEls.push(ring);
+    });
+    plotBuilt = true;
+  }
+  function inspect(it) {
+    var b = $("inspect"); b.classList.remove("hidden"); b.textContent = "";
+    b.appendChild(el("h3", "", it.drug + "  |  Claude says: " + LABELS[it.label] + "  |  overlap " + it.ground.toFixed(2)));
+    b.appendChild(el("p", "q", QNAME[it.qid] || it.question)); b.appendChild(el("p", "ans", it.answer));
+    var q = el("div", "quote"); q.style.marginTop = "10px"; it.quotes.forEach(function (x) { q.appendChild(el("small", "", x.section)); q.appendChild(document.createTextNode(x.text + "\n\n")); }); b.appendChild(q);
+    b.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+  var gaugeNodes = null;
+  function gauges() {
+    var box = $("gauges"); box.textContent = ""; gaugeNodes = {};
+    [["flagged", "answers flagged"], ["recall", "of the not-fully-correct caught"], ["precision", "of flags that were real problems"], ["wrongc", "of the wrong ones caught"]].forEach(function (g) {
+      var d = el("div", "gauge"), b = el("b", "", "0"), sp = el("span", "", g[1]), bar = el("i"), u = el("u"); bar.appendChild(u); d.appendChild(b); d.appendChild(sp); d.appendChild(bar); box.appendChild(d); gaugeNodes[g[0]] = { b: b, u: u };
+    });
+  }
+  function recompute() {
+    if (!plotBuilt) buildPlot(); if (!gaugeNodes) gauges();
+    var set = subset(), inSet = {}; set.forEach(function (i) { inSet[i.id] = 1; });
+    var fl = 0, pos = 0, tp = 0, wr = 0, wc = 0;
+    ITEMS.forEach(function (it, k) {
+      var show = !!inSet[it.id], f = flagged(it, rules, thr);
+      dotEls[k].style.opacity = show ? 1 : 0.1; ringEls[k].setAttribute("class", "ring" + (show && f ? " on" : ""));
+      if (!show) return; if (f) fl++; if (it.label !== "correct") { pos++; if (f) tp++; } if (it.label === "wrong") { wr++; if (f) wc++; }
+    });
+    var x = xOf(thr); $("tline").setAttribute("x1", x); $("tline").setAttribute("x2", x); var sh = $("shade"); sh.setAttribute("width", rules.ground ? x - 60 : 0); sh.setAttribute("opacity", rules.ground ? 1 : 0);
+    var vals = { flagged: [fl, function (v) { return String(Math.round(v)); }, set.length ? fl / set.length : 0], recall: [pos ? tp / pos : 0, pct, pos ? tp / pos : 0], precision: [fl ? tp / fl : 0, pct, fl ? tp / fl : 0], wrongc: [wr ? wc / wr : 0, pct, wr ? wc / wr : 0] };
+    function pct(v) { return Math.round(v * 100) + "%"; }
+    Object.keys(vals).forEach(function (k) { animate(gaugeNodes[k].b, vals[k][0], vals[k][1], 450); gaugeNodes[k].u.style.width = Math.round(vals[k][2] * 100) + "%"; });
+    $("tval").textContent = thr.toFixed(2);
+  }
+  function wireLab() {
+    Array.prototype.forEach.call(document.querySelectorAll("#ctl input[type=checkbox]"), function (c) { c.addEventListener("change", function () { rules[c.getAttribute("data-r")] = c.checked; recompute(); }); });
+    $("thr").addEventListener("input", function () { thr = Number($("thr").value); recompute(); });
+    Array.prototype.forEach.call(document.querySelectorAll("#seg button"), function (b) { b.addEventListener("click", function () { batch = b.getAttribute("data-b"); Array.prototype.forEach.call(document.querySelectorAll("#seg button"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); recompute(); }); });
+  }
+
+  fetch("data/lab.json").then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(function (d) {
+    DATA = d; ITEMS = d.items; thr = d.frozen_overlap_threshold;
+    stats(); startScreen(); wireLab(); recompute();
+    $("foot").textContent = "Data: 200 answers written by llama3.2:3b from FDA drug labels (openFDA), judged by Claude on 2026-12-18. Checks are plain code, no AI. See the Results page for the frozen test.";
+  }).catch(function () {
+    $("game").appendChild(el("p", "", location.protocol === "file:" ? "Open this page through a web address, not by double-clicking the file." : "Could not load the lab data. Check your connection and try again."));
+  });
+})();
+</script>
+</body>
+</html>

@@ -30,6 +30,9 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 .combo:hover { background: #ffecc2; }
 .combo .ico { flex: 0 0 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: #fff; color: var(--mix); }
 .combo b { color: var(--ink); }
+.combo.lab { background: #eef1ff; color: #2a2f7a; border-color: #cfd5ff; margin-top: 10px; }
+.combo.lab:hover { background: #e2e7ff; }
+.combo.lab .ico { color: #4a4fd8; }
 .herohead { display: flex; align-items: center; gap: 18px; margin: 0 0 10px; }
 .herohead h1 { margin: 0; }
 .heroart { color: var(--brand); flex: 0 0 auto; }
@@ -86,7 +89,7 @@ footer { border-top: 1px solid var(--grid); margin-top: 34px; padding: 18px 0 36
 <body>
 <div class="wrap">
   <nav class="nav" aria-label="Pages"><a class="logo" href="index.html"><span class="mark" data-icon="pill" data-size="18"></span>Label Check</a>
-    <a href="index.html" aria-current="page">Home</a> <a href="check.html">Check together</a> <a href="ask.html">Find a medicine</a> <a href="results.html">Results</a> <a href="coverage.html">Coverage</a></nav>
+    <a href="index.html" aria-current="page">Home</a> <a href="check.html">Check together</a> <a href="ask.html">Find a medicine</a> <a href="lab.html">Detector Lab</a> <a href="results.html">Results</a> <a href="coverage.html">Coverage</a></nav>
 </div>
 
 <main>
@@ -100,6 +103,7 @@ footer { border-top: 1px solid var(--grid); margin-top: 34px; padding: 18px 0 36
     </form>
     <div class="chips" id="chips"></div>
     <a class="combo" href="check.html"><span class="ico" data-icon="warn" data-size="26"></span><span><b>Taking more than one medicine?</b><br>Check if their labels warn about each other. Get one sheet for your pharmacist.</span><span data-icon="arrow" data-size="20"></span></a>
+    <a class="combo lab" href="lab.html"><span class="ico" data-icon="shield" data-size="26"></span><span><b>Can you beat the detectors?</b><br>A live game: judge real AI answers, then play with the checks that try to catch the bad ones.</span><span data-icon="arrow" data-size="20"></span></a>
     <div class="safe"><span data-icon="warn" data-size="18"></span><span><b>Not medical advice.</b> Ask a pharmacist or doctor.</span></div>
   </div>
   <div class="demo" id="demo"><p class="nums">Loading an example&hellip;</p></div>
