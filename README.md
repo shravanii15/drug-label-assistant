@@ -81,6 +81,8 @@ What the check showed:
 
 Limits of this check: one model as the only judge, no human review, 100 answers from 200 reviewed drugs, one date. The "partly correct" line is a judgment call. A person reading the same sample (the page is `data/eval/label.html`, built by `eval/make_label_sample.py`) would replace these labels and could change the figures.
 
+Because of this, the site no longer shows the AI summary for the "what not to take with it" card. It shows the label text itself. The other three cards still show AI answers that passed the checks.
+
 Not built yet: the rest of the evaluation harness (more detectors compared against baselines, a judge from a second model family, injected failures). It is planned, and weak results will be reported as they are.
 
 ## Limitations and threats to validity

@@ -145,8 +145,8 @@ footer { color: var(--ink-2); font-size: .8rem; padding: 0 0 30px; }
   </div>
   <footer id="foot"></footer>
 </div>
-<script src="icons.js?v=5"></script>
-<script src="search.js?v=5"></script>
+<script src="icons.js?v=6"></script>
+<script src="search.js?v=6"></script>
 <script>
 (function () {
   "use strict";
@@ -235,8 +235,8 @@ footer { color: var(--ink-2); font-size: .8rem; padding: 0 0 30px; }
       var order = ["use", "dose", "avoid", "interactions"], anyAI = false, anyLabel = false;
       order.forEach(function (qid) {
         var a = card && card.answers.filter(function (x) { return x.qid === qid; })[0];
-        if (a && a.state === "answer") { box.appendChild(answerCard(a)); anyAI = true; }
-        else { box.appendChild(labelCard(qid, d, a ? "No checked AI answer here. This is what the label says:" : "This is what the label says:")); anyLabel = true; }
+        if (a && a.state === "answer" && qid !== "interactions") { box.appendChild(answerCard(a)); anyAI = true; }
+        else { box.appendChild(labelCard(qid, d, qid === "interactions" ? "AI summaries of interactions were often wrong in my check, so here is the label itself:" : a ? "No checked AI answer here. This is what the label says:" : "This is what the label says:")); anyLabel = true; }
       });
       var msg = anyAI ? "Cards with a green check were written by a small AI model from this label only, then checked by computer. It can still be wrong or leave things out. Cards marked \u201cword for word\u201d are the label itself. Not medical advice."
                       : "These cards are the label text itself, not AI. Not medical advice.";
