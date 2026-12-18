@@ -23,8 +23,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .nav button.cta { font: inherit; font-weight: 700; color: #fff; border: 0; background: linear-gradient(135deg, var(--brand), #3a6fe0); border-radius: 12px; padding: 9px 16px; cursor: pointer; }
 .nav button.cta:hover { filter: brightness(1.08); }
 
+.hsplit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: center; } .hleft h1 { font-size: clamp(2.1rem, 4.4vw, 3.3rem); margin-top: 0; } .hright .bodyframe { height: 740px; border: 0; background: transparent; box-shadow: none; border-radius: 0; }
+.three { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 10px; color: var(--ink-2); } .three li { display: flex; gap: 10px; align-items: center; } .three li span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--tint); color: var(--brand); flex: 0 0 34px; } .three b { color: var(--ink); }
+@media (max-width: 900px) { .hsplit { grid-template-columns: 1fr; } .hright .bodyframe { height: 760px; } }
 .hcenter { max-width: 760px; margin: 0 auto; text-align: center; } .hcenter .lead { margin-left: auto; margin-right: auto; } .hcenter .chips { justify-content: center; } .hcenter h1 { font-size: clamp(2.1rem, 5vw, 3.3rem); }
-.hero { position: relative; overflow: hidden; background: radial-gradient(900px 480px at 85% 10%, #d6f3ef 0%, transparent 60%), radial-gradient(800px 500px at 0% 0%, #dcebfb 0%, transparent 60%), linear-gradient(180deg, #f3fafc, #fff); padding: 40px 0 34px; }
+.hero { position: relative; overflow: hidden; background: radial-gradient(900px 480px at 85% 10%, #d6f3ef 0%, transparent 60%), radial-gradient(800px 500px at 0% 0%, #dcebfb 0%, transparent 60%), linear-gradient(180deg, #f3fafc, #fff); padding: 28px 0 24px; }
 .split { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 40px; align-items: center; }
 .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: .85rem; font-weight: 700; color: var(--brand-d); background: #fff; border: 1px solid var(--grid); border-radius: 999px; padding: 5px 14px 5px 8px; box-shadow: 0 4px 14px rgba(15,42,58,.06); }
 .eyebrow i { width: 9px; height: 9px; border-radius: 50%; background: #25c27a; box-shadow: 0 0 0 0 rgba(37,194,122,.6); animation: live 1.8s infinite; display: block; }
@@ -168,7 +171,7 @@ section { padding: 52px 0 6px; }
 @media (max-width: 700px) { .rc { transform-origin: center; } .rc:nth-child(n) { } .ring3d { width: 210px; } }
 @media (prefers-reduced-motion: reduce) { .ringwrap { height: auto; display: block; } .ring3d { width: auto; height: auto; display: grid; gap: 10px; } .rc { position: static; transform: none !important; } }
 </style>
-<link rel="stylesheet" href="theme.css?v=10">
+<link rel="stylesheet" href="theme.css?v=13">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -179,11 +182,10 @@ section { padding: 52px 0 6px; }
 
 <main>
 <div class="hero">
-  <div class="wrap">
-    <div class="hcenter">
-      <span class="eyebrow"><i></i>Based on official FDA drug labels</span>
+  <div class="wrap"><div class="hsplit">
+    <div class="hleft">
       <h1>Understand your medicine, <em>in plain words.</em></h1>
-      <p class="lead">Search a medicine or a health problem, or tap the body below. Four simple answers, with the proof from the label.</p>
+      <p class="lead">Type a medicine or a problem, or tap the body. You get four simple answers from the official FDA label, with the proof.</p>
       <form class="search" id="search" role="search" autocomplete="off">
         <input id="q" type="search" aria-label="A health problem, a brand name or a medicine" placeholder="Try: high blood pressure">
         <button type="button" class="mic" id="mic" aria-label="Search with your voice" hidden><span data-icon="mic" data-size="22"></span></button>
@@ -192,13 +194,13 @@ section { padding: 52px 0 6px; }
       </form>
       <div class="listen" id="listen" aria-live="polite"></div>
       <div class="chips" id="chips"></div>
+      <ul class="three"><li><span data-icon="search" data-size="20"></span><b>Find</b> a medicine or a problem</li><li><span data-icon="file" data-size="20"></span><b>Read</b> four plain answers</li><li><span data-icon="shield" data-size="20"></span><b>See</b> the proof from the label</li></ul>
     </div>
-  </div>
+    <div class="hright"><iframe class="bodyframe" src="body.html?embed=1&compact=1" title="Interactive body: tap a glowing dot to find medicines for common problems"></iframe></div>
+  </div></div>
 </div>
 
 <div class="wrap">
-  <section class="reveal" aria-labelledby="h-prob"><div class="sec-h"><span class="tag">Start here</span><h2 id="h-prob">Where does it bother you?</h2><p>Tilt the body with your mouse, flip it to see the back, then tap a glowing dot.</p></div><iframe class="bodyframe" src="body.html?embed=1" title="Interactive body map: tap a part of the body to find medicines for common problems" loading="lazy"></iframe><p style="text-align:center;margin-top:10px"><a href="body.html">Open the body map full size &rarr;</a></p><div class="tiles" id="tiles" hidden></div></section>
-
   <section class="reveal" aria-labelledby="h-video">
     <details class="tour"><summary id="h-video">&#9654; Watch the 40-second tour <small>with optional voice-over</small></summary>
     <div class="video" id="video">
@@ -281,7 +283,7 @@ section { padding: 52px 0 6px; }
     if (e.key === "Escape") sugg.hidden = true;
   });
   $("search").addEventListener("submit", function (e) { e.preventDefault(); go(inp.value); });
-  ["high blood pressure", "Lipitor", "depression", "blood thinner", "heartburn"].forEach(function (t) { var b = el("button", "chip", t); b.type = "button"; b.addEventListener("click", function () { go(t); }); $("chips").appendChild(b); });
+  ["high blood pressure", "Lipitor", "depression"].forEach(function (t) { var b = el("button", "chip", t); b.type = "button"; b.addEventListener("click", function () { go(t); }); $("chips").appendChild(b); });
   if (!reduce) (function () {
     var words = ["high blood pressure", "Zoloft", "heartburn", "can I take ibuprofen with warfarin", "something for depression", "metformin"], w = 0, c = 0, dir = 1, hold = 0;
     setInterval(function () { if (!typingOn || inp.value) return; if (hold > 0) { hold--; return; } c += dir; if (c >= words[w].length) { dir = -1; hold = 14; } if (c <= 0) { dir = 1; w = (w + 1) % words.length; hold = 4; } inp.placeholder = "Try: " + words[w].slice(0, Math.max(0, c)); }, 80);

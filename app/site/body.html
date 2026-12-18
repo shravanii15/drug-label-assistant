@@ -48,17 +48,18 @@ a { color: var(--brand); } a:focus-visible, button:focus-visible { outline: 3px 
 @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .stage { min-height: 560px; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
-<script>if (/[?&]embed=1/.test(location.search)) document.documentElement.className = /[?&]mini=1/.test(location.search) ? "lc-embed lc-mini" : "lc-embed";</script>
+<script>if (/[?&]embed=1/.test(location.search)) document.documentElement.className = /[?&]mini=1/.test(location.search) ? "lc-embed lc-mini" : /[?&]compact=1/.test(location.search) ? "lc-embed lc-compact" : "lc-embed";</script>
 <style>
 html.lc-embed .top, html.lc-embed h1, html.lc-embed .lead, html.lc-embed .note { display: none; }
-html.lc-embed body { background: #f7fafc; }
+html.lc-embed body { background: transparent !important; }
 html.lc-embed main.wrap { padding: 0 14px; }
 html.lc-embed .grid { padding: 10px 0 0; gap: 14px; }
 html.lc-embed .stage { min-height: 560px; }
 html.lc-embed .side { min-height: 0; }
+html.lc-compact .grid { grid-template-columns: 1fr; padding: 0; } html.lc-compact .stage { min-height: 560px; } html.lc-compact .side { position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 40; min-height: 0; max-height: 48%; overflow: auto; padding: 16px; box-shadow: 0 -8px 40px rgba(10,60,100,.25); } html.lc-compact .side.empty { display: none; } html.lc-compact .side h2 { font-size: 1.3rem; } html.lc-compact .hint { display: none; } html.lc-compact .probs { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 html.lc-mini .side, html.lc-mini .turn { display: none; } html.lc-mini .stage { min-height: 0; padding: 0; display: block; width: 300px; height: 580px; } html.lc-mini .stage::before { display: none; } html.lc-mini .rig { margin: 0; } html.lc-mini .grid { grid-template-columns: 1fr; padding: 0; } html.lc-mini body { overflow: hidden; background: transparent; } html.lc-mini main.wrap { padding: 0; }
 </style>
-<link rel="stylesheet" href="theme.css?v=11">
+<link rel="stylesheet" href="theme.css?v=13">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -75,14 +76,15 @@ html.lc-mini .side, html.lc-mini .turn { display: none; } html.lc-mini .stage { 
           <svg class="layer1" viewBox="0 0 300 580" role="img" aria-label="Illustration of a person">
             <defs>
               <linearGradient id="skin" gradientUnits="userSpaceOnUse" x1="44" y1="0" x2="256" y2="0"><stop offset="0" style="stop-color:var(--sk2)"/><stop offset=".5" style="stop-color:var(--sk1)"/><stop offset="1" style="stop-color:var(--sk2)"/></linearGradient>
-              <path id="half" d="M150 14 C172 14 184 32 184 54 C184 74 174 90 162 98 L162 110 C164 116 170 120 178 122 C198 126 220 130 230 142 C240 154 242 176 244 198 C246 226 248 254 252 284 C254 304 258 322 264 340 C268 350 268 360 260 364 C253 367 247 362 246 354 C243 336 240 314 236 294 C233 274 229 240 224 210 C220 236 212 256 212 280 C214 304 222 322 226 344 C230 372 226 404 220 432 C216 456 214 478 210 506 C208 524 208 538 210 552 C212 562 214 568 206 571 L180 571 C172 570 174 560 176 550 C176 530 172 506 170 480 C168 450 166 420 160 392 C156 376 154 362 150 350 Z"/>
+              <path id="half" d="M150 14 C172 14 184 32 184 54 C184 74 174 90 162 98 L162 110 C164 116 170 120 178 122 C198 126 220 130 230 142 C240 154 242 176 244 198 C246 226 248 254 252 284 C254 304 258 322 264 340 C267 346 271 352 272 360 C273 368 272 378 268 386 C265 392 258 393 255 388 C252 392 246 391 245 384 C244 372 244 362 246 354 C243 336 240 314 236 294 C233 274 229 240 224 210 C220 236 212 256 212 280 C214 304 222 322 226 344 C230 372 226 404 220 432 C216 456 214 478 210 506 C208 524 208 538 210 552 C212 562 214 568 206 571 L180 571 C172 570 174 560 176 550 C176 530 172 506 170 480 C168 450 166 420 160 392 C156 376 154 362 150 350 Z"/>
               <clipPath id="clipbody"><use href="#half"/><use href="#half" transform="translate(300,0) scale(-1,1)"/></clipPath>
             </defs>
             <ellipse cx="150" cy="572" rx="86" ry="9" fill="rgba(10,60,100,.12)"/>
             <g class="hair" id="hbW"><path d="M110 58C102 12 198 12 190 58C196 94 204 132 208 170C180 162 120 162 92 170C96 132 104 94 110 58Z"/></g>
             <g class="skinbody"><g class="body-shape"><use href="#half"/><use href="#half" transform="translate(300,0) scale(-1,1)"/></g><path d="M150 17V348" style="stroke:var(--sk1)" stroke-width="3.4" fill="none"/></g>
+            <g fill="none" style="stroke:var(--skl)" stroke-width="1.3" stroke-linecap="round"><path id="hl" d="M257 372V387M263 371V389M249 372V384"/><use href="#hl" transform="translate(300,0) scale(-1,1)"/></g>
             <g class="clothes" clip-path="url(#clipbody)">
-              <path class="tee" d="M70 120H230V324H70Z M200 124H258V206H200Z M42 124H100V206H42Z"/>
+              <path class="tee" d="M70 120H230V324H70Z M200 124H258L254 202L196 194Z M42 124H100L104 194L46 202Z"/>
               <path d="M126 118Q150 146 174 118" fill="none" style="stroke:var(--skl)" stroke-width="3" stroke-linecap="round"/>
               <path class="pants" d="M74 308H226V548H74Z"/>
               <path d="M74 310H226" stroke="rgba(0,0,0,.25)" stroke-width="3"/><path d="M150 312V352" stroke="rgba(0,0,0,.22)" stroke-width="2"/>
@@ -188,14 +190,14 @@ html.lc-mini .side, html.lc-mini .turn { display: none; } html.lc-mini .stage { 
   function count(term) { return window.LabelSearch && DRUGS.length ? LabelSearch.findDrugs(term, DRUGS, 200).length : null; }
   function show(a) {
     cur = a; AREAS.forEach(function (x) { x.g.classList.toggle("on", x === a); }); if (!MINI) setInside(true);
-    side.textContent = ""; side.appendChild(el("h2", "", a.name)); side.appendChild(el("p", "", a.sub));
+    side.className = "side"; side.textContent = ""; side.appendChild(el("h2", "", a.name)); side.appendChild(el("p", "", a.sub));
     var box = el("div", "probs");
     a.terms.forEach(function (t) {
       var l = el("a", "prob", t[1]); l.href = "ask.html?find=" + encodeURIComponent(t[0]); if (document.documentElement.className === "lc-embed") l.target = "_top"; var n = count(t[0]); if (n) l.appendChild(el("small", "", n + " medicines to read about")); box.appendChild(l);
     });
     side.appendChild(box); side.appendChild(el("div", "hint", "Tap a problem to see the medicines and their four plain answers."));
   }
-  function hello() { side.textContent = ""; side.appendChild(el("h2", "", "Start with the glowing dots")); side.appendChild(el("p", "", "Each dot is a part of the body. Tap one and you will see common problems there, each leading to the medicines whose official FDA labels mention it.")); side.appendChild(el("div", "hint", "Try the heart or the stomach.")); }
+  function hello() { side.className = "side empty"; side.textContent = ""; side.appendChild(el("h2", "", "Start with the glowing dots")); side.appendChild(el("p", "", "Each dot is a part of the body. Tap one and you will see common problems there, each leading to the medicines whose official FDA labels mention it.")); side.appendChild(el("div", "hint", "Try the heart or the stomach.")); }
   hello(); setView(location.hash === "#back" ? "b" : "f");
   if (MINI) { var fa = AREAS.filter(function (a) { return a.id === FOCUS; })[0]; AREAS.forEach(function (a) { a.g.style.display = a === fa ? "" : "none"; }); setInside(true); if (fa) fa.g.classList.add("on"); }
   $("flip").addEventListener("click", function () {
