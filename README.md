@@ -12,6 +12,9 @@ A drug-label assistant that answers from FDA labels, cites its source, and refus
 
 ## Demo
 
+- **Chat helper** (button on every page): a small chat window for plain-word questions such as "I have high blood pressure" or "can I take ibuprofen with warfarin". It is not a language model. It matches the message to a medicine and a topic, then shows the site's checked answers or the label's own words, and it shows emergency numbers when the message sounds like an emergency. It cannot answer questions outside the four topics.
+- **Home page live search:** suggestions appear as you type, with plain-word groups, and a "medicine of the day" card.
+
 Static pages with no framework and no server-side code.
 
 - **Home** (`index.html`): the front door. A search box, live stat tiles counted from the data, a few real example answers (one of them a "can't tell" case), how it works, and a plain "why you can check it" section. It reads `coverage.json`, `cards_index.json` and `results.json`, so its numbers cannot drift from the data.

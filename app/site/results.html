@@ -37,11 +37,12 @@ footer { color: var(--ink-2); font-size: .85rem; margin-top: 28px; }
 </head>
 <body>
 <div class="wrap">
-  <nav class="nav" aria-label="Pages"><a href="index.html">Home</a> <a href="check.html">Check together</a> <a href="ask.html">Find a medicine</a> <a href="lab.html">Detector Lab</a> <a href="results.html" aria-current="page">Results</a> <a href="coverage.html">Coverage</a></nav>
+  <nav class="nav" aria-label="Pages"><a href="index.html">Home</a> <a href="check.html">Check together</a> <a href="ask.html">Find a medicine</a> <a href="results.html" aria-current="page">Results</a> <a href="coverage.html">Coverage</a></nav>
   <h1>Results: how the answers held up</h1>
   <p class="sub">Every number below is counted from saved files by code. Nothing is typed in by hand.</p>
   <div class="banner"><strong>Not medical advice.</strong> These numbers say whether an answer passed automatic checks. They do not say an answer is medically correct.</div>
   <div id="body"><p class="none">Loading...</p></div>
+  <p class="legend">Want to try it yourself? <a href="lab.html">Play the detector game</a>: judge real answers against the checks.</p>
   <div id="eval"></div>
   <footer id="foot"></footer>
 </div>
@@ -156,5 +157,6 @@ footer { color: var(--ink-2); font-size: .85rem; margin-top: 28px; }
   });
 })();
 </script>
+<script src="chat.js?v=1" defer></script>
 </body>
 </html>
