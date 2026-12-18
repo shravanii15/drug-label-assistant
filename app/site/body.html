@@ -49,7 +49,7 @@ html.lc-embed .grid { padding: 10px 0 0; gap: 14px; }
 html.lc-embed .stage { min-height: 560px; }
 html.lc-embed .side { min-height: 0; }
 </style>
-<link rel="stylesheet" href="theme.css?v=6">
+<link rel="stylesheet" href="theme.css?v=7">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -75,7 +75,7 @@ html.lc-embed .side { min-height: 0; }
             <rect class="scan" x="40" y="20" width="220" height="3" rx="2"/>
           </svg>
           <svg class="layer2" viewBox="0 0 300 580" aria-hidden="true">
-            <g class="organ">
+            <g class="organ" id="orgF">
               <g fill="#f4c1c8" stroke="#d98a95" stroke-width="1.5"><ellipse cx="128" cy="262" rx="6" ry="11"/><ellipse cx="172" cy="262" rx="6" ry="11"/></g>
               <path d="M104 214C124 206 150 214 150 226C150 242 130 248 112 240C102 234 100 222 104 214Z" fill="#c98a6a" stroke="#a86a4c" stroke-width="1.5" opacity=".92"/>
               <g fill="#bfe6e2" stroke="#12b3a8" stroke-width="1.8"><path id="lung" d="M158 136C176 132 192 146 194 170C196 190 190 204 176 206C164 206 158 196 158 180Z"/><use href="#lung" transform="translate(300,0) scale(-1,1)"/></g>
@@ -88,12 +88,21 @@ html.lc-embed .side { min-height: 0; }
               <g fill="#fff" stroke="#0a6c9e" stroke-width="1.8"><ellipse cx="138" cy="60" rx="7" ry="4.2"/><ellipse cx="162" cy="60" rx="7" ry="4.2"/></g><g fill="#0a6c9e"><circle cx="138" cy="60" r="2.3"/><circle cx="162" cy="60" r="2.3"/></g>
               <g fill="#fff" stroke="#9db6c4" stroke-width="2"><circle cx="110" cy="438" r="11"/><circle cx="190" cy="438" r="11"/></g>
             </g>
+          <g class="organ" id="orgB" style="display:none">
+              <path d="M118 56C116 22 184 22 182 56C176 40 164 32 150 32C136 32 124 40 118 56Z" fill="#6b5b4d" stroke="#4d4036" stroke-width="1.5"/>
+              <g fill="#fff" stroke="#9db6c4" stroke-width="2"><rect x="144" y="104" width="12" height="9" rx="3"/><rect x="143" y="118" width="14" height="9" rx="3"/><rect x="142" y="132" width="16" height="10" rx="3"/><rect x="142" y="146" width="16" height="10" rx="3"/><rect x="141" y="160" width="18" height="11" rx="3"/><rect x="141" y="175" width="18" height="11" rx="3"/><rect x="140" y="190" width="20" height="12" rx="3"/><rect x="140" y="206" width="20" height="12" rx="3"/><rect x="139" y="222" width="22" height="12" rx="3"/><rect x="139" y="238" width="22" height="12" rx="3"/><rect x="138" y="254" width="24" height="13" rx="3"/><rect x="138" y="271" width="24" height="13" rx="3"/><rect x="138" y="288" width="24" height="13" rx="3"/></g>
+              <g fill="#e8f1f5" stroke="#9db6c4" stroke-width="1.8"><path id="blade" d="M142 138C130 130 112 134 108 148C106 164 120 180 136 176Z"/><use href="#blade" transform="translate(300,0) scale(-1,1)"/></g>
+              <g fill="none" stroke="#c9d9e2" stroke-width="2.2" stroke-linecap="round"><path id="rib" d="M138 186C124 186 112 192 106 202M138 202C124 202 114 208 110 218M138 218C126 218 116 224 114 234"/><use href="#rib" transform="translate(300,0) scale(-1,1)"/></g>
+              <g fill="#f4c1c8" stroke="#d98a95" stroke-width="1.6"><ellipse cx="124" cy="262" rx="8" ry="13"/><ellipse cx="176" cy="262" rx="8" ry="13"/></g>
+              <path d="M110 326C120 312 140 316 150 322C160 316 180 312 190 326C192 342 176 352 150 348C124 352 108 342 110 326Z" fill="#fff" stroke="#9db6c4" stroke-width="2"/>
+              <g fill="#fff" stroke="#9db6c4" stroke-width="2"><circle cx="118" cy="346" r="10"/><circle cx="182" cy="346" r="10"/><circle cx="110" cy="438" r="11"/><circle cx="190" cy="438" r="11"/></g>
+            </g>
           </svg>
           <svg class="layer3" viewBox="0 0 300 580" id="spots" aria-label="Body areas"></svg>
           <div class="shadow"></div>
         </div>
       </div>
-      <div class="turn"><button type="button" id="spin">Spin it</button><button type="button" id="reset">Reset</button></div>
+      <div class="turn"><button type="button" id="flip">See the back</button><button type="button" id="spin">Spin it</button><button type="button" id="reset">Reset</button></div>
     </div>
     <aside class="side" aria-live="polite" id="side"></aside>
   </div>
@@ -117,6 +126,11 @@ html.lc-embed .side { min-height: 0; }
     { id: "joints", name: "Joints, bones and muscles", x: 190, y: 438, sub: "Pain, arthritis and bone strength.", terms: [["pain", "Pain"], ["arthritis", "Arthritis"], ["osteoporosis", "Bone loss (osteoporosis)"], ["muscle", "Muscle problems"]] },
     { id: "skin", name: "Skin and infections", x: 240, y: 252, sub: "Skin problems and germs.", terms: [["acne", "Acne"], ["infection", "Infections"], ["allergy", "Allergies"]] }
   ];
+  var VIEW = "f";
+  AREAS.forEach(function (a) { a.v = "f"; });
+  [["kidney", "fb"], ["joints", "fb"], ["skin", "fb"], ["neck", "fb"]].forEach(function (x) { AREAS.filter(function (a) { return a.id === x[0]; })[0].v = x[1]; });
+  AREAS.push({ id: "spine", v: "b", name: "Back and spine", x: 150, y: 190, sub: "Back pain, stiff muscles and bone strength.", terms: [["pain", "Pain"], ["muscle", "Muscle problems"], ["arthritis", "Arthritis"], ["osteoporosis", "Bone loss (osteoporosis)"]] },
+             { id: "hips", v: "b", name: "Hips and legs", x: 182, y: 346, sub: "Joint pain, gout and swelling.", terms: [["arthritis", "Arthritis"], ["gout", "Gout"], ["pain", "Pain"]] });
   var DRUGS = [], svg = $("spots"), side = $("side"), cur = null;
   AREAS.forEach(function (a) {
     var g = document.createElementNS(NS, "g"); g.setAttribute("class", "spot"); g.setAttribute("tabindex", "0"); g.setAttribute("role", "button"); g.setAttribute("aria-label", a.name);
@@ -128,6 +142,11 @@ html.lc-embed .side { min-height: 0; }
     g.addEventListener("click", pick); g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
     a.g = g; svg.appendChild(g);
   });
+  function setView(v) {
+    VIEW = v; $("orgF").style.display = v === "f" ? "" : "none"; $("orgB").style.display = v === "b" ? "" : "none";
+    AREAS.forEach(function (a) { a.g.style.display = a.v.indexOf(v) >= 0 ? "" : "none"; });
+    $("flip").textContent = v === "f" ? "See the back" : "See the front"; if (cur && cur.v.indexOf(v) < 0) { cur = null; hello(); }
+  }
   function count(term) { return window.LabelSearch && DRUGS.length ? LabelSearch.findDrugs(term, DRUGS, 200).length : null; }
   function show(a) {
     cur = a; AREAS.forEach(function (x) { x.g.classList.toggle("on", x === a); });
@@ -139,7 +158,11 @@ html.lc-embed .side { min-height: 0; }
     side.appendChild(box); side.appendChild(el("div", "hint", "Tap a problem to see the medicines and their four plain answers."));
   }
   function hello() { side.textContent = ""; side.appendChild(el("h2", "", "Start with the glowing dots")); side.appendChild(el("p", "", "Each dot is a part of the body. Tap one and you will see common problems there, each leading to the medicines whose official FDA labels mention it.")); side.appendChild(el("div", "hint", "Try the heart or the stomach.")); }
-  hello();
+  hello(); setView(location.hash === "#back" ? "b" : "f");
+  $("flip").addEventListener("click", function () {
+    rig.style.transition = "transform .28s ease-in"; rig.style.transform = "rotateY(90deg)";
+    setTimeout(function () { setView(VIEW === "f" ? "b" : "f"); rig.style.transition = "none"; rig.style.transform = "rotateY(-90deg)"; void rig.offsetWidth; rig.style.transition = "transform .32s ease-out"; rig.style.transform = ""; }, 290);
+  });
   fetch("data/drugs.json").then(function (r) { return r.json(); }).then(function (d) { DRUGS = d.drugs; if (cur) show(cur); }).catch(function () {});
   /* 3D tilt that follows the pointer, and a spin button */
   var rig = $("rig"), stage = $("stage"), ry = 0, rx = 0, spin = null, ang = 0;

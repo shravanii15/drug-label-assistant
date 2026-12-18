@@ -77,7 +77,8 @@ h1 em { font-style: normal; background: linear-gradient(90deg, var(--brand), var
 .dotsx { display: inline-flex; gap: 4px; } .dotsx i { width: 6px; height: 6px; border-radius: 50%; background: #8aa0bb; animation: bounce 1s infinite; } .dotsx i:nth-child(2) { animation-delay: .15s; } .dotsx i:nth-child(3) { animation-delay: .3s; }
 @keyframes bounce { 0%, 60%, 100% { transform: none; opacity: .5; } 30% { transform: translateY(-4px); opacity: 1; } }
 .ph-in { margin: 8px 10px 12px; background: #fff; border: 1px solid var(--grid); border-radius: 14px; padding: 9px 12px; font-size: .84rem; color: var(--ink-2); min-height: 38px; display: flex; align-items: center; }
-.ph-in .caret { width: 2px; height: 14px; background: var(--brand); animation: blink 1s steps(2) infinite; display: inline-block; margin-left: 1px; } @keyframes blink { 50% { opacity: 0; } }
+.ph-in input { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; color: var(--ink); } .ph-in input:focus-visible { outline: none; } .ph-in button { border: 0; background: var(--brand); color: #fff; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; flex: 0 0 30px; }
+.pb a { color: var(--brand); font-weight: 700; } .pb .pick { display: block; margin-top: 5px; }
 .badge { position: absolute; background: #fff; border-radius: 16px; box-shadow: 0 16px 40px rgba(10,60,100,.2); padding: 10px 14px; font-size: .84rem; font-weight: 700; display: flex; align-items: center; gap: 9px; animation: floaty2 6s ease-in-out infinite; z-index: 4; }
 .badge small { display: block; font-weight: 500; color: var(--ink-2); font-size: .74rem; }
 .badge .bi { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; flex: 0 0 34px; }
@@ -164,7 +165,7 @@ section { padding: 52px 0 6px; }
 @media (max-width: 700px) { .rc { transform-origin: center; } .rc:nth-child(n) { } .ring3d { width: 210px; } }
 @media (prefers-reduced-motion: reduce) { .ringwrap { height: auto; display: block; } .ring3d { width: auto; height: auto; display: grid; gap: 10px; } .rc { position: static; transform: none !important; } }
 </style>
-<link rel="stylesheet" href="theme.css?v=5">
+<link rel="stylesheet" href="theme.css?v=7">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -201,11 +202,11 @@ section { padding: 52px 0 6px; }
       <div class="badge b1"><span class="bi" data-icon="shield" data-size="20"></span><span>Checked against the label<small>Every answer, every time</small></span></div>
       <div class="badge b2"><span class="bi" data-icon="warn" data-size="20"></span><span>Medicines that clash<small>Found in the labels</small></span></div>
       <div class="badge b3"><span class="bi"><svg class="beat" viewBox="0 0 90 24" width="30" height="20" aria-hidden="true"><path d="M2 12h20l5-9 8 18 6-12 5 3h42"/></svg></span><span>Live answers<small>In plain words</small></span></div>
-      <div class="phone" role="img" aria-label="Animated example of a chat about medicines">
+      <div class="phone" aria-label="Chat about medicines. A demo plays until you type your own question.">
         <div class="screen"><div class="notch"></div>
           <div class="ph-head"><span class="ph-av" data-icon="pill" data-size="20"></span><span><b>Label Check helper</b><small>Answers only from FDA labels</small></span></div>
           <div class="ph-msgs" id="phmsgs"></div>
-          <div class="ph-in"><span id="phin"></span><span class="caret"></span></div>
+          <form class="ph-in" id="phform" autocomplete="off"><input id="phinp" aria-label="Type your own question" placeholder="Type your own question" maxlength="120"><button type="submit" aria-label="Send">&#10148;</button></form>
         </div>
       </div>
     </div>
@@ -220,6 +221,8 @@ section { padding: 52px 0 6px; }
 </div></div></div>
 
 <div class="wrap">
+  <section class="reveal" aria-labelledby="h-prob"><div class="sec-h"><span class="tag">Start here</span><h2 id="h-prob">Where does it bother you?</h2><p>Tilt the body with your mouse, flip it to see the back, then tap a glowing dot.</p></div><iframe class="bodyframe" src="body.html?embed=1" title="Interactive body map: tap a part of the body to find medicines for common problems" loading="lazy"></iframe><p style="text-align:center;margin-top:10px"><a href="body.html">Open the body map full size &rarr;</a></p><div class="tiles" id="tiles" hidden></div></section>
+
   <section class="reveal" aria-labelledby="h-video">
     <div class="sec-h"><span class="tag">See how it works</span><h2 id="h-video">A 40-second tour</h2><p>Press play. Turn on the voice-over to have it read aloud.</p></div>
     <div class="video" id="video">
@@ -264,8 +267,6 @@ section { padding: 52px 0 6px; }
       <div class="rc c-mix"><span data-art="mix" data-size="54"></span><b>What not to mix it with</b><p>The label lists medicines to watch, such as protein-bound drugs like warfarin.</p></div>
     </div></div>
   </section>
-
-  <section class="reveal" aria-labelledby="h-prob"><div class="sec-h"><span class="tag">Start from how you feel</span><h2 id="h-prob">Tap where it bothers you</h2><p>Turn the body with your mouse, then tap a glowing dot.</p></div><iframe class="bodyframe" src="body.html?embed=1" title="Interactive body map: tap a part of the body to find medicines for common problems" loading="lazy"></iframe><p style="text-align:center;margin-top:10px"><a href="body.html">Open the body map full size &rarr;</a></p><div class="tiles" id="tiles" hidden></div></section>
 
   <section class="reveal" aria-labelledby="h-today"><div class="sec-h"><span class="tag">Fresh every day</span><h2 id="h-today">Medicine of the day</h2></div><div class="today" id="today"><p>Loading today&rsquo;s medicine&hellip;</p></div></section>
 
@@ -350,8 +351,8 @@ section { padding: 52px 0 6px; }
     });
   }
 
-  /* phone demo: a looping scripted chat that uses real label wording */
-  var PH = $("phmsgs"), PI = $("phin");
+  /* phone chat: plays a scripted demo, and answers your own question from the site's checked data once you type */
+  var PH = $("phmsgs"), PIN = $("phinp"), demoOn = true;
   var CONVOS = [
     { me: "Can I take ibuprofen with warfarin?", bot: "Both labels were checked.", cls: "mix", head: "A label names the other", body: "The warfarin label says: \u201cThe effects of warfarin and NSAIDs on GI bleeding are synergistic\u2026\u201d", ok: "Ask your pharmacist what this means for you." },
     { me: "What is sertraline for?", bot: "Sertraline is a medicine for depression and anxiety.", cls: "use", head: "What it is for", body: "Used to treat depression, obsessive-compulsive disorder, panic disorder and more.", ok: "\u2713 Checked against the label text" }
@@ -361,15 +362,41 @@ section { padding: 52px 0 6px; }
   function fillBot(t, c) { t.appendChild(document.createTextNode(c.bot)); var card = el("div", "card " + c.cls); card.appendChild(el("b", "", c.head)); card.appendChild(el("span", "", c.body)); t.appendChild(card); t.appendChild(el("span", "ok", c.ok)); }
   async function playDemo() {
     var i = 0;
-    while (true) {
-      var c = CONVOS[i % CONVOS.length]; i++; PH.textContent = "";
-      for (var k = 1; k <= c.me.length; k++) { PI.textContent = c.me.slice(0, k); await wait(38); }
-      await wait(300); PI.textContent = ""; pbub("me").textContent = c.me; await wait(500);
-      var t = pbub("bot"), d = el("span", "dotsx"); for (var j = 0; j < 3; j++) d.appendChild(el("i")); t.appendChild(d); await wait(1100); t.textContent = ""; fillBot(t, c);
-      await wait(5200);
+    while (demoOn) {
+      var c = CONVOS[i % CONVOS.length]; i++; PH.textContent = ""; PIN.value = "";
+      for (var k = 1; k <= c.me.length && demoOn; k++) { PIN.value = c.me.slice(0, k); await wait(38); }
+      if (!demoOn) return; await wait(300); PIN.value = ""; pbub("me").textContent = c.me; await wait(500); if (!demoOn) return;
+      var t = pbub("bot"), d = el("span", "dotsx"); for (var j = 0; j < 3; j++) d.appendChild(el("i")); t.appendChild(d); await wait(1100); if (!demoOn) return; t.textContent = ""; fillBot(t, c);
+      for (var w = 0; w < 52 && demoOn; w++) await wait(100);
     }
   }
-  if (reduce) { var c0 = CONVOS[1]; pbub("me").textContent = c0.me; fillBot(pbub("bot"), c0); } else playDemo();
+  var SOSRE = /overdos|over dos|can'?t breathe|cannot breathe|trouble breathing|chest pain|suicid|kill myself|end my life|poison|too many (pills|tablets)|anaphyla|swelling of (my |the )?(face|throat|tongue)/i;
+  function link(text, href) { var a = el("a", "", text); a.href = href; return a; }
+  function reply(q) {
+    var t = pbub("bot"), low = q.toLowerCase();
+    if (SOSRE.test(q)) { t.appendChild(el("b", "", "This may be an emergency.")); t.appendChild(el("span", "pick", "Call 911 now. Poison Control: 1-800-222-1222. Crisis line: call or text 988.")); return; }
+    var found = []; DRUGS.forEach(function (d) { var names = [d.drug].concat((d.brands || []).filter(function (b) { return b.length >= 4; }).map(function (b) { return b.toLowerCase(); })); for (var n = 0; n < names.length; n++) { var at = low.indexOf(names[n]); if (at >= 0 && !/[a-z]/.test(low.charAt(at - 1) || " ") && !/[a-z]/.test(low.charAt(at + names[n].length) || " ")) { found.push({ d: d, at: at }); break; } } });
+    found.sort(function (a, b) { return a.at - b.at; });
+    if (found.length >= 2) { t.appendChild(document.createTextNode("I can compare the labels of " + found[0].d.drug + " and " + found[1].d.drug + ".")); t.appendChild(link("Open the comparison \u2192", "check.html?m=" + found.slice(0, 4).map(function (f) { return encodeURIComponent(f.d.drug); }).join(","))); t.lastChild.className = "pick"; return; }
+    if (found.length === 1) {
+      var d = found[0].d, want = /\b(dose|dosage|how much|how many)\b/.test(low) ? "dose" : /\b(avoid|not take|who should)\b/.test(low) ? "avoid" : "use", names = { use: "What it is for", dose: "How much to take", avoid: "Who should not take it" };
+      t.appendChild(document.createTextNode("Looking up " + d.drug + "\u2026"));
+      get("data/cards/" + encodeURIComponent(d.file) + ".json").then(function (card) {
+        var a = card && card.answers.filter(function (x) { return x.qid === want && x.state === "answer"; })[0]; t.textContent = "";
+        if (a) { t.appendChild(document.createTextNode(d.drug.charAt(0).toUpperCase() + d.drug.slice(1) + (PLAIN[d.drug] ? " (" + PLAIN[d.drug] + ")." : "."))); var cd = el("div", "card " + (want === "avoid" ? "mix" : "use")); cd.appendChild(el("b", "", names[want])); cd.appendChild(el("span", "", first(a.text))); t.appendChild(cd); t.appendChild(el("span", "ok", "\u2713 Checked against the label text")); }
+        else t.appendChild(document.createTextNode(d.drug.charAt(0).toUpperCase() + d.drug.slice(1) + ": I have no checked " + names[want].toLowerCase() + " answer. The full page shows the label itself."));
+        var l = link("See all four answers \u2192", "ask.html?drug=" + encodeURIComponent(d.drug)); l.className = "pick"; t.appendChild(l);
+      });
+      return;
+    }
+    var res = window.LabelSearch && DRUGS.length ? LabelSearch.findDrugs(q, DRUGS, 12) : [];
+    if (res.length) { t.appendChild(document.createTextNode("These medicines mention that in their labels:")); res.slice(0, 3).forEach(function (r) { var l = link(r.drug.drug + (PLAIN[r.drug.drug] ? " (" + PLAIN[r.drug.drug] + ")" : ""), "ask.html?drug=" + encodeURIComponent(r.drug.drug)); l.className = "pick"; t.appendChild(l); }); var m = link("More results \u2192", "ask.html?find=" + encodeURIComponent(q)); m.className = "pick"; t.appendChild(m); return; }
+    t.appendChild(document.createTextNode("I could not find that. Try a medicine name, or a problem like \u201cheadache\u201d.")); var o = link("Open the full helper \u2192", "#"); o.className = "pick"; o.addEventListener("click", openChat); t.appendChild(o);
+  }
+  function stopDemo() { if (!demoOn) return; demoOn = false; PH.textContent = ""; PIN.value = ""; var h = pbub("bot"); h.appendChild(document.createTextNode("Hi! Ask about a medicine or a problem, like \u201cwhat is Zoloft for\u201d or \u201cheadache\u201d.")); }
+  PIN.addEventListener("focus", stopDemo); PIN.addEventListener("pointerdown", stopDemo);
+  $("phform").addEventListener("submit", function (e) { e.preventDefault(); stopDemo(); var q = PIN.value.trim(); if (!q) return; PIN.value = ""; pbub("me").textContent = q; setTimeout(function () { reply(q); }, 500); });
+  if (reduce) { demoOn = false; var c0 = CONVOS[1]; pbub("me").textContent = c0.me; fillBot(pbub("bot"), c0); } else playDemo();
 
   /* counters */
   var strip = $("strip"), counted = false;
