@@ -2,7 +2,7 @@
 .venv/
 .env
 # data (raw snapshots and the local warehouse are reproducible, not committed)
-data/
+/data/
 *.duckdb
 *.duckdb.wal
 # python
