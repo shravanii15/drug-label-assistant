@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pill planner: your day at a glance | Label Check</title>
+<meta name="description" content="Build a simple daily pillbox from your own medicine list. Kept in your browser only. Not medical advice.">
+<style>
+:root { --ink:#0f2a3a; --ink-2:#4d6475; --grid:#dfeaf0; --brand:#0a6c9e; --brand-2:#12b3a8; --brand-d:#074e75; --tint:#e8f4f9; --soft:#f2f8fb; --focus:#0a4f7a; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); font: 17px/1.55 "Inter","Segoe UI",system-ui,sans-serif; }
+a { color: var(--brand); } a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.nav a { color: var(--ink-2); } .nav a[aria-current="page"] { color: var(--ink); border-bottom: 2px solid var(--brand-2); font-weight: 700; }
+.panel { background: #fff; border: 1px solid var(--grid); border-radius: 22px; padding: 22px; box-shadow: 0 12px 36px rgba(10,60,100,.09); margin: 22px 0; position: relative; }
+.panel h2 { margin: 0 0 4px; font-size: 1.35rem; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: stretch; position: relative; }
+.row input { flex: 1 1 260px; font: inherit; font-size: 1.05rem; padding: 12px 14px; border: 2px solid #b7c9d6; border-radius: 14px; }
+.times { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 0; }
+.times label { display: inline-flex; align-items: center; gap: 7px; background: var(--soft); border: 1px solid var(--grid); border-radius: 999px; padding: 7px 14px; cursor: pointer; font-weight: 600; }
+.times input { accent-color: var(--brand); width: 18px; height: 18px; }
+.btn { font: inherit; font-weight: 800; color: #fff; border: 0; border-radius: 14px; padding: 0 22px; min-height: 48px; cursor: pointer; background: linear-gradient(135deg, var(--brand), var(--brand-2)); }
+.btn.ghost { background: #fff; color: var(--brand-d); border: 1px solid var(--grid); font-weight: 700; }
+.sugg { position: absolute; top: 56px; left: 0; right: 0; max-width: 560px; z-index: 20; background: #fff; border: 1px solid var(--grid); border-radius: 14px; box-shadow: 0 16px 36px rgba(15,42,58,.2); overflow: hidden; } .sugg[hidden] { display: none; }
+.sugg button { display: block; width: 100%; text-align: left; font: inherit; background: #fff; border: 0; border-bottom: 1px solid var(--grid); padding: 10px 14px; cursor: pointer; text-transform: capitalize; } .sugg button:hover { background: var(--tint); }
+.box { perspective: 1200px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 8px; }
+.slot { position: relative; transform-style: preserve-3d; min-height: 250px; }
+.slot .base { position: absolute; inset: 0; background: linear-gradient(160deg, #fff, #eaf4f8); border: 2px solid var(--c); border-radius: 18px; padding: 54px 12px 12px; box-shadow: 0 14px 30px rgba(10,60,100,.14), inset 0 -8px 18px rgba(10,60,100,.06); }
+.slot .lid { position: absolute; top: 0; left: 0; right: 0; height: 44px; border-radius: 18px 18px 6px 6px; background: var(--c); color: #fff; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 800; transform-origin: top center; transition: transform .6s cubic-bezier(.3,1.3,.5,1); z-index: 2; box-shadow: 0 6px 12px rgba(0,0,0,.18); }
+.slot:hover .lid, .slot:focus-within .lid, .slot.has .lid { transform: rotateX(-62deg); }
+.slot .pillz { display: flex; flex-direction: column; gap: 8px; }
+.pz { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--grid); border-radius: 12px; padding: 7px 8px 7px 10px; font-weight: 700; text-transform: capitalize; animation: drop .5s both; }
+@keyframes drop { from { opacity: 0; transform: translateY(-26px) rotate(-6deg); } to { opacity: 1; transform: none; } }
+.pz svg { flex: 0 0 20px; color: var(--c); } .pz a { color: inherit; text-decoration: none; flex: 1; } .pz button { border: 0; background: none; color: var(--ink-2); font-size: 1.2rem; cursor: pointer; line-height: 1; }
+.empty { color: #7d909e; font-size: .9rem; text-align: center; margin-top: 30px; }
+.s1 { --c: #f0a01a; } .s2 { --c: #12b3a8; } .s3 { --c: #e8683f; } .s4 { --c: #5b5fd6; }
+.tools { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.warn { background: #fff3dd; border-radius: 14px; padding: 12px 14px; color: #6b3d00; margin: 0 0 8px; }
+.my { margin: 8px 0 0; color: var(--ink-2); font-size: .92rem; }
+@media (max-width: 900px) { .box { grid-template-columns: repeat(2, 1fr); } } @media (max-width: 520px) { .box { grid-template-columns: 1fr; } }
+@media print { .panel.add, .tools, .warn { display: none; } .slot .lid { transform: none; } .slot .base { box-shadow: none; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+<link rel="stylesheet" href="theme.css?v=5">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <nav class="nav" aria-label="Pages"><a class="logo" href="index.html"><span class="mark" data-icon="pill" data-size="20"></span>Label Check</a>
+    <a href="index.html">Home</a><button class="cta" type="button" id="navchat">Chat with us</button></nav>
+</div></header>
+<main class="wrap">
+  <h1>Your day, in a pillbox</h1>
+  <p class="lead">Type the medicines you take and when. Hover a box to open it. Everything stays in this browser.</p>
+  <div class="warn"><b>Not medical advice.</b> This only arranges what you tell it. It does not suggest times or doses. Follow your doctor&rsquo;s or pharmacist&rsquo;s instructions and the label on your bottle.</div>
+  <div class="panel add">
+    <h2>1. Add a medicine</h2>
+    <div class="row"><input id="q" type="search" autocomplete="off" aria-label="Medicine name" placeholder="Start typing, like sertraline or Zoloft"><div class="sugg" id="sugg" hidden></div></div>
+    <div class="times" id="times" role="group" aria-label="When do you take it?"></div>
+    <div class="tools"><button class="btn" type="button" id="add">Add to my pillbox</button></div>
+    <p class="my" id="msg" role="status"></p>
+  </div>
+  <div class="panel">
+    <h2>2. My day</h2>
+    <div class="box" id="box"></div>
+    <div class="tools"><button class="btn ghost" type="button" id="print">Print my list</button><a class="btn ghost" id="chk" href="check.html" style="display:inline-flex;align-items:center;text-decoration:none">Check them together</a><button class="btn ghost" type="button" id="clear">Clear all</button></div>
+  </div>
+</main>
+<script src="icons.js?v=16"></script>
+<script src="search.js?v=14"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (i) { return document.getElementById(i); };
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }
+  var SLOTS = [["Morning", "s1", "sun"], ["Midday", "s2", "sun"], ["Evening", "s3", "moon"], ["Bedtime", "s4", "moon"]], KEY = "lc_plan", DRUGS = [], chosen = null, plan = load();
+  function load() { try { var p = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(p) ? p.filter(function (x) { return x && typeof x.drug === "string" && Array.isArray(x.t); }) : []; } catch (e) { return []; } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(plan)); } catch (e) {} }
+  SLOTS.forEach(function (s, i) { var l = el("label"), c = el("input"); c.type = "checkbox"; c.value = i; l.appendChild(c); l.appendChild(document.createTextNode(s[0])); $("times").appendChild(l); });
+  var inp = $("q"), sugg = $("sugg");
+  inp.addEventListener("input", function () {
+    chosen = null; var q = inp.value.trim(); sugg.textContent = ""; if (q.length < 2 || !DRUGS.length) { sugg.hidden = true; return; }
+    var res = LabelSearch.findDrugs(q, DRUGS, 12).filter(function (r) { return r.kind === "name" || r.kind === "brand"; }).slice(0, 5); if (!res.length) { sugg.hidden = true; return; }
+    res.forEach(function (r) { var b = el("button", "", r.drug.drug + (r.kind === "brand" ? " (brand name)" : "")); b.type = "button"; b.addEventListener("mousedown", function (e) { e.preventDefault(); chosen = r.drug.drug; inp.value = chosen; sugg.hidden = true; }); sugg.appendChild(b); }); sugg.hidden = false;
+  });
+  inp.addEventListener("blur", function () { sugg.hidden = true; });
+  function msg(t) { $("msg").textContent = t; }
+  $("add").addEventListener("click", function () {
+    var name = chosen, q = inp.value.trim().toLowerCase();
+    if (!name && q) { var hit = DRUGS.filter(function (d) { return d.drug === q; })[0] || (LabelSearch.findDrugs(q, DRUGS, 3).filter(function (r) { return r.kind === "name" || r.kind === "brand"; })[0] || {}).drug; if (hit) name = hit.drug; }
+    if (!name) { msg("Pick a medicine from the list that appears as you type."); return; }
+    var t = []; Array.prototype.forEach.call($("times").querySelectorAll("input"), function (c) { if (c.checked) t.push(Number(c.value)); });
+    if (!t.length) { msg("Tick at least one time of day."); return; }
+    var ex = plan.filter(function (p) { return p.drug === name; })[0]; if (ex) { t.forEach(function (x) { if (ex.t.indexOf(x) < 0) ex.t.push(x); }); } else plan.push({ drug: name, t: t });
+    save(); draw(); inp.value = ""; chosen = null; Array.prototype.forEach.call($("times").querySelectorAll("input"), function (c) { c.checked = false; }); msg(name + " added."); inp.focus();
+  });
+  function draw() {
+    var box = $("box"); box.textContent = "";
+    SLOTS.forEach(function (s, i) {
+      var slot = el("div", "slot " + s[1]), base = el("div", "base"), lid = el("div", "lid"), list = el("div", "pillz"), any = false;
+      lid.appendChild(Icons.make(s[2], 18)); lid.appendChild(document.createTextNode(s[0]));
+      plan.forEach(function (p) { if (p.t.indexOf(i) < 0) return; any = true; var r = el("div", "pz"); r.appendChild(Icons.make("pill", 20)); var a = el("a", "", p.drug); a.href = "ask.html?drug=" + encodeURIComponent(p.drug); r.appendChild(a);
+        var x = el("button", "", "\u00d7"); x.type = "button"; x.setAttribute("aria-label", "Remove " + p.drug + " from " + s[0]); x.addEventListener("click", function () { p.t = p.t.filter(function (v) { return v !== i; }); plan = plan.filter(function (q) { return q.t.length; }); save(); draw(); }); r.appendChild(x); list.appendChild(r); });
+      if (!any) base.appendChild(el("div", "empty", "Nothing here yet")); base.appendChild(list); if (any) slot.classList.add("has");
+      slot.appendChild(base); slot.appendChild(lid); box.appendChild(slot);
+    });
+    $("chk").href = "check.html" + (plan.length > 1 ? "?m=" + plan.map(function (p) { return encodeURIComponent(p.drug); }).join(",") : "");
+  }
+  $("print").addEventListener("click", function () { window.print(); });
+  $("clear").addEventListener("click", function () { if (plan.length && confirm("Remove everything from your pillbox?")) { plan = []; save(); draw(); } });
+  draw(); Icons.fill(); $("navchat").addEventListener("click", function () { if (window.LabelChat) window.LabelChat.open(); });
+  fetch("data/drugs.json").then(function (r) { return r.json(); }).then(function (d) { DRUGS = d.drugs; }).catch(function () {});
+})();
+</script>
+<script src="shell.js?v=4"></script>
+<script src="chat.js?v=3" defer></script>
+</body>
+</html>

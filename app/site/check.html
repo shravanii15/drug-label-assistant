@@ -70,7 +70,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
 footer { color: var(--ink-2); font-size: .82rem; padding: 10px 0 36px; }
 @media print { .top, .search, .try, .actions, .mine button, .safe + .panel:first-of-type { display: none !important; } body { background: #fff; } .panel, .pair, .med { break-inside: avoid; } }
 </style>
-<link rel="stylesheet" href="theme.css?v=4">
+<link rel="stylesheet" href="theme.css?v=5">
 </head>
 <body>
 <div class="top"><div class="wrap">
@@ -95,7 +95,7 @@ footer { color: var(--ink-2); font-size: .82rem; padding: 10px 0 36px; }
   <footer id="foot"></footer>
 </div>
 
-<script src="icons.js?v=15"></script>
+<script src="icons.js?v=16"></script>
 <script src="search.js?v=10"></script>
 <script>
 (function () {
@@ -231,7 +231,7 @@ footer { color: var(--ink-2); font-size: .82rem; padding: 10px 0 36px; }
     .catch(function () { $("results").appendChild(el("div", "sum none", location.protocol === "file:" ? "Open this page through a web address, not by double-clicking the file." : "Could not load the medicine list. Check your connection and try again.")); });
 })();
 </script>
-<script src="shell.js?v=3"></script>
+<script src="shell.js?v=4"></script>
 <script src="chat.js?v=3" defer></script>
 </body>
 </html>

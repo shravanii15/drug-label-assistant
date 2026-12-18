@@ -12,7 +12,7 @@
   c1.appendChild(el("p", "", "Plain-word answers about prescription medicines, taken from official FDA drug labels. Every answer shows its proof."));
   c1.appendChild(el("p", "", "It does not diagnose, prescribe or replace a pharmacist or doctor."));
   var c2 = el("div"); c2.appendChild(el("h4", "", "Explore"));
-  [["Home", "index.html"], ["Find a medicine", "ask.html"], ["Check medicines together", "check.html"], ["Results and honesty", "results.html"], ["Coverage", "coverage.html"]].forEach(function (l) { var a = el("a", "", l[0]); a.href = l[1]; c2.appendChild(a); });
+  [["Home", "index.html"], ["Find a medicine", "ask.html"], ["Check medicines together", "check.html"], ["Body map", "body.html"], ["Pill planner", "plan.html"], ["For reviewers: results", "results.html"], ["For reviewers: coverage", "coverage.html"]].forEach(function (l) { var a = el("a", "", l[0]); a.href = l[1]; c2.appendChild(a); });
   var c3 = el("div"); c3.appendChild(el("h4", "", "Need help now?"));
   var p = el("p"); p.appendChild(document.createTextNode("Emergency: ")); p.appendChild(el("span", "num", "911")); c3.appendChild(p);
   p = el("p"); p.appendChild(document.createTextNode("Poison Control: ")); p.appendChild(el("span", "num", "1-800-222-1222")); c3.appendChild(p);
@@ -30,11 +30,21 @@
     var cta = el("button", "cta", "Chat with us"); cta.type = "button"; cta.addEventListener("click", function () { if (window.LabelChat) window.LabelChat.open(); }); nav.appendChild(cta);
     w.appendChild(nav); top.appendChild(w); old.parentNode.removeChild(old); document.body.insertBefore(top, bar.nextSibling);
   })();
+
+  /* One menu everywhere: the things a visitor uses first, with the evidence pages tucked under "For reviewers". */
+  (function () {
+    var nav = document.querySelector(".top nav.nav"); if (!nav) return;
+    var page = location.pathname.split("/").pop() || "index.html", cta = nav.querySelector("button.cta"), logo = nav.querySelector(".logo");
+    Array.prototype.forEach.call(nav.querySelectorAll("a"), function (a) { if (a !== logo) nav.removeChild(a); });
+    [["Home", "index.html"], ["Find a medicine", "ask.html"], ["Check together", "check.html"], ["Body map", "body.html"], ["Pill planner", "plan.html"], ["For reviewers", "results.html"]].forEach(function (l) {
+      var a = el("a", "", l[1] === "results.html" ? "For reviewers" : l[0]); a.href = l[1]; if (page === l[1] || (l[1] === "results.html" && page === "coverage.html")) a.setAttribute("aria-current", "page"); if (l[1] === "results.html") a.className = "rev"; nav.insertBefore(a, cta || null);
+    });
+  })();
   /* Inner pages: lift the page title (and its first line of text) into a coloured banner under the header. */
   (function () {
     if (document.querySelector(".hero")) { document.body.classList.add("lc-home"); return; }
     var h1 = document.querySelector("h1"); if (!h1) return;
-    var KICK = { "ask.html": "Find a medicine", "check.html": "Check together", "results.html": "Honest results", "coverage.html": "What the answers come from" };
+    var KICK = { "ask.html": "Find a medicine", "body.html": "Body map", "plan.html": "Pill planner", "check.html": "Check together", "results.html": "For reviewers", "coverage.html": "For reviewers" };
     var page = (location.pathname.split("/").pop() || "index.html"), band = el("div", "lc-band"), inn = el("div", "in");
     var k = el("div", "kick", KICK[page] || "Label Check"); inn.appendChild(k);
     var nx = h1.nextElementSibling, sub = nx && nx.tagName === "P" && /lead|sub/.test(nx.className) ? nx : null;
@@ -48,5 +58,15 @@
     if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.05 });
     Array.prototype.forEach.call(document.querySelectorAll("section.card, .banner, .safe"), function (n) { var r = n.getBoundingClientRect(); if (r.top < innerHeight) return; n.classList.add("lc-rv"); io.observe(n); });
+  })();
+  /* 3D tilt: cards lean toward the pointer. */
+  (function () {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !matchMedia("(hover: hover)").matches) return;
+    document.addEventListener("pointermove", function (e) {
+      var t = e.target.closest && e.target.closest(".svc, .tile, .hn, .bg, .ans, .tilt3d"); if (window.__tiltEl && window.__tiltEl !== t) { window.__tiltEl.style.transform = ""; window.__tiltEl = null; }
+      if (!t) return; var r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      t.style.transform = "perspective(800px) rotateX(" + (-y * 9).toFixed(2) + "deg) rotateY(" + (x * 11).toFixed(2) + "deg) translateY(-4px)"; window.__tiltEl = t;
+    });
+    document.addEventListener("pointerleave", function () { if (window.__tiltEl) { window.__tiltEl.style.transform = ""; window.__tiltEl = null; } }, true);
   })();
 })();

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Body map: tap where it hurts | Label Check</title>
+<meta name="description" content="Tap a part of the body to see common health problems and the medicines whose FDA labels mention them. Not medical advice.">
+<style>
+:root { --ink:#0f2a3a; --ink-2:#4d6475; --grid:#dfeaf0; --brand:#0a6c9e; --brand-2:#12b3a8; --brand-d:#074e75; --tint:#e8f4f9; --soft:#f2f8fb; --focus:#0a4f7a; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); font: 17px/1.55 "Inter","Segoe UI",system-ui,sans-serif; }
+a { color: var(--brand); } a:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.nav a[aria-current="page"] { color: var(--ink); border-bottom: 2px solid var(--brand-2); font-weight: 700; } .nav a { color: var(--ink-2); }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: center; padding: 30px 0 10px; }
+.stage { perspective: 1100px; display: grid; place-items: center; min-height: 600px; position: relative; }
+.stage::before { content: ""; position: absolute; width: 420px; height: 420px; max-width: 90%; border-radius: 50%; background: radial-gradient(circle, rgba(18,179,168,.3), transparent 65%); }
+.rig { position: relative; width: 300px; height: 580px; transform-style: preserve-3d; transition: transform .25s ease-out; }
+.rig svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.layer1 { transform: translateZ(0); } .layer2 { transform: translateZ(26px); } .layer3 { transform: translateZ(60px); }
+.shadow { position: absolute; left: 50px; right: 50px; bottom: -30px; height: 30px; border-radius: 50%; background: radial-gradient(rgba(10,60,100,.3), transparent 70%); transform: translateZ(-60px) rotateX(70deg); }
+.body-shape { fill: #cfe8f2; stroke: #0a6c9e; stroke-width: 2.5; }
+.body-shape.inner { fill: #e4f3f9; stroke: none; }
+.scan { fill: none; stroke: rgba(18,179,168,.55); stroke-width: 2; animation: scan 4.5s ease-in-out infinite; }
+@keyframes scan { 0%, 100% { transform: translateY(0); opacity: .2; } 50% { transform: translateY(540px); opacity: .9; } }
+.spot { cursor: pointer; }
+.spot .core { fill: #12b3a8; stroke: #fff; stroke-width: 3; transition: r .15s, fill .15s; }
+.spot .ring { fill: none; stroke: #12b3a8; stroke-width: 2.5; transform-box: fill-box; transform-origin: center; animation: ping 2.2s infinite; }
+.spot:hover .core, .spot.on .core { fill: #0a6c9e; } .spot.on .ring { stroke: #0a6c9e; }
+@keyframes ping { from { transform: scale(.6); opacity: 1; } to { transform: scale(2.1); opacity: 0; } }
+.spot text { font: 700 13px "Segoe UI", sans-serif; fill: #074e75; paint-order: stroke; stroke: #fff; stroke-width: 4px; pointer-events: none; }
+.side { background: #fff; border: 1px solid var(--grid); border-radius: 24px; padding: 24px; box-shadow: 0 16px 44px rgba(10,60,100,.1); min-height: 420px; }
+.side h2 { margin: 0 0 4px; font-size: 1.7rem; letter-spacing: -.02em; } .side p { color: var(--ink-2); margin: 0 0 14px; }
+.probs { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.prob { display: flex; flex-direction: column; text-align: left; text-decoration: none; color: var(--ink); background: var(--soft); border: 1px solid var(--grid); border-radius: 16px; padding: 12px 14px; transition: transform .15s, box-shadow .15s, border-color .15s; font-weight: 700; }
+.prob small { color: var(--brand); font-weight: 600; margin-top: 2px; } .prob:hover { transform: translateY(-3px) rotateX(4deg); box-shadow: 0 12px 24px rgba(10,60,100,.14); border-color: var(--brand-2); background: #fff; }
+.hint { display: flex; gap: 10px; align-items: center; font-weight: 600; color: var(--brand-d); background: var(--tint); border-radius: 14px; padding: 10px 14px; margin-top: 16px; }
+.note { font-size: .9rem; color: var(--ink-2); margin: 18px 0 40px; }
+.turn { display: flex; gap: 8px; justify-content: center; margin-top: 8px; } .turn button { font: inherit; font-weight: 700; border: 1px solid var(--grid); background: #fff; border-radius: 999px; padding: 6px 14px; cursor: pointer; color: var(--brand-d); }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .stage { min-height: 560px; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+<link rel="stylesheet" href="theme.css?v=5">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <nav class="nav" aria-label="Pages"><a class="logo" href="index.html"><span class="mark" data-icon="pill" data-size="20"></span>Label Check</a>
+    <a href="index.html">Home</a><button class="cta" type="button" id="navchat">Chat with us</button></nav>
+</div></header>
+<main class="wrap">
+  <h1>Tap where it bothers you</h1>
+  <p class="lead">Move your mouse or finger over the body to tilt it. Tap a glowing dot to see common problems there.</p>
+  <div class="grid">
+    <div>
+      <div class="stage" id="stage">
+        <div class="rig" id="rig">
+          <svg class="layer1" viewBox="0 0 300 580" aria-hidden="true">
+            <ellipse cx="150" cy="560" rx="80" ry="10" fill="rgba(10,60,100,.12)"/>
+            <g class="body-shape"><circle cx="150" cy="58" r="38"/><rect x="136" y="90" width="28" height="30" rx="8"/><rect x="86" y="112" width="128" height="196" rx="46"/><rect x="48" y="122" width="32" height="206" rx="16"/><rect x="220" y="122" width="32" height="206" rx="16"/><rect x="98" y="292" width="48" height="262" rx="22"/><rect x="154" y="292" width="48" height="262" rx="22"/></g>
+            <rect class="scan" x="40" y="20" width="220" height="3" rx="2"/>
+          </svg>
+          <svg class="layer2" viewBox="0 0 300 580" aria-hidden="true">
+            <rect class="body-shape inner" x="104" y="124" width="92" height="120" rx="34"/><circle class="body-shape inner" cx="150" cy="58" r="26"/>
+          </svg>
+          <svg class="layer3" viewBox="0 0 300 580" id="spots" aria-label="Body areas"></svg>
+          <div class="shadow"></div>
+        </div>
+      </div>
+      <div class="turn"><button type="button" id="spin">Spin it</button><button type="button" id="reset">Reset</button></div>
+    </div>
+    <aside class="side" aria-live="polite" id="side"></aside>
+  </div>
+  <p class="note"><b>Not medical advice.</b> Problems listed are common ones, written by the site author, not by the FDA. Medicines shown are those whose FDA label text mentions the problem. A pharmacist or doctor decides what is right for you. For chest pain, trouble breathing or an overdose, call 911.</p>
+</main>
+<script src="icons.js?v=16"></script>
+<script src="search.js?v=14"></script>
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg", $ = function (i) { return document.getElementById(i); };
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }
+  var AREAS = [
+    { id: "head", name: "Head and mind", x: 150, y: 30, sub: "Headaches, mood, sleep and the nervous system.", terms: [["headache", "Headache"], ["migraine", "Migraine"], ["depression", "Feeling low"], ["anxiety", "Anxiety"], ["sleep", "Sleep trouble"], ["seizure", "Seizures"], ["adhd", "Focus (ADHD)"]] },
+    { id: "eyes", name: "Eyes and allergies", x: 150, y: 62, sub: "Eye pressure and allergy symptoms.", terms: [["glaucoma", "Eye pressure (glaucoma)"], ["allergy", "Allergies"]] },
+    { id: "neck", name: "Neck and hormones", x: 150, y: 106, sub: "The thyroid and other hormones.", terms: [["thyroid", "Thyroid"]] },
+    { id: "lungs", name: "Lungs and airways", x: 122, y: 150, sub: "Breathing and infections of the chest.", terms: [["asthma", "Asthma"], ["infection", "Infections"], ["allergy", "Allergies"]] },
+    { id: "heart", name: "Heart and blood", x: 168, y: 156, sub: "Blood pressure, cholesterol and clots.", terms: [["high blood pressure", "High blood pressure"], ["cholesterol", "Cholesterol"], ["blood thinner", "Blood thinners"], ["angina", "Angina"], ["heart failure", "Heart failure"]] },
+    { id: "gut", name: "Stomach and gut", x: 150, y: 224, sub: "Heartburn, nausea and sugar control.", terms: [["heartburn", "Heartburn"], ["nausea", "Nausea"], ["vomiting", "Vomiting"], ["diabetes", "Diabetes (blood sugar)"]] },
+    { id: "kidney", name: "Kidneys and bladder", x: 150, y: 278, sub: "Urine, kidneys and gout.", terms: [["urinary", "Urinary problems"], ["kidney", "Kidney"], ["gout", "Gout"]] },
+    { id: "joints", name: "Joints, bones and muscles", x: 122, y: 430, sub: "Pain, arthritis and bone strength.", terms: [["pain", "Pain"], ["arthritis", "Arthritis"], ["osteoporosis", "Bone loss (osteoporosis)"], ["muscle", "Muscle problems"]] },
+    { id: "skin", name: "Skin and infections", x: 64, y: 210, sub: "Skin problems and germs.", terms: [["acne", "Acne"], ["infection", "Infections"], ["allergy", "Allergies"]] }
+  ];
+  var DRUGS = [], svg = $("spots"), side = $("side"), cur = null;
+  AREAS.forEach(function (a) {
+    var g = document.createElementNS(NS, "g"); g.setAttribute("class", "spot"); g.setAttribute("tabindex", "0"); g.setAttribute("role", "button"); g.setAttribute("aria-label", a.name);
+    var ring = document.createElementNS(NS, "circle"), core = document.createElementNS(NS, "circle");
+    ring.setAttribute("class", "ring"); ring.setAttribute("cx", a.x); ring.setAttribute("cy", a.y); ring.setAttribute("r", 11);
+    core.setAttribute("class", "core"); core.setAttribute("cx", a.x); core.setAttribute("cy", a.y); core.setAttribute("r", 8);
+    g.appendChild(ring); g.appendChild(core);
+    function pick() { show(a); }
+    g.addEventListener("click", pick); g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+    a.g = g; svg.appendChild(g);
+  });
+  function count(term) { return window.LabelSearch && DRUGS.length ? LabelSearch.findDrugs(term, DRUGS, 200).length : null; }
+  function show(a) {
+    cur = a; AREAS.forEach(function (x) { x.g.classList.toggle("on", x === a); });
+    side.textContent = ""; side.appendChild(el("h2", "", a.name)); side.appendChild(el("p", "", a.sub));
+    var box = el("div", "probs");
+    a.terms.forEach(function (t) {
+      var l = el("a", "prob", t[1]); l.href = "ask.html?find=" + encodeURIComponent(t[0]); var n = count(t[0]); if (n) l.appendChild(el("small", "", n + " medicines to read about")); box.appendChild(l);
+    });
+    side.appendChild(box); side.appendChild(el("div", "hint", "Tap a problem to see the medicines and their four plain answers."));
+  }
+  function hello() { side.textContent = ""; side.appendChild(el("h2", "", "Start with the glowing dots")); side.appendChild(el("p", "", "Each dot is a part of the body. Tap one and you will see common problems there, each leading to the medicines whose official FDA labels mention it.")); side.appendChild(el("div", "hint", "Try the heart or the stomach.")); }
+  hello();
+  fetch("data/drugs.json").then(function (r) { return r.json(); }).then(function (d) { DRUGS = d.drugs; if (cur) show(cur); }).catch(function () {});
+  /* 3D tilt that follows the pointer, and a spin button */
+  var rig = $("rig"), stage = $("stage"), ry = 0, rx = 0, spin = null, ang = 0;
+  stage.addEventListener("pointermove", function (e) { if (spin) return; var r = stage.getBoundingClientRect(); ry = ((e.clientX - r.left) / r.width - .5) * 40; rx = -((e.clientY - r.top) / r.height - .5) * 14; rig.style.transform = "rotateX(" + rx + "deg) rotateY(" + ry + "deg)"; });
+  stage.addEventListener("pointerleave", function () { if (!spin) rig.style.transform = ""; });
+  $("spin").addEventListener("click", function () { if (spin) { cancelAnimationFrame(spin); spin = null; $("spin").textContent = "Spin it"; rig.style.transition = "transform .5s"; rig.style.transform = ""; return; } $("spin").textContent = "Stop"; rig.style.transition = "none"; (function f() { ang = (ang + .8) % 360; rig.style.transform = "rotateY(" + ang + "deg)"; spin = requestAnimationFrame(f); })(); });
+  $("reset").addEventListener("click", function () { if (spin) { cancelAnimationFrame(spin); spin = null; $("spin").textContent = "Spin it"; } rig.style.transition = "transform .5s"; rig.style.transform = ""; ang = 0; hello(); AREAS.forEach(function (x) { x.g.classList.remove("on"); }); cur = null; });
+  Icons.fill(); $("navchat").addEventListener("click", function () { if (window.LabelChat) window.LabelChat.open(); });
+})();
+</script>
+<script src="shell.js?v=4"></script>
+<script src="chat.js?v=3" defer></script>
+</body>
+</html>
