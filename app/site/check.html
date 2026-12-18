@@ -69,6 +69,16 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
 .hidden { display: none; }
 footer { color: var(--ink-2); font-size: .82rem; padding: 10px 0 36px; }
 @media print { .top, .search, .try, .actions, .mine button, .safe + .panel:first-of-type { display: none !important; } body { background: #fff; } .panel, .pair, .med { break-inside: avoid; } }
+.webp { overflow: hidden; } .web { width: 100%; max-height: 440px; display: block; }
+.web .nb { fill: #fff; stroke: #0a6c9e; stroke-width: 3; filter: drop-shadow(0 8px 10px rgba(10,60,100,.22)); } .web .pl { fill: #cfe8f2; stroke: #0a6c9e; stroke-width: 2; } .web .pm { stroke: #0a6c9e; stroke-width: 2; }
+.web .lab { font: 700 15px "Segoe UI", sans-serif; fill: #0f2a3a; text-transform: capitalize; paint-order: stroke; stroke: #fff; stroke-width: 5px; }
+.web .node { animation: bob 5s ease-in-out infinite; } .web .node:nth-of-type(2n) { animation-delay: -2s; } @keyframes bob { 50% { transform: translateY(-5px); } }
+.web .edge { cursor: pointer; } .web .edge .ln { stroke: #b9c8d2; stroke-width: 3; stroke-dasharray: 3 7; stroke-linecap: round; } .web .edge .hit { stroke: transparent; stroke-width: 26; }
+.web .edge.w .ln { stroke: #d98a1c; stroke-width: 6; stroke-dasharray: 10 8; animation: flow 1.2s linear infinite; } @keyframes flow { to { stroke-dashoffset: -36; } }
+.web .edge .dot { fill: #fff; stroke: #b9c8d2; stroke-width: 2.5; } .web .edge.w .dot { fill: #fff3dd; stroke: #d98a1c; } .web .edge .mk { font: 800 17px "Segoe UI", sans-serif; fill: #8aa0ae; } .web .edge.w .mk { fill: #a35a00; }
+.web .edge:hover .dot, .web .edge:focus .dot { transform: scale(1.15); transform-box: fill-box; transform-origin: center; } .web .edge:focus-visible { outline: none; }
+.pair.flash { animation: flashp 1.6s ease-out; } @keyframes flashp { 0% { box-shadow: 0 0 0 0 rgba(217,138,28,.7); } 40% { box-shadow: 0 0 0 12px rgba(217,138,28,.25); } 100% { box-shadow: 0 0 0 0 rgba(217,138,28,0); } }
+@media (prefers-reduced-motion: reduce) { .web .node, .web .edge.w .ln, .pair.flash { animation: none; } }
 </style>
 <link rel="stylesheet" href="theme.css?v=5">
 </head>
@@ -175,6 +185,30 @@ footer { color: var(--ink-2); font-size: .82rem; padding: 10px 0 36px; }
     c.appendChild(b); return c;
   }
 
+  /* The interaction web: each medicine is a pill, each pair is a line. Amber lines are pairs where a label names the other. */
+  function web(meta) {
+    var NS = "http://www.w3.org/2000/svg", n = chosen.length, W = 700, H = n > 4 ? 420 : (n === 2 ? 220 : 330), cx = W / 2, cy = H / 2 - 6, rx = 250, ry = H / 2 - 76, panel = el("div", "panel webp");
+    var h = el("h2"); h.appendChild(el("span", "step", "\u2726")); h.appendChild(document.createTextNode("Your medicines, connected")); panel.appendChild(h);
+    panel.appendChild(el("p", "sub", "Amber lines are pairs where a label names the other medicine. Tap a line to jump to what the labels say."));
+    var svg = document.createElementNS(NS, "svg"); svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("class", "web"); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "Map of your medicines and which pairs have a label warning");
+    function mk(t, a, parent) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); (parent || svg).appendChild(e); return e; }
+    var pos = chosen.map(function (d, i) { var ang = -Math.PI / 2 + i * 2 * Math.PI / n; return { x: cx + rx * Math.cos(ang) * (n === 2 ? 1 : 1), y: cy + ry * Math.sin(ang) * (n === 2 ? 0 : 1) + (n === 2 ? 0 : 0) }; });
+    if (n === 2) { pos[0] = { x: cx - 210, y: cy }; pos[1] = { x: cx + 210, y: cy }; }
+    meta.slice().sort(function (a, b) { return a.warn - b.warn; }).forEach(function (m) {
+      var a = pos[m.i], b = pos[m.j], g = mk("g", { "class": "edge " + (m.warn ? "w" : "n"), tabindex: "0", role: "button", "aria-label": chosen[m.i].drug + " and " + chosen[m.j].drug + ": " + (m.warn ? "a label names the other" : "not named") });
+      mk("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, "class": "ln" }, g); mk("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, "class": "hit" }, g);
+      var mx = (a.x + b.x) / 2, my2 = (a.y + b.y) / 2; mk("circle", { cx: mx, cy: my2, r: 15, "class": "dot" }, g); var t = mk("text", { x: mx, y: my2 + 5, "text-anchor": "middle", "class": "mk" }, g); t.textContent = m.warn ? "!" : "?";
+      function go() { m.pc.scrollIntoView({ behavior: "smooth", block: "center" }); m.pc.classList.remove("flash"); void m.pc.offsetWidth; m.pc.classList.add("flash"); var d = m.pc.querySelector(".b"); }
+      g.addEventListener("click", go); g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+    });
+    chosen.forEach(function (d, i) {
+      var g = mk("g", { "class": "node" }); mk("circle", { cx: pos[i].x, cy: pos[i].y, r: 30, "class": "nb" }, g);
+      var pill = mk("g", { transform: "translate(" + (pos[i].x - 14) + "," + (pos[i].y - 14) + ") rotate(-35 14 14)" }, g); mk("rect", { x: 0, y: 6, width: 28, height: 16, rx: 8, "class": "pl" }, pill); mk("path", { d: "M14 6v16", "class": "pm" }, pill);
+      var lb = mk("text", { x: pos[i].x, y: pos[i].y + (pos[i].y > cy + 4 ? 52 : (pos[i].y < cy - 4 ? -42 : 52)), "text-anchor": "middle", "class": "lab" }, g); lb.textContent = d.drug.length > 22 ? d.drug.slice(0, 21) + "\u2026" : d.drug;
+    });
+    panel.appendChild(svg); return panel;
+  }
+
   function update() {
     renderMine(); saveUrl();
     var out = $("results"); out.textContent = "";
@@ -184,9 +218,10 @@ footer { color: var(--ink-2); font-size: .82rem; padding: 10px 0 36px; }
     Promise.all(chosen.map(function (d) { return Promise.all([load(d.file), cardP(d)]); })).then(function (loaded) {
       if (my !== token) return;
       out.textContent = "";
-      var pairs = [], hits = 0;
-      for (var i = 0; i < chosen.length; i++) for (var j = i + 1; j < chosen.length; j++) { var pc = pairCard(chosen[i], chosen[j], loaded[i][0], loaded[j][0]); if (pc.className.indexOf("warn") > 0) hits++; pairs.push(pc); }
+      var pairs = [], hits = 0, meta = [];
+      for (var i = 0; i < chosen.length; i++) for (var j = i + 1; j < chosen.length; j++) { var pc = pairCard(chosen[i], chosen[j], loaded[i][0], loaded[j][0]); var wr = pc.className.indexOf("warn") > 0; if (wr) hits++; pairs.push(pc); meta.push({ i: i, j: j, pc: pc, warn: wr }); }
       out.appendChild(el("div", "sum " + (hits ? "warn" : "none"), hits ? hits + " of " + pairs.length + (pairs.length > 1 ? " pairs have" : " pair has") + " a label that names the other medicine. Read those first." : "No label names another medicine on your list. That is not a promise it is safe."));
+      out.appendChild(web(meta));
       var p1 = el("div", "panel"); p1.appendChild(el("h2", "", "2  Which ones go together?"));
       p1.firstChild.insertBefore(el("span", "step", "2"), p1.firstChild.firstChild); p1.firstChild.childNodes[1].textContent = "Do any of these warn about each other?";
       pairs.sort(function (a, b) { return (b.className.indexOf("warn") > 0) - (a.className.indexOf("warn") > 0); }).forEach(function (pc) { p1.appendChild(pc); });
@@ -231,7 +266,7 @@ footer { color: var(--ink-2); font-size: .82rem; padding: 10px 0 36px; }
     .catch(function () { $("results").appendChild(el("div", "sum none", location.protocol === "file:" ? "Open this page through a web address, not by double-clicking the file." : "Could not load the medicine list. Check your connection and try again.")); });
 })();
 </script>
-<script src="shell.js?v=4"></script>
-<script src="chat.js?v=3" defer></script>
+<script src="shell.js?v=5"></script>
+<script src="chat.js?v=4" defer></script>
 </body>
 </html>

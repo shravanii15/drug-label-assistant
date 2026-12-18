@@ -40,6 +40,15 @@ a { color: var(--brand); } a:focus-visible, button:focus-visible { outline: 3px 
 @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .stage { min-height: 560px; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
+<script>if (/[?&]embed=1/.test(location.search)) document.documentElement.className = "lc-embed";</script>
+<style>
+html.lc-embed .top, html.lc-embed h1, html.lc-embed .lead, html.lc-embed .note { display: none; }
+html.lc-embed body { background: #f7fafc; }
+html.lc-embed main.wrap { padding: 0 14px; }
+html.lc-embed .grid { padding: 10px 0 0; gap: 14px; }
+html.lc-embed .stage { min-height: 560px; }
+html.lc-embed .side { min-height: 0; }
+</style>
 <link rel="stylesheet" href="theme.css?v=5">
 </head>
 <body>
@@ -107,7 +116,7 @@ a { color: var(--brand); } a:focus-visible, button:focus-visible { outline: 3px 
     side.textContent = ""; side.appendChild(el("h2", "", a.name)); side.appendChild(el("p", "", a.sub));
     var box = el("div", "probs");
     a.terms.forEach(function (t) {
-      var l = el("a", "prob", t[1]); l.href = "ask.html?find=" + encodeURIComponent(t[0]); var n = count(t[0]); if (n) l.appendChild(el("small", "", n + " medicines to read about")); box.appendChild(l);
+      var l = el("a", "prob", t[1]); l.href = "ask.html?find=" + encodeURIComponent(t[0]); if (document.documentElement.className === "lc-embed") l.target = "_top"; var n = count(t[0]); if (n) l.appendChild(el("small", "", n + " medicines to read about")); box.appendChild(l);
     });
     side.appendChild(box); side.appendChild(el("div", "hint", "Tap a problem to see the medicines and their four plain answers."));
   }
@@ -123,7 +132,7 @@ a { color: var(--brand); } a:focus-visible, button:focus-visible { outline: 3px 
   Icons.fill(); $("navchat").addEventListener("click", function () { if (window.LabelChat) window.LabelChat.open(); });
 })();
 </script>
-<script src="shell.js?v=4"></script>
-<script src="chat.js?v=3" defer></script>
+<script src="shell.js?v=5"></script>
+<script src="chat.js?v=4" defer></script>
 </body>
 </html>

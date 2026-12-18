@@ -50,3 +50,4 @@ tbody tr:hover td { background: #f3fafb; }
 .nav a.rev { font-size: .85rem; color: #7a8f9d; border: 1px dashed #c7d6df; border-radius: 999px; padding: 3px 12px; } .nav a.rev[aria-current="page"] { color: var(--ink); border-style: solid; border-bottom-color: var(--brand-2); }
 .svc, .tile, .hn, .bg, .ans { transition: transform .12s ease-out, box-shadow .2s; will-change: transform; }
 .svc, .ans, .hn, .bg { transform-style: preserve-3d; }
+.tiles[hidden] { display: none !important; }

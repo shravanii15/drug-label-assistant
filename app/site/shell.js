@@ -1,6 +1,7 @@
 /* Adds the emergency bar above the page and a footer below it, so every page looks like one site. */
 (function () {
   "use strict";
+  if (/[?&]embed=1/.test(location.search)) return;
   if (window.__shell) return; window.__shell = true;
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
   var bar = el("div", "lc-sos"); bar.setAttribute("role", "note");

@@ -2,6 +2,7 @@
    every answer is either a checked answer from the site's data or the label's own words. */
 (function () {
   "use strict";
+  if (/[?&]embed=1/.test(location.search)) return;
   if (window.__labelChat) return; window.__labelChat = true;
   var BASE = (function () { var s = document.currentScript; return s && s.src ? s.src.replace(/[^\/]*(\?.*)?$/, "") : ""; })();
   var CSS = ".lc-fab{position:fixed;right:18px;bottom:18px;z-index:9998;width:64px;height:64px;border:0;border-radius:50%;cursor:pointer;color:#fff;background:linear-gradient(135deg,#0a6c9e,#12b3a8);box-shadow:0 10px 30px rgba(15,91,176,.45);display:grid;place-items:center}" +

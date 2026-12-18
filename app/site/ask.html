@@ -73,6 +73,7 @@ details.fold > summary { cursor: pointer; font-weight: 600; font-size: .92rem; }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0 0; }
 .ans { border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
 .ans .t { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.bodyframe { display: block; width: 100%; height: 980px; border: 1px solid var(--grid); border-radius: 18px; background: #f7fafc; margin-top: 12px; }
 .listenbtn { margin-left: auto; font: inherit; font-size: .82rem; font-weight: 700; color: inherit; background: rgba(255,255,255,.75); border: 1px solid currentColor; border-radius: 999px; padding: 4px 11px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
 .listenbtn:hover { background: #fff; }
 .ans .t .ico { width: 46px; height: 46px; border-radius: 10px; display: grid; place-items: center; background: #fff; }
@@ -137,7 +138,8 @@ footer { color: var(--ink-2); font-size: .8rem; padding: 0 0 30px; }
           <div class="s4 use"><span data-art="use" data-size="48"></span><b>What it is for</b></div><div class="s4 dose"><span data-art="dose" data-size="48"></span><b>How much to take</b></div>
           <div class="s4 avoid"><span data-art="avoid" data-size="48"></span><b>Who should not take it</b></div><div class="s4 mix"><span data-art="mix" data-size="48"></span><b>What not to mix it with</b></div>
         </div>
-        <div class="tiles" id="tiles"></div>
+        <iframe class="bodyframe" src="body.html?embed=1" title="Interactive body map: tap a part of the body to find medicines for common problems" loading="lazy"></iframe>
+        <div class="tiles" id="tiles" hidden></div>
       </div>
 
       <div class="panel hidden" id="detail">
@@ -454,7 +456,7 @@ footer { color: var(--ink-2); font-size: .8rem; padding: 0 0 30px; }
     });
 })();
 </script>
-<script src="shell.js?v=4"></script>
-<script src="chat.js?v=3" defer></script>
+<script src="shell.js?v=5"></script>
+<script src="chat.js?v=4" defer></script>
 </body>
 </html>
