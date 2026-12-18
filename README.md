@@ -81,6 +81,27 @@ What the check showed:
 
 Limits of this check: one model as the only judge, no human review, 100 answers from 200 reviewed drugs, one date. The "partly correct" line is a judgment call. A person reading the same sample (the page is `data/eval/label.html`, built by `eval/make_label_sample.py`) would replace these labels and could change the figures.
 
+### Which cheap checks catch the bad answers?
+
+Using the same 100 labeled answers, I tested five checks that need no model and cost nothing to run, plus two baselines. The 100 were split by id: the even half (50) was used to choose the two thresholds, and the odd half (50, held out) was used for the numbers below. Held out: 23 answers are not fully correct and 4 are wrong. Code: `eval/detectors.py` and `eval/run_detectors.py`; output: `eval/results_detectors.json`. Intervals are 95% bootstrap intervals on recall.
+
+| Check (flags an answer as suspect) | Flagged | Not-correct answers caught (of 23) | Recall, 95% interval | Precision | Wrong answers caught (of 4) |
+|---|---|---|---|---|---|
+| Baseline: flag a random 20% | 7 | 4 | 17% (4% to 35%) | 57% | 0 |
+| Baseline: answer longer than 40 words | 12 | 8 | 35% (17% to 57%) | 67% | 1 |
+| A number is not in the quote | 5 | 5 | 22% (4% to 39%) | 100% | 1 |
+| Stray model text ("Note: ...") | 5 | 4 | 17% (4% to 35%) | 80% | 0 |
+| Says "should not" but the label only says monitor or caution | 5 | 5 | 22% (4% to 39%) | 100% | 1 |
+| Low word overlap with the quote (under 0.70) | 13 | 8 | 35% (17% to 57%) | 62% | 1 |
+| **Any of the four rule checks** | **23** | **17** | **74% (57% to 91%)** | **74%** | **3** |
+
+What this does and does not show:
+- **No single check is good.** Each catches under 40% of the answers that are not fully correct. Used together they catch about three in four, and about three in four of the flags are real problems. That is much better than the 20% random baseline, but the interval is wide (57% to 91%) because only 23 answers were in the held-out half.
+- **The "should not" and "stray text" checks were written after I had read these 100 answers** and seen what went wrong. Only the two thresholds were tuned on a separate half. So the held-out numbers are optimistic for those rules, and the real test is a fresh batch of answers that none of this was designed on. I have not run one.
+- **Only 4 held-out answers were wrong**, so the "wrong answers caught" column (3 of 4 for the combined check) is nearly anecdotal. Do not quote it as a rate.
+- **Labels are Claude's, not a person's** (see above). If a person labels the same answers, every number here can move.
+- Not built yet: a judge model from a second family, answers with errors injected on purpose, and a cost-versus-recall plot (all of these checks are free, so there is no cost axis until a model judge exists).
+
 Because of this, the site no longer shows the AI summary for the "what not to take with it" card. It shows the label text itself. The other three cards still show AI answers that passed the checks.
 
 Not built yet: the rest of the evaluation harness (more detectors compared against baselines, a judge from a second model family, injected failures). It is planned, and weak results will be reported as they are.

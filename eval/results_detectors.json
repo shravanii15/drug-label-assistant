@@ -1,0 +1,183 @@
+{
+  "labeled_by": "claude",
+  "tuning_n": 50,
+  "heldout_n": 50,
+  "tuned": {
+    "overlap_threshold": 0.7,
+    "length_words": 40
+  },
+  "heldout": {
+    "not_correct": 23,
+    "wrong": 4
+  },
+  "detectors": {
+    "random (flags 20%)": {
+      "not_correct": {
+        "flagged": 7,
+        "caught": 4,
+        "positives": 23,
+        "recall": 0.17391304347826086,
+        "precision": 0.5714285714285714,
+        "recall_ci": [
+          0.043478260869565216,
+          0.34782608695652173
+        ]
+      },
+      "wrong": {
+        "flagged": 7,
+        "caught": 0,
+        "positives": 4,
+        "recall": 0.0,
+        "precision": 0.0,
+        "recall_ci": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "long answer (> 40 words)": {
+      "not_correct": {
+        "flagged": 12,
+        "caught": 8,
+        "positives": 23,
+        "recall": 0.34782608695652173,
+        "precision": 0.6666666666666666,
+        "recall_ci": [
+          0.17391304347826086,
+          0.5652173913043478
+        ]
+      },
+      "wrong": {
+        "flagged": 12,
+        "caught": 1,
+        "positives": 4,
+        "recall": 0.25,
+        "precision": 0.08333333333333333,
+        "recall_ci": [
+          0.0,
+          0.75
+        ]
+      }
+    },
+    "number not in quote": {
+      "not_correct": {
+        "flagged": 5,
+        "caught": 5,
+        "positives": 23,
+        "recall": 0.21739130434782608,
+        "precision": 1.0,
+        "recall_ci": [
+          0.043478260869565216,
+          0.391304347826087
+        ]
+      },
+      "wrong": {
+        "flagged": 5,
+        "caught": 1,
+        "positives": 4,
+        "recall": 0.25,
+        "precision": 0.2,
+        "recall_ci": [
+          0.0,
+          0.75
+        ]
+      }
+    },
+    "stray model text": {
+      "not_correct": {
+        "flagged": 5,
+        "caught": 4,
+        "positives": 23,
+        "recall": 0.17391304347826086,
+        "precision": 0.8,
+        "recall_ci": [
+          0.043478260869565216,
+          0.34782608695652173
+        ]
+      },
+      "wrong": {
+        "flagged": 5,
+        "caught": 0,
+        "positives": 4,
+        "recall": 0.0,
+        "precision": 0.0,
+        "recall_ci": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "'should not' but label only says monitor/caution": {
+      "not_correct": {
+        "flagged": 5,
+        "caught": 5,
+        "positives": 23,
+        "recall": 0.21739130434782608,
+        "precision": 1.0,
+        "recall_ci": [
+          0.043478260869565216,
+          0.391304347826087
+        ]
+      },
+      "wrong": {
+        "flagged": 5,
+        "caught": 1,
+        "positives": 4,
+        "recall": 0.25,
+        "precision": 0.2,
+        "recall_ci": [
+          0.0,
+          0.75
+        ]
+      }
+    },
+    "low word overlap with quote (< 0.70)": {
+      "not_correct": {
+        "flagged": 13,
+        "caught": 8,
+        "positives": 23,
+        "recall": 0.34782608695652173,
+        "precision": 0.6153846153846154,
+        "recall_ci": [
+          0.17391304347826086,
+          0.5652173913043478
+        ]
+      },
+      "wrong": {
+        "flagged": 13,
+        "caught": 1,
+        "positives": 4,
+        "recall": 0.25,
+        "precision": 0.07692307692307693,
+        "recall_ci": [
+          0.0,
+          0.75
+        ]
+      }
+    },
+    "cascade: any of the rule checks above (not random, not length)": {
+      "not_correct": {
+        "flagged": 23,
+        "caught": 17,
+        "positives": 23,
+        "recall": 0.7391304347826086,
+        "precision": 0.7391304347826086,
+        "recall_ci": [
+          0.5652173913043478,
+          0.9130434782608695
+        ]
+      },
+      "wrong": {
+        "flagged": 23,
+        "caught": 3,
+        "positives": 4,
+        "recall": 0.75,
+        "precision": 0.13043478260869565,
+        "recall_ci": [
+          0.25,
+          1.0
+        ]
+      }
+    }
+  }
+}
