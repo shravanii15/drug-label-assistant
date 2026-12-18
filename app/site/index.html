@@ -23,7 +23,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .nav button.cta { font: inherit; font-weight: 700; color: #fff; border: 0; background: linear-gradient(135deg, var(--brand), #3a6fe0); border-radius: 12px; padding: 9px 16px; cursor: pointer; }
 .nav button.cta:hover { filter: brightness(1.08); }
 
-.hero { position: relative; overflow: hidden; background: radial-gradient(900px 480px at 85% 10%, #d6f3ef 0%, transparent 60%), radial-gradient(800px 500px at 0% 0%, #dcebfb 0%, transparent 60%), linear-gradient(180deg, #f3fafc, #fff); padding: 46px 0 40px; }
+.hcenter { max-width: 760px; margin: 0 auto; text-align: center; } .hcenter .lead { margin-left: auto; margin-right: auto; } .hcenter .chips { justify-content: center; } .hcenter h1 { font-size: clamp(2.1rem, 5vw, 3.3rem); }
+.hero { position: relative; overflow: hidden; background: radial-gradient(900px 480px at 85% 10%, #d6f3ef 0%, transparent 60%), radial-gradient(800px 500px at 0% 0%, #dcebfb 0%, transparent 60%), linear-gradient(180deg, #f3fafc, #fff); padding: 40px 0 34px; }
 .split { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 40px; align-items: center; }
 .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: .85rem; font-weight: 700; color: var(--brand-d); background: #fff; border: 1px solid var(--grid); border-radius: 999px; padding: 5px 14px 5px 8px; box-shadow: 0 4px 14px rgba(15,42,58,.06); }
 .eyebrow i { width: 9px; height: 9px; border-radius: 50%; background: #25c27a; box-shadow: 0 0 0 0 rgba(37,194,122,.6); animation: live 1.8s infinite; display: block; }
@@ -98,6 +99,7 @@ section { padding: 52px 0 6px; }
 .strip .in { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 26px 0; text-align: center; }
 .strip b { display: block; font-size: 2.3rem; line-height: 1.1; font-variant-numeric: tabular-nums; } .strip span { opacity: .9; font-size: .93rem; }
 
+.tour > summary { cursor: pointer; list-style: none; text-align: center; font-weight: 800; font-size: 1.15rem; color: var(--brand-d); background: var(--tint); border: 1px solid var(--grid); border-radius: 18px; padding: 16px 20px; } .tour > summary small { font-weight: 600; color: var(--ink-2); } .tour[open] > summary { margin-bottom: 16px; }
 .video { max-width: 920px; margin: 0 auto; border-radius: 24px; overflow: hidden; background: #0b2433; box-shadow: 0 30px 70px rgba(10,60,100,.3); }
 .vstage { position: relative; height: 380px; background: radial-gradient(600px 300px at 70% 0%, #14506b, transparent 70%), linear-gradient(160deg, #0b2f46, #0b2433); overflow: hidden; }
 .sc { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; visibility: hidden; transition: opacity .5s; padding: 10px; }
@@ -148,6 +150,7 @@ section { padding: 52px 0 6px; }
 .today .tr div { border-radius: 14px; padding: 12px 14px; font-size: .96rem; } .today .tr b { display: block; font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 2px; }
 .today .tr .use { background: var(--use-t); color: var(--use); } .today .tr .dose { background: var(--dose-t); color: var(--dose); } .today .tr .avoid { background: var(--avoid-t); color: var(--avoid); }
 .today .tr .go { background: var(--brand); color: #fff; display: flex; align-items: center; justify-content: center; text-decoration: none; font-weight: 700; text-align: center; border-radius: 14px; padding: 12px 14px; }
+.honest1 { text-align: center; background: var(--soft); border: 1px solid var(--grid); border-radius: 18px; padding: 16px 20px; color: var(--ink-2); } .honest1 b { color: var(--brand-d); font-size: 1.3rem; margin-right: 6px; }
 .honest { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; } .hn { border-radius: 22px; padding: 22px; background: var(--soft); border: 1px solid var(--grid); } .hn b { font-size: 2.6rem; line-height: 1.05; display: block; font-variant-numeric: tabular-nums; color: var(--brand-d); } .hn span { color: var(--ink-2); }
 .faq { max-width: 820px; margin: 0 auto; } .faq details { border: 1px solid var(--grid); border-radius: 16px; padding: 14px 18px; margin: 0 0 10px; background: #fff; } .faq summary { cursor: pointer; font-weight: 700; } .faq p { margin: 8px 0 0; color: var(--ink-2); }
 .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s, transform .7s; } .reveal.in { opacity: 1; transform: none; }
@@ -165,7 +168,7 @@ section { padding: 52px 0 6px; }
 @media (max-width: 700px) { .rc { transform-origin: center; } .rc:nth-child(n) { } .ring3d { width: 210px; } }
 @media (prefers-reduced-motion: reduce) { .ringwrap { height: auto; display: block; } .ring3d { width: auto; height: auto; display: grid; gap: 10px; } .rc { position: static; transform: none !important; } }
 </style>
-<link rel="stylesheet" href="theme.css?v=8">
+<link rel="stylesheet" href="theme.css?v=10">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -176,13 +179,11 @@ section { padding: 52px 0 6px; }
 
 <main>
 <div class="hero">
-  <svg class="float" style="left:2%;top:26px;--r:-20deg" width="52" height="52" viewBox="0 0 96 96" aria-hidden="true"><g fill="none" stroke="#257de0" stroke-width="5" stroke-linecap="round"><rect x="10" y="34" width="76" height="28" rx="14" fill="#cfe3fb"/><path d="M48 34v28"/></g></svg>
-  <svg class="float" style="left:44%;top:10px;--r:10deg;animation-delay:-5s" width="30" height="30" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="34" fill="#d9f4ee" stroke="#12b3a8" stroke-width="7"/></svg>
-  <div class="wrap"><div class="split">
-    <div>
+  <div class="wrap">
+    <div class="hcenter">
       <span class="eyebrow"><i></i>Based on official FDA drug labels</span>
       <h1>Understand your medicine, <em>in plain words.</em></h1>
-      <p class="lead">Search a medicine or a health problem and get four simple answers, with the proof from the label. Type it, say it, or just chat.</p>
+      <p class="lead">Search a medicine or a health problem, or tap the body below. Four simple answers, with the proof from the label.</p>
       <form class="search" id="search" role="search" autocomplete="off">
         <input id="q" type="search" aria-label="A health problem, a brand name or a medicine" placeholder="Try: high blood pressure">
         <button type="button" class="mic" id="mic" aria-label="Search with your voice" hidden><span data-icon="mic" data-size="22"></span></button>
@@ -191,33 +192,15 @@ section { padding: 52px 0 6px; }
       </form>
       <div class="listen" id="listen" aria-live="polite"></div>
       <div class="chips" id="chips"></div>
-      <div class="trust">
-        <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/></svg>Shows its proof</span>
-        <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>No sign-up, no waiting</span>
-        <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg>Says &ldquo;not sure&rdquo; when it is</span>
-      </div>
     </div>
-    <div class="stagewrap">
-      <div class="glow"></div>
-      <div class="badge b1"><span class="bi" data-icon="shield" data-size="20"></span><span>Checked against the label<small>Every answer, every time</small></span></div>
-      <div class="badge b2"><span class="bi" data-icon="warn" data-size="20"></span><span>Medicines that clash<small>Found in the labels</small></span></div>
-      <div class="badge b3"><span class="bi"><svg class="beat" viewBox="0 0 90 24" width="30" height="20" aria-hidden="true"><path d="M2 12h20l5-9 8 18 6-12 5 3h42"/></svg></span><span>Live answers<small>In plain words</small></span></div>
-      <div class="phone" aria-label="Chat about medicines. A demo plays until you type your own question.">
-        <div class="screen"><div class="notch"></div>
-          <div class="ph-head"><span class="ph-av" data-icon="pill" data-size="20"></span><span><b>Label Check helper</b><small>Answers only from FDA labels</small></span></div>
-          <div class="ph-msgs" id="phmsgs"></div>
-          <form class="ph-in" id="phform" autocomplete="off"><input id="phinp" aria-label="Type your own question" placeholder="Type your own question" maxlength="120"><button type="submit" aria-label="Send">&#10148;</button></form>
-        </div>
-      </div>
-    </div>
-  </div></div>
+  </div>
 </div>
 
 <div class="wrap">
   <section class="reveal" aria-labelledby="h-prob"><div class="sec-h"><span class="tag">Start here</span><h2 id="h-prob">Where does it bother you?</h2><p>Tilt the body with your mouse, flip it to see the back, then tap a glowing dot.</p></div><iframe class="bodyframe" src="body.html?embed=1" title="Interactive body map: tap a part of the body to find medicines for common problems" loading="lazy"></iframe><p style="text-align:center;margin-top:10px"><a href="body.html">Open the body map full size &rarr;</a></p><div class="tiles" id="tiles" hidden></div></section>
 
   <section class="reveal" aria-labelledby="h-video">
-    <div class="sec-h"><span class="tag">See how it works</span><h2 id="h-video">A 40-second tour</h2><p>Press play. Turn on the voice-over to have it read aloud.</p></div>
+    <details class="tour"><summary id="h-video">&#9654; Watch the 40-second tour <small>with optional voice-over</small></summary>
     <div class="video" id="video">
       <div class="vstage" id="vstage">
         <div class="sc"><div class="scn"><div class="mock"><span data-icon="search" data-size="18"></span> <span class="typed">Zoloft</span></div>
@@ -236,7 +219,7 @@ section { padding: 52px 0 6px; }
       <div class="vbar" id="vbar"><button type="button" class="vbtn play" id="vplay">Play</button><button type="button" class="vbtn" id="vprev" aria-label="Previous scene">&larr;</button><button type="button" class="vbtn" id="vnext" aria-label="Next scene">&rarr;</button>
         <span id="vsegs" style="display:contents"></span>
         <label class="vlab"><input type="checkbox" id="vvoice"> Voice-over</label></div>
-    </div>
+    </div></details>
   </section>
 
   <section class="reveal" aria-labelledby="h-svc">
@@ -249,21 +232,8 @@ section { padding: 52px 0 6px; }
     </div>
   </section>
 
-  <section class="reveal" aria-labelledby="h-honest">
-    <div class="sec-h"><span class="tag">Straight talk</span><h2 id="h-honest">We measured how often it is wrong</h2><p>Most health sites do not show you this. We read 200 AI answers against the label text.</p></div>
-    <div class="honest" id="honest"></div>
-    <p style="text-align:center;margin-top:14px"><a href="results.html">See the full results and the limits &rarr;</a></p>
-  </section>
+  <section class="reveal"><div class="honest1" id="honest1"><b></b><span></span> <a href="results.html">See how we measured it &rarr;</a></div></section>
 
-  <section class="reveal" aria-labelledby="h-faq"><div class="sec-h"><span class="tag">Good questions</span><h2 id="h-faq">Before you start</h2></div>
-    <div class="faq">
-      <details><summary>Is this medical advice?</summary><p>No. It shows what an official label says in simpler words. It cannot know your health, your other medicines or your doctor&rsquo;s plan. Ask a pharmacist or doctor before you change anything.</p></details>
-      <details><summary>Where do the answers come from?</summary><p>From FDA drug labels, pulled from openFDA in December 2026. A small AI model writes the short answers from label text only, and a computer check confirms every number is in the label. Where it cannot, the site shows the label&rsquo;s own words or says it is not stated.</p></details>
-      <details><summary>Is the chat helper an AI that talks?</summary><p>No. It finds the medicine and the question you mean, then shows the checked answer or the label text. That is why it cannot make things up, and why it cannot answer everything.</p></details>
-      <details><summary>What happens to my voice and my typing?</summary><p>Typing stays in your browser; this site has no server to store it. Reading an answer aloud uses your device&rsquo;s own voice. Voice input is optional: your browser (Chrome or Edge) sends the audio to its own speech service, and the site asks your permission first.</p></details>
-      <details><summary>Why do some cards show the label word for word?</summary><p>When our checks could not confirm an AI answer, or when a topic was often answered wrongly (like interactions), the site shows the label itself instead.</p></details>
-    </div>
-  </section>
 </div>
 </main>
 
@@ -330,57 +300,6 @@ section { padding: 52px 0 6px; }
     });
   }
 
-  /* phone chat: plays a scripted demo, and answers your own question from the site's checked data once you type */
-  var PH = $("phmsgs"), PIN = $("phinp"), demoOn = true;
-  var CONVOS = [
-    { me: "Can I take ibuprofen with warfarin?", bot: "Both labels were checked.", cls: "mix", head: "A label names the other", body: "The warfarin label says: \u201cThe effects of warfarin and NSAIDs on GI bleeding are synergistic\u2026\u201d", ok: "Ask your pharmacist what this means for you." },
-    { me: "What is sertraline for?", bot: "Sertraline is a medicine for depression and anxiety.", cls: "use", head: "What it is for", body: "Used to treat depression, obsessive-compulsive disorder, panic disorder and more.", ok: "\u2713 Checked against the label text" }
-  ];
-  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
-  function pbub(cls) { var b = el("div", "pb " + cls); PH.appendChild(b); while (PH.children.length > 4) PH.removeChild(PH.firstChild); return b; }
-  function fillBot(t, c) { t.appendChild(document.createTextNode(c.bot)); var card = el("div", "card " + c.cls); card.appendChild(el("b", "", c.head)); card.appendChild(el("span", "", c.body)); t.appendChild(card); t.appendChild(el("span", "ok", c.ok)); }
-  async function playDemo() {
-    var i = 0;
-    while (demoOn) {
-      var c = CONVOS[i % CONVOS.length]; i++; PH.textContent = ""; PIN.value = "";
-      for (var k = 1; k <= c.me.length && demoOn; k++) { PIN.value = c.me.slice(0, k); await wait(38); }
-      if (!demoOn) return; await wait(300); PIN.value = ""; pbub("me").textContent = c.me; await wait(500); if (!demoOn) return;
-      var t = pbub("bot"), d = el("span", "dotsx"); for (var j = 0; j < 3; j++) d.appendChild(el("i")); t.appendChild(d); await wait(1100); if (!demoOn) return; t.textContent = ""; fillBot(t, c);
-      for (var w = 0; w < 52 && demoOn; w++) await wait(100);
-    }
-  }
-  var SOSRE = /overdos|over dos|can'?t breathe|cannot breathe|trouble breathing|chest pain|suicid|kill myself|end my life|poison|too many (pills|tablets)|anaphyla|swelling of (my |the )?(face|throat|tongue)/i;
-  function link(text, href) { var a = el("a", "", text); a.href = href; return a; }
-  function reply(q) {
-    var t = pbub("bot"), low = q.toLowerCase();
-    if (SOSRE.test(q)) { t.appendChild(el("b", "", "This may be an emergency.")); t.appendChild(el("span", "pick", "Call 911 now. Poison Control: 1-800-222-1222. Crisis line: call or text 988.")); return; }
-    var found = []; DRUGS.forEach(function (d) { var names = [d.drug].concat((d.brands || []).filter(function (b) { return b.length >= 4; }).map(function (b) { return b.toLowerCase(); })); for (var n = 0; n < names.length; n++) { var at = low.indexOf(names[n]); if (at >= 0 && !/[a-z]/.test(low.charAt(at - 1) || " ") && !/[a-z]/.test(low.charAt(at + names[n].length) || " ")) { found.push({ d: d, at: at }); break; } } });
-    found.sort(function (a, b) { return a.at - b.at; });
-    if (found.length >= 2) { t.appendChild(document.createTextNode("I can compare the labels of " + found[0].d.drug + " and " + found[1].d.drug + ".")); t.appendChild(link("Open the comparison \u2192", "check.html?m=" + found.slice(0, 4).map(function (f) { return encodeURIComponent(f.d.drug); }).join(","))); t.lastChild.className = "pick"; return; }
-    if (found.length === 1) {
-      var d = found[0].d, want = /\b(dose|dosage|how much|how many)\b/.test(low) ? "dose" : /\b(avoid|not take|who should)\b/.test(low) ? "avoid" : "use", names = { use: "What it is for", dose: "How much to take", avoid: "Who should not take it" };
-      t.appendChild(document.createTextNode("Looking up " + d.drug + "\u2026"));
-      get("data/cards/" + encodeURIComponent(d.file) + ".json").then(function (card) {
-        var a = card && card.answers.filter(function (x) { return x.qid === want && x.state === "answer"; })[0]; t.textContent = "";
-        if (a) { t.appendChild(document.createTextNode(d.drug.charAt(0).toUpperCase() + d.drug.slice(1) + (PLAIN[d.drug] ? " (" + PLAIN[d.drug] + ")." : "."))); var cd = el("div", "card " + (want === "avoid" ? "mix" : "use")); cd.appendChild(el("b", "", names[want])); cd.appendChild(el("span", "", first(a.text))); t.appendChild(cd); t.appendChild(el("span", "ok", "\u2713 Checked against the label text")); }
-        else t.appendChild(document.createTextNode(d.drug.charAt(0).toUpperCase() + d.drug.slice(1) + ": I have no checked " + names[want].toLowerCase() + " answer. The full page shows the label itself."));
-        var l = link("See all four answers \u2192", "ask.html?drug=" + encodeURIComponent(d.drug)); l.className = "pick"; t.appendChild(l);
-      });
-      return;
-    }
-    var res = window.LabelSearch && DRUGS.length ? LabelSearch.findDrugs(q, DRUGS, 12) : [];
-    if (res.length) { t.appendChild(document.createTextNode("These medicines mention that in their labels:")); res.slice(0, 3).forEach(function (r) { var l = link(r.drug.drug + (PLAIN[r.drug.drug] ? " (" + PLAIN[r.drug.drug] + ")" : ""), "ask.html?drug=" + encodeURIComponent(r.drug.drug)); l.className = "pick"; t.appendChild(l); }); var m = link("More results \u2192", "ask.html?find=" + encodeURIComponent(q)); m.className = "pick"; t.appendChild(m); return; }
-    t.appendChild(document.createTextNode("I could not find that. Try a medicine name, or a problem like \u201cheadache\u201d.")); var o = link("Open the full helper \u2192", "#"); o.className = "pick"; o.addEventListener("click", openChat); t.appendChild(o);
-  }
-  function stopDemo() { if (!demoOn) return; demoOn = false; PH.textContent = ""; PIN.value = ""; var h = pbub("bot"); h.appendChild(document.createTextNode("Hi! Ask about a medicine or a problem, like \u201cwhat is Zoloft for\u201d or \u201cheadache\u201d.")); }
-  PIN.addEventListener("focus", stopDemo); PIN.addEventListener("pointerdown", stopDemo);
-  $("phform").addEventListener("submit", function (e) { e.preventDefault(); stopDemo(); var q = PIN.value.trim(); if (!q) return; PIN.value = ""; pbub("me").textContent = q; setTimeout(function () { reply(q); }, 500); });
-  if (reduce) { demoOn = false; var c0 = CONVOS[1]; pbub("me").textContent = c0.me; fillBot(pbub("bot"), c0); } else playDemo();
-
-  /* counters */
-  var strip = $("strip"), counted = true;
-  function runCounters() { if (counted) return; counted = true; Array.prototype.forEach.call(strip.querySelectorAll("b"), function (b) { count(b, Number(b.getAttribute("data-n")), 1400); }); }
-
   /* narrated explainer: scenes, captions, progress, optional voice-over */
   var SCENES = [
     ["Find your medicine: type a name, a brand or a health problem. You can also just talk.", "Type a medicine or a health problem. You can use a brand name, or just talk."],
@@ -434,14 +353,10 @@ section { padding: 52px 0 6px; }
 
   /* honest numbers, straight from the evaluation file */
   get("data/evaluation.json").then(function (e) {
-    var box = $("honest"); if (!e || !e.fresh) { box.parentNode.style.display = "none"; return; }
-    var a = e.accuracy, f = e.fresh, key = Object.keys(f.detectors).filter(function (k) { return k.indexOf("cascade") === 0; })[0], casc = key ? f.detectors[key] : null;
-    var total = a.n + f.n, correct = a.labels.correct + f.labels.correct, wrong = a.labels.wrong + f.labels.wrong;
-    [[Math.round(100 * correct / total) + "%", "of " + total + " AI answers were fully correct. Another " + Math.round(100 * (total - correct - wrong) / total) + "% were incomplete or overstated."],
-     [Math.round(100 * wrong / total) + "%", "were plainly wrong. The site shows the label itself where the AI is weakest, like interactions."],
-     [casc ? Math.round(100 * casc.not_correct.recall) + "%" : "n/a", "of the imperfect answers in a fresh test were caught by simple automatic checks."]].forEach(function (h) {
-      var d = el("div", "hn"); d.appendChild(el("b", "", h[0])); d.appendChild(el("span", "", h[1])); box.appendChild(d);
-    });
+    var box = $("honest1"); if (!e || !e.fresh) { box.parentNode.style.display = "none"; return; }
+    var a = e.accuracy, f = e.fresh, total = a.n + f.n, correct = a.labels.correct + f.labels.correct;
+    box.querySelector("b").textContent = Math.round(100 * correct / total) + "%";
+    box.querySelector("span").textContent = "of " + total + " AI answers we checked were fully correct, so every answer shows its proof and the weak ones show the label text instead.";
   });
   Promise.all([get("data/drugs.json"), get("data/plain.json"), get("data/cards_index.json")]).then(function (r) { DRUGS = r[0] ? r[0].drugs : []; PLAIN = r[1] || {}; CARDS = r[2] ? r[2].drugs : []; today(); renderSugg(); });
 
@@ -461,7 +376,6 @@ section { padding: 52px 0 6px; }
   else {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.08 });
     Array.prototype.forEach.call(els, function (e) { io.observe(e); });
-    var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { runCounters(); io2.disconnect(); } }); }, { threshold: 0.3 }); if (strip) io2.observe(strip);
   }
 })();
 </script>

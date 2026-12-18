@@ -51,3 +51,4 @@ tbody tr:hover td { background: #f3fafb; }
 .svc, .tile, .hn, .bg, .ans { transition: transform .12s ease-out, box-shadow .2s; will-change: transform; }
 .svc, .ans, .hn, .bg { transform-style: preserve-3d; }
 .tiles[hidden] { display: none !important; }
+.where[hidden] { display: none; }

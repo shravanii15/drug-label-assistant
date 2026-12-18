@@ -66,6 +66,8 @@ details.fold > summary { cursor: pointer; font-weight: 600; font-size: .92rem; }
 .head .ico { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: var(--brand); color: #fff; flex: 0 0 56px; }
 .head h2 { margin: 0; font-size: 2rem; line-height: 1.1; text-transform: capitalize; letter-spacing: -0.02em; }
 .meta { color: var(--ink-2); font-size: .88rem; margin: 4px 0 0; }
+.where { margin-left: auto; text-align: center; font-size: .8rem; font-weight: 700; color: var(--brand-d, #074e75); } .where .win { width: 150px; height: 290px; overflow: hidden; border-radius: 16px; background: linear-gradient(160deg, #eaf6fa, #f4f1ff); border: 1px solid var(--grid); } .where iframe { width: 300px; height: 580px; border: 0; transform: scale(.5); transform-origin: 0 0; pointer-events: none; }
+@media (max-width: 700px) { .where { margin: 8px auto 0; } }
 .plainname { margin: 2px 0 0; font-size: 1.1rem; font-weight: 600; color: var(--brand); }
 .match .plain { display: block; font-weight: 600; color: var(--brand); font-size: .9rem; }
 .brands { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; align-items: center; font-size: .88rem; color: var(--ink-2); }
@@ -106,7 +108,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
 footer { color: var(--ink-2); font-size: .8rem; padding: 0 0 30px; }
 @media (max-width: 920px) { .layout { grid-template-columns: 1fr; } .side { position: static; max-height: none; } .grid { grid-template-columns: 1fr; } }
 </style>
-<link rel="stylesheet" href="theme.css?v=5">
+<link rel="stylesheet" href="theme.css?v=10">
 </head>
 <body>
 <div class="top"><div class="wrap">
@@ -144,7 +146,7 @@ footer { color: var(--ink-2); font-size: .8rem; padding: 0 0 30px; }
 
       <div class="panel hidden" id="detail">
         <div class="head"><span class="ico" data-icon="pill" data-size="30"></span>
-          <div><h2 id="chosen"></h2><p class="plainname" id="plainname"></p><div class="brands" id="brands"></div><p class="meta" id="meta"></p></div></div>
+          <div><h2 id="chosen"></h2><p class="plainname" id="plainname"></p><div class="brands" id="brands"></div><p class="meta" id="meta"></p></div><div class="where" id="where" hidden></div></div>
         <div class="grid" id="cards" aria-live="polite"></div>
         <div class="own">
           <h3>Ask your own question about this medicine</h3>
@@ -258,6 +260,14 @@ footer { color: var(--ink-2); font-size: .8rem; padding: 0 0 30px; }
     return card;
   }
 
+  // Where in the body this kind of medicine works: matched from the plain-word description (written by the site author, not the FDA).
+  var AREA_WORDS = [["heart", /pressure|heart|cholesterol|clot|thinner|angina|rhythm|stroke|fluid/], ["head", /depress|anxiety|mood|sleep|seiz|migraine|headache|adhd|epilep|parkinson|bipolar|schizo|psych|dementia|focus/], ["lungs", /asthma|lung|breath|cough|copd/], ["gut", /heartburn|ulcer|nausea|stomach|reflux|bowel|diarrh|constipat|diabet|sugar|gut|vomit/], ["neck", /thyroid/], ["kidney", /urin|kidney|bladder|prostate|gout/], ["eyes", /eye|glaucoma|allerg/], ["joints", /arthritis|pain|bone|osteopor|muscle|swelling|inflamm/], ["skin", /infection|antibiotic|skin|acne|fung|viral|herpes/]];
+  function areaFor(text) { var t = String(text || "").toLowerCase(); for (var i = 0; i < AREA_WORDS.length; i++) if (AREA_WORDS[i][1].test(t)) return AREA_WORDS[i][0]; return null; }
+  function showWhere(entry) {
+    var box = $("where"), id = areaFor(plain[entry.drug]); box.textContent = "";
+    if (!id) { box.hidden = true; return; }
+    var win = el("div", "win"), f = document.createElement("iframe"); f.src = "body.html?embed=1&mini=1&focus=" + id; f.setAttribute("title", "Where in the body this kind of medicine works"); f.setAttribute("tabindex", "-1"); f.loading = "lazy"; win.appendChild(f); box.appendChild(win); box.appendChild(el("div", "", "Works around here")); box.hidden = false;
+  }
   function renderCards(entry) {
     var box = $("cards"); box.textContent = "";
     var hasCards = cardIndex && cardIndex.drugs.indexOf(entry.drug) >= 0;
@@ -348,6 +358,7 @@ footer { color: var(--ink-2); font-size: .8rem; padding: 0 0 30px; }
     chosenEntry = entry;
     $("hello").classList.add("hidden"); $("detail").classList.remove("hidden");
     $("chosen").textContent = entry.drug;
+    showWhere(entry);
     $("plainname").textContent = plain[entry.drug] ? "A medicine for: " + plain[entry.drug] : "";
     var br = $("brands"); br.textContent = "";
     if (entry.brands && entry.brands.length) { br.appendChild(document.createTextNode("Also sold as")); entry.brands.slice(0, 6).forEach(function (b) { br.appendChild(el("span", "b", b)); }); }
