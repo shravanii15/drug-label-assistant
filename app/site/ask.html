@@ -149,8 +149,8 @@ footer { color: var(--ink-2); font-size: .8rem; padding: 0 0 30px; }
   </div>
   <footer id="foot"></footer>
 </div>
-<script src="icons.js?v=8"></script>
-<script src="search.js?v=8"></script>
+<script src="icons.js?v=9"></script>
+<script src="search.js?v=9"></script>
 <script>
 (function () {
   "use strict";
@@ -369,7 +369,7 @@ footer { color: var(--ink-2); font-size: .8rem; padding: 0 0 30px; }
       var hasCard = cardIndex && cardIndex.drugs.indexOf(r.drug.drug) >= 0, tags = [];
       tags.push([r.kind === "brand" ? "Brand: " + r.via : r.kind === "name" ? "Name" : r.kind === "plain" ? "Same group" : "Matches use", false]);
       if (!hasCard) tags.push(["No ready answers", true]);
-      var sn = null; if (r.drug.uses) { sn = el("p"); sn.appendChild(highlighted(LabelSearch.snippet(tidyUses(r.drug.uses), r.terms, 110), r.terms)); }
+      var sn = null; if (r.drug.uses && !plain[r.drug.drug]) { sn = el("p"); sn.appendChild(highlighted(LabelSearch.snippet(tidyUses(r.drug.uses), r.terms, 110), r.terms)); }
       box.appendChild(matchButton(r.drug, tags, sn));
     });
     markSelected();
