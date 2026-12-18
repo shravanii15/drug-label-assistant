@@ -171,7 +171,7 @@ section { padding: 52px 0 6px; }
 @media (max-width: 700px) { .rc { transform-origin: center; } .rc:nth-child(n) { } .ring3d { width: 210px; } }
 @media (prefers-reduced-motion: reduce) { .ringwrap { height: auto; display: block; } .ring3d { width: auto; height: auto; display: grid; gap: 10px; } .rc { position: static; transform: none !important; } }
 </style>
-<link rel="stylesheet" href="theme.css?v=13">
+<link rel="stylesheet" href="theme.css?v=15">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -335,7 +335,7 @@ section { padding: 52px 0 6px; }
 
   /* problem tiles */
   [["pulse","Blood pressure","high blood pressure"],["heart","Cholesterol","cholesterol"],["drop","Diabetes","diabetes"],["cloud","Depression","depression"],["wind","Anxiety","anxiety"],["bolt","Pain","pain"],["bug","Infection","infection"],["wind","Allergy","allergy"],["flame","Heartburn","heartburn"],["moon","Sleep","sleep"],["drop","Blood thinner","blood thinner"],["bug","Antibiotic","antibiotic"]].forEach(function (p) {
-    var a = el("a", "tile"); a.href = "ask.html?find=" + encodeURIComponent(p[2]); var i = el("span", "ico"); i.setAttribute("data-icon", p[0]); i.setAttribute("data-size", "22"); a.appendChild(i); a.appendChild(document.createTextNode(p[1])); $("tiles").appendChild(a);
+    var a = el("a", "tile"); a.href = "ask.html?find=" + encodeURIComponent(p[2]); var i = el("span", "ico"); i.setAttribute("data-icon", p[0]); i.setAttribute("data-size", "22"); a.appendChild(i); a.appendChild(document.createTextNode(p[1])); if ($("tiles")) $("tiles").appendChild(a);
   });
   Icons.fill();
 
