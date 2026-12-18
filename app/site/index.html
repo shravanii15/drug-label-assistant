@@ -138,7 +138,7 @@ footer { border-top: 1px solid var(--grid); margin-top: 34px; padding: 18px 0 36
   Source: <a href="https://open.fda.gov/apis/drug/label/" rel="noopener noreferrer">openFDA drug labels</a>, December 2026. Answers are written by a small AI model and checked by computer. They can be wrong or incomplete. Not medical advice.
 </div></footer>
 
-<script src="icons.js?v=4"></script>
+<script src="icons.js?v=7"></script>
 <script>
 (function () {
   "use strict";
@@ -149,14 +149,14 @@ footer { border-top: 1px solid var(--grid); margin-top: 34px; padding: 18px 0 36
   Icons.fill();
   [["pulse","Blood pressure","high blood pressure"],["heart","Cholesterol","cholesterol"],["drop","Diabetes","diabetes"],["cloud","Depression","depression"],
    ["wind","Anxiety","anxiety"],["bolt","Pain","pain"],["bug","Infection","infection"],["wind","Allergy","allergy"],["flame","Heartburn","heartburn"],
-   ["moon","Sleep","sleep"],["bolt","Seizures","seizures"],["pulse","Heart rhythm","irregular heartbeat"]].forEach(function (p) {
+   ["moon","Sleep","sleep"],["drop","Blood thinner","blood thinner"],["bug","Antibiotic","antibiotic"],["bolt","Seizures","seizures"],["pulse","Heart rhythm","irregular heartbeat"]].forEach(function (p) {
     var a = el("a", "tile"); a.href = "ask.html?find=" + encodeURIComponent(p[2]);
     var i = el("span", "ico"); i.setAttribute("data-icon", p[0]); i.setAttribute("data-size", "22"); a.appendChild(i); a.appendChild(document.createTextNode(p[1])); $("tiles").appendChild(a);
   });
   Icons.fill();
 
   $("search").addEventListener("submit", function (e) { e.preventDefault(); go($("q").value); });
-  ["high blood pressure", "Lipitor", "depression", "warfarin", "heartburn"].forEach(function (t) {
+  ["high blood pressure", "Lipitor", "Zoloft", "blood thinner", "heartburn"].forEach(function (t) {
     var b = el("button", "chip", t); b.type = "button"; b.addEventListener("click", function () { go(t); }); $("chips").appendChild(b);
   });
 
@@ -173,7 +173,7 @@ footer { border-top: 1px solid var(--grid); margin-top: 34px; padding: 18px 0 36
     var demo = $("demo"); demo.textContent = "";
     if (!card) { demo.style.display = "none"; return; }
     var h = el("h3"), pi = el("span"); pi.setAttribute("data-icon", "pill"); pi.setAttribute("data-size", "22"); h.appendChild(pi);
-    h.appendChild(document.createTextNode("warfarin")); demo.appendChild(h);
+    h.appendChild(document.createTextNode("warfarin (a blood thinner)")); demo.appendChild(h);
     card.answers.forEach(function (a) {
       var k = KINDS[a.qid], shown = a.state === "answer";
       var row = el("div", "row " + (shown ? k[1] : "none"));

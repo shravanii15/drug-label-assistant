@@ -62,6 +62,8 @@ details.fold > summary { cursor: pointer; font-weight: 600; font-size: .92rem; }
 .head .ico { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: var(--brand); color: #fff; flex: 0 0 56px; }
 .head h2 { margin: 0; font-size: 2rem; line-height: 1.1; text-transform: capitalize; letter-spacing: -0.02em; }
 .meta { color: var(--ink-2); font-size: .88rem; margin: 4px 0 0; }
+.plainname { margin: 2px 0 0; font-size: 1.1rem; font-weight: 600; color: var(--brand); }
+.match .plain { display: block; font-weight: 600; color: var(--brand); font-size: .9rem; }
 .brands { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; align-items: center; font-size: .88rem; color: var(--ink-2); }
 .brands span.b { background: var(--soft); border: 1px solid var(--border); border-radius: 999px; padding: 1px 10px; color: var(--ink); }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0 0; }
@@ -128,7 +130,7 @@ footer { color: var(--ink-2); font-size: .8rem; padding: 0 0 30px; }
 
       <div class="panel hidden" id="detail">
         <div class="head"><span class="ico" data-icon="pill" data-size="30"></span>
-          <div><h2 id="chosen"></h2><div class="brands" id="brands"></div><p class="meta" id="meta"></p></div></div>
+          <div><h2 id="chosen"></h2><p class="plainname" id="plainname"></p><div class="brands" id="brands"></div><p class="meta" id="meta"></p></div></div>
         <div class="grid" id="cards" aria-live="polite"></div>
         <div class="own">
           <h3>Ask your own question about this medicine</h3>
@@ -145,23 +147,23 @@ footer { color: var(--ink-2); font-size: .8rem; padding: 0 0 30px; }
   </div>
   <footer id="foot"></footer>
 </div>
-<script src="icons.js?v=6"></script>
-<script src="search.js?v=6"></script>
+<script src="icons.js?v=7"></script>
+<script src="search.js?v=7"></script>
 <script>
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
-  var FIND_EXAMPLES = ["Lipitor", "warfarin", "metformin", "sertraline"];
+  var FIND_EXAMPLES = ["Lipitor", "Zoloft", "Xanax", "blood thinner", "antibiotic"];
   var EXAMPLES = ["What is the usual starting dose?", "Can I take it with alcohol?", "Is it safe in pregnancy?", "What are the side effects?"];
   var PROBLEMS = [["pulse", "Blood pressure", "high blood pressure"], ["heart", "Cholesterol", "cholesterol"], ["drop", "Diabetes", "diabetes"],
     ["cloud", "Depression", "depression"], ["wind", "Anxiety", "anxiety"], ["bolt", "Pain", "pain"], ["bug", "Infection", "infection"],
-    ["wind", "Allergy", "allergy"], ["flame", "Heartburn", "heartburn"], ["moon", "Sleep", "sleep"], ["bolt", "Seizures", "seizures"], ["pulse", "Heart rhythm", "irregular heartbeat"]];
+    ["wind", "Allergy", "allergy"], ["flame", "Heartburn", "heartburn"], ["drop", "Blood thinner", "blood thinner"], ["bug", "Antibiotic", "antibiotic"], ["moon", "Sleep", "sleep"], ["bolt", "Seizures", "seizures"], ["pulse", "Heart rhythm", "irregular heartbeat"]];
   var SECTION = { indications_and_usage: "What it is for", dosage_and_administration: "Dosage", contraindications: "Who should not take it",
     drug_interactions: "Drug interactions", dosage_and_administration_tables: "Dosage table", drug_interactions_tables: "Drug interactions table" };
   var ORDER = ["indications_and_usage", "dosage_and_administration", "contraindications", "drug_interactions"];
   var KIND = { use: ["heart", "use", "What it is for"], dose: ["clock", "dose", "How much to take"],
                avoid: ["ban", "avoid", "Who should not take it"], interactions: ["warn", "mix", "What not to mix it with"] };
-  var index, cache = {}, chosenEntry = null, cardIndex = null, lastMatches = [];
+  var index, cache = {}, chosenEntry = null, cardIndex = null, lastMatches = [], plain = {};
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
   function icon(name, size) { return Icons.make(name, size || 22); }
@@ -315,6 +317,7 @@ footer { color: var(--ink-2); font-size: .8rem; padding: 0 0 30px; }
     chosenEntry = entry;
     $("hello").classList.add("hidden"); $("detail").classList.remove("hidden");
     $("chosen").textContent = entry.drug;
+    $("plainname").textContent = plain[entry.drug] ? "A medicine for: " + plain[entry.drug] : "";
     var br = $("brands"); br.textContent = "";
     if (entry.brands && entry.brands.length) { br.appendChild(document.createTextNode("Also sold as")); entry.brands.slice(0, 6).forEach(function (b) { br.appendChild(el("span", "b", b)); }); }
     $("meta").textContent = "";
@@ -333,6 +336,7 @@ footer { color: var(--ink-2); font-size: .8rem; padding: 0 0 30px; }
     var b = el("button", "match"); b.type = "button"; b.setAttribute("data-drug", drug.drug);
     var ic = el("span", "ico"); ic.appendChild(icon("pill", 20)); b.appendChild(ic);
     var body = el("span", "body"); body.appendChild(el("b", "", drug.drug));
+    if (plain[drug.drug]) body.appendChild(el("span", "plain", plain[drug.drug]));
     tags.forEach(function (t) { body.appendChild(el("span", "tag" + (t[1] ? " dim" : ""), t[0])); });
     if (snippetNode) body.appendChild(snippetNode);
     b.appendChild(body); b.addEventListener("click", function () { choose(drug); }); return b;
@@ -341,6 +345,11 @@ footer { color: var(--ink-2); font-size: .8rem; padding: 0 0 30px; }
   function showMatches(query) {
     var box = $("matches"); box.textContent = "";
     var res = LabelSearch.findDrugs(query, index.drugs, 10);
+    var ql = query.trim().toLowerCase();
+    if (ql.length >= 4) {
+      var have = {}; res.forEach(function (r) { have[r.drug.drug] = 1; });
+      index.drugs.forEach(function (d) { if (!have[d.drug] && plain[d.drug] && plain[d.drug].toLowerCase().indexOf(ql) >= 0 && res.length < 40) res.push({ drug: d, kind: "plain", via: plain[d.drug], terms: [] }); });
+    }
     if (!res.length) {
       var none = el("div", "status none"); none.appendChild(el("b", "", "Nothing found for \u201c" + query + "\u201d."));
       var sg = LabelSearch.suggest(query, index.drugs, 3);
@@ -355,7 +364,7 @@ footer { color: var(--ink-2); font-size: .8rem; padding: 0 0 30px; }
     box.appendChild(el("p", "status", res.length + (res.length > 1 ? " medicines" : " medicine") + " found"));
     res.forEach(function (r) {
       var hasCard = cardIndex && cardIndex.drugs.indexOf(r.drug.drug) >= 0, tags = [];
-      tags.push([r.kind === "brand" ? "Brand: " + r.via : r.kind === "name" ? "Name" : "Matches use", false]);
+      tags.push([r.kind === "brand" ? "Brand: " + r.via : r.kind === "name" ? "Name" : r.kind === "plain" ? "Same group" : "Matches use", false]);
       if (!hasCard) tags.push(["No ready answers", true]);
       var sn = null; if (r.drug.uses) { sn = el("p"); sn.appendChild(highlighted(LabelSearch.snippet(r.drug.uses, r.terms, 110), r.terms)); }
       box.appendChild(matchButton(r.drug, tags, sn));
@@ -370,7 +379,7 @@ footer { color: var(--ink-2); font-size: .8rem; padding: 0 0 30px; }
     index.drugs.slice().sort(function (a, b) { return a.drug < b.drug ? -1 : 1; }).forEach(function (d) {
       var L = d.drug.charAt(0).toUpperCase();
       if (L !== cur) { cur = L; box.appendChild(el("div", "letter", L)); }
-      var b = el("button", "", d.drug); b.type = "button"; b.addEventListener("click", function () { choose(d); }); box.appendChild(b);
+      var b = el("button", "", d.drug + (plain[d.drug] ? " (" + plain[d.drug] + ")" : "")); b.type = "button"; b.addEventListener("click", function () { choose(d); }); box.appendChild(b);
     });
   }
 
@@ -388,6 +397,7 @@ footer { color: var(--ink-2); font-size: .8rem; padding: 0 0 30px; }
     EXAMPLES.forEach(function (t) { var b = el("button", "chip", t); b.type = "button"; b.addEventListener("click", function () { $("q").value = t; if (chosenEntry) $("form").requestSubmit(); }); $("chips").appendChild(b); });
     $("form").addEventListener("submit", function (e) { e.preventDefault(); if (chosenEntry) run(chosenEntry.drug, $("q").value, true); });
     [
+      "Short labels like \u201cblood thinner\u201d are my own plain-word groups for common medicines. They are not from the FDA label and are not given for every medicine.",
       "Ready answers are written by a small AI model from each label and checked by computer. They can be wrong or leave things out, and no person has judged them yet.",
       "Finding a medicine from a problem is a keyword lookup, helped by a short list of everyday phrases. It can miss a medicine whose label uses other words. Brand names come from openFDA and some are missing.",
       "Your own question is answered by keyword search over four label sections (what it is for, dosage, who should not take it, interactions). It does not understand meaning.",
@@ -401,7 +411,8 @@ footer { color: var(--ink-2); font-size: .8rem; padding: 0 0 30px; }
 
   Icons.fill();
   fetch("data/cards_index.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
-    .then(function (c) { cardIndex = c; return fetch("data/drugs.json"); })
+    .then(function (c) { cardIndex = c; return fetch("data/plain.json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); })
+    .then(function (pl) { plain = pl || {}; return fetch("data/drugs.json"); })
     .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
     .then(function (d) {
       index = d;
