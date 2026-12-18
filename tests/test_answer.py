@@ -59,3 +59,25 @@ def test_retrieve_searches_only_inside_the_chosen_drug():
     got = retrieve(con, [1.0, 0.0], "metformin", k=5)
     assert [p.chunk_id for p in got] == ["a", "b"]
     assert got[0].score > got[1].score
+
+
+def test_an_answer_that_merely_mentions_the_refusal_word_is_not_thrown_away():
+    reply = "Take 5 mg daily [1]. (Nothing here says NOT_SUPPORTED.)"
+    r = A.answer("q", "metformin", [passage(1)], lambda p: reply)
+    assert r.status == "answered" and r.raw_reply == reply
+
+
+def test_refusal_forms_the_model_may_write_are_recognised():
+    for reply in ["NOT_SUPPORTED", "NOT_SUPPORTED.", "  not_supported\n", "`NOT_SUPPORTED`", "NOT_SUPPORTED because nothing relevant"]:
+        assert A.is_refusal(reply), reply
+    assert not A.is_refusal("The label says take 5 mg [1].")
+
+
+def test_the_raw_reply_is_kept_for_refusals_too():
+    r = A.answer("q", "metformin", [passage(1)], lambda p: "NOT_SUPPORTED")
+    assert r.status == "refused" and r.raw_reply == "NOT_SUPPORTED"
+
+
+def test_prompt_asks_for_partial_answers_before_refusing():
+    prompt = A.build_prompt("What dose?", "metformin", [passage(1)])
+    assert "even part of the answer" in prompt

@@ -53,6 +53,7 @@ class Answer:
     reason: str                      # why: ok / no_passages / weak_match / not_supported
     sources: list[Source] = field(default_factory=list)
     top_score: float | None = None
+    raw_reply: str = ""              # exactly what the model wrote, kept so refusals can be inspected
 
 
 def build_prompt(question: str, drug: str, passages: list[Passage]) -> str:
@@ -65,13 +66,19 @@ def build_prompt(question: str, drug: str, passages: list[Passage]) -> str:
         "Rules:\n"
         "- Use only facts stated in the passages. Do not use outside knowledge.\n"
         "- After every claim, cite the passage number like [1].\n"
-        f"- If the passages do not answer the question, reply with exactly: {NOT_SUPPORTED}\n"
+        "- If the passages give even part of the answer, give that part.\n"
+        f"- Only if the passages say nothing relevant at all, reply with exactly: {NOT_SUPPORTED}\n"
         "- Write for a patient in plain words, at most 3 short sentences.\n\n"
         f"Passages:\n{blocks}\n\nQuestion: {question}\nAnswer:")
 
 
-def refusal(reason: str, top: float | None = None) -> Answer:
-    return Answer("refused", REFUSAL_TEXT, reason, [], top)
+def refusal(reason: str, top: float | None = None, raw: str = "") -> Answer:
+    return Answer("refused", REFUSAL_TEXT, reason, [], top, raw)
+
+
+def is_refusal(reply: str) -> bool:
+    """True only when the model's reply IS the refusal word, not when it merely mentions it."""
+    return reply.strip().strip(".!*`\"' ").upper().startswith(NOT_SUPPORTED)
 
 
 def cited_numbers(text: str, max_number: int) -> list[int]:
@@ -87,14 +94,14 @@ def answer(question: str, drug: str, passages: list[Passage], generate: Generato
     if top < min_score:
         return refusal("weak_match", top)
     reply = generate(build_prompt(question, drug, passages)).strip()
-    if not reply or NOT_SUPPORTED in reply:
-        return refusal("not_supported", top)
+    if not reply or is_refusal(reply):
+        return refusal("not_supported", top, reply)
     numbers = cited_numbers(reply, len(passages))
     if not numbers:
-        return refusal("not_supported", top)
+        return refusal("not_supported", top, reply)
     sources = [Source(n, passages[n - 1].drug, SECTION_LABELS.get(passages[n - 1].section, passages[n - 1].section),
                       passages[n - 1].set_id, passages[n - 1].text) for n in numbers]
-    return Answer("answered", reply, "ok", sources, top)
+    return Answer("answered", reply, "ok", sources, top, reply)
 
 
 def ollama_generate(prompt: str, model: str = GENERATOR) -> str:

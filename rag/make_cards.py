@@ -73,6 +73,17 @@ def query_vectors(embedder: Embedder = ollama_embed) -> dict[str, list[float]]:
     return dict(zip(ids, vectors))
 
 
+def passages_in_label_order(con: duckdb.DuckDBPyConnection, drug: str, sections: tuple[str, ...], k: int) -> list[Passage]:
+    """The first k passages of the section in the order the label prints them (no embedding model needed).
+    Labels open a section with its main statement, so this suits the four fixed questions."""
+    marks = ",".join("?" for _ in sections)
+    rows = con.execute(
+        f"""select chunk_id, drug, section_name, text, set_id from rag.chunk
+            where drug = ? and section_name in ({marks})
+            order by section_name, chunk_index limit ?""", [drug, *sections, k]).fetchall()
+    return [Passage(cid, d, sec, text, sid, 1.0) for cid, d, sec, text, sid in rows]
+
+
 def passages_for(con: duckdb.DuckDBPyConnection, vector: list[float], drug: str, sections: tuple[str, ...],
                  k: int = K) -> list[Passage]:
     marks = ",".join("?" for _ in sections)
@@ -112,7 +123,7 @@ def record(drug: str, qid: str, result: Answer, passages: list[Passage], seconds
     quotes = [s.quote for s in result.sources]
     return {
         "drug": drug, "qid": qid, "question": QUESTIONS[qid][0].format(drug=drug),
-        "status": result.status, "reason": result.reason, "text": result.text,
+        "status": result.status, "reason": result.reason, "text": result.text, "raw_reply": result.raw_reply,
         "numbers_ok": numbers_supported(result.text, quotes) if result.status == "answered" else None,
         "top_score": result.top_score,
         "sources": [{"n": s.number, "section": s.section, "set_id": s.set_id, "quote": s.quote} for s in result.sources],
@@ -146,14 +157,15 @@ def run(con: duckdb.DuckDBPyConnection, generate: Generator, vectors: dict[str, 
     return {"written_now": done, "left": total_pending - done, "seconds": round(time.time() - started, 1)}
 
 
-def export_inputs(con: duckdb.DuckDBPyConnection, vectors: dict[str, list[float]], path: Path) -> int:
+def export_inputs(con: duckdb.DuckDBPyConnection, vectors: dict[str, list[float]] | None, path: Path, k: int = K,
+                  label_order: bool = False) -> int:
     """Write every (drug, question) with its retrieved passages, so the writing step can run elsewhere."""
     path.parent.mkdir(parents=True, exist_ok=True)
     n = 0
     with path.open("w", encoding="utf-8") as fh:
         for drug in drugs_to_do(con):
             for qid, (question, _, sections) in QUESTIONS.items():
-                ps = passages_for(con, vectors[qid], drug, sections)
+                ps = passages_in_label_order(con, drug, sections, k) if label_order else passages_for(con, vectors[qid], drug, sections, k)
                 fh.write(json.dumps({"drug": drug, "qid": qid, "passages": [
                     {"chunk_id": p.chunk_id, "section": p.section, "text": p.text, "set_id": p.set_id, "score": p.score}
                     for p in ps]}, ensure_ascii=False) + "\n")
@@ -225,11 +237,11 @@ def merge_runs(first_run: Path, second_run: Path, out: Path) -> dict:
     return {"kept": kept, "replaced": replaced}
 
 
-def make_generator(keep_alive: str = "15m") -> Generator:
+def make_generator(keep_alive: str = "15m", model: str = GENERATOR, num_ctx: int = 2048, num_predict: int = 160) -> Generator:
     def generate(prompt: str) -> str:
-        r = requests.post(GENERATE_URL, timeout=600, json={
-            "model": GENERATOR, "prompt": prompt, "stream": False, "keep_alive": keep_alive,
-            "options": {"temperature": 0, "num_ctx": 2048, "num_predict": 160, "num_thread": 4}})
+        r = requests.post(GENERATE_URL, timeout=900, json={
+            "model": model, "prompt": prompt, "stream": False, "keep_alive": keep_alive,
+            "options": {"temperature": 0, "num_ctx": num_ctx, "num_predict": num_predict, "num_thread": 4}})
         r.raise_for_status()
         return r.json()["response"]
     return generate
@@ -246,25 +258,34 @@ if __name__ == "__main__":
     ap.add_argument("--from-inputs", type=Path, help="write answers from an inputs file (no warehouse needed)")
     ap.add_argument("--out", type=Path, default=OUT)
     ap.add_argument("--runtime", default="local laptop (CPU)", help="where the model ran, recorded in every answer")
+    ap.add_argument("--k", type=int, default=K, help="passages per question when exporting inputs")
+    ap.add_argument("--label-order", action="store_true", help="export the first k passages in label order (no embedding model)")
+    ap.add_argument("--model", default=GENERATOR, help="Ollama model that writes the answers")
+    ap.add_argument("--num-ctx", type=int, default=2048)
+    ap.add_argument("--num-predict", type=int, default=160)
     ap.add_argument("--min-score", type=float, default=MIN_SCORE, help="refuse without asking the model below this match score")
     ap.add_argument("--no-ram-check", action="store_true", help="for a cloud machine, not the laptop")
     args = ap.parse_args()
 
     if args.export_inputs:
-        require_headroom(min_ram_gb=1.5)         # only the small embedding model runs here
         con = duckdb.connect(str(WAREHOUSE), read_only=True)
         con.execute("set memory_limit = '1GB'")
         con.execute("set threads = 1")
-        vectors = query_vectors()
-        unload_model()
-        print({"inputs_written": export_inputs(con, vectors, args.export_inputs)})
+        if args.label_order:
+            vectors = None                        # no model needed
+        else:
+            require_headroom(min_ram_gb=1.5)      # only the small embedding model runs here
+            vectors = query_vectors()
+            unload_model()
+        print({"inputs_written": export_inputs(con, vectors, args.export_inputs, k=args.k, label_order=args.label_order)})
     elif args.from_inputs:
         guard = None if args.no_ram_check else (lambda: require_headroom(min_ram_gb=RUN_RAM_GB))
         if not args.no_ram_check:
             require_headroom(min_ram_gb=START_RAM_GB)
         try:
-            print(run_from_inputs(args.from_inputs, make_generator(), args.out, limit=args.limit, guard=guard,
-                                  runtime=args.runtime, min_score=args.min_score))
+            print(run_from_inputs(args.from_inputs, make_generator(model=args.model, num_ctx=args.num_ctx, num_predict=args.num_predict),
+                                  args.out, limit=args.limit, guard=guard, runtime=args.runtime, min_score=args.min_score,
+                                  model=args.model))
         finally:
             unload_generator()
     else:

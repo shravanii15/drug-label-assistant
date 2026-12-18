@@ -128,3 +128,18 @@ def test_redo_inputs_hold_only_weak_match_questions_and_merge_replaces_them(tmp_
     replaced = [r for r in rows if "first_run_reason" in r]
     assert len(rows) == 8 and len(replaced) == 4 and {r["first_run_reason"] for r in replaced} == {"weak_match"}
     assert {r["status"] for r in replaced} == {"answered"} and {r["min_score"] for r in replaced} == {0.0}
+
+
+def test_label_order_export_takes_the_first_k_passages_of_each_section_without_a_model(tmp_path):
+    con = make_con()
+    con.execute("alter table rag.chunk add column chunk_index integer")
+    con.execute("update rag.chunk set chunk_index = 0")
+    con.execute("insert into rag.chunk values ('w1b','warfarin','dosage_and_administration','Second dosing passage.','s1', 1)")
+    out = tmp_path / "in.jsonl"
+    assert M.export_inputs(con, None, out, k=1, label_order=True) == 8
+    rows = {(r["drug"], r["qid"]): r for r in map(json.loads, out.read_text().splitlines())}
+    assert [p["chunk_id"] for p in rows[("warfarin", "dose")]["passages"]] == ["w1"]       # first in label order, k=1
+    out2 = tmp_path / "in2.jsonl"
+    M.export_inputs(con, None, out2, k=5, label_order=True)
+    rows2 = {(r["drug"], r["qid"]): r for r in map(json.loads, out2.read_text().splitlines())}
+    assert [p["chunk_id"] for p in rows2[("warfarin", "dose")]["passages"]] == ["w1", "w1b"]

@@ -84,7 +84,7 @@ Build and test the models with dbt (run from the `dbt` folder):
 ..\.venv\Scripts\dbt test --profiles-dir .
 ```
 
-Current test counts: 106 pytest tests (all pass; the 23 browser-search tests run inside one of them) and 52 dbt tests (48 pass, 4 warnings, 0 fail). The warnings are real: 6 of 2,915 labels have a blank section (1 contraindications, 1 dosage, 3 drug interactions, 1 indications) even though openFDA reported the field as present.
+Current test counts: 114 pytest tests (all pass; the 23 browser-search tests run inside one of them) and 52 dbt tests (48 pass, 4 warnings, 0 fail). The warnings are real: 6 of 2,915 labels have a blank section (1 contraindications, 1 dosage, 3 drug interactions, 1 indications) even though openFDA reported the field as present.
 
 A single reproduce command and a Makefile are not built yet.
 
