@@ -52,3 +52,20 @@ def test_repeated_citations_are_collapsed_but_different_ones_are_kept():
 def test_summary_counts_questions_redone_after_the_gate():
     a = rec("a", "use"); a["first_run_reason"] = "weak_match"
     assert E.summarize([a, rec("b", "use")])["redone_after_gate"] == 1
+
+
+def test_unfinished_last_sentence_is_dropped_and_marked():
+    assert E.complete("First sentence. [1] Second one is cut o") == ("First sentence. [1]", True)
+    assert E.complete("A full answer [1].") == ("A full answer [1].", False)
+    assert E.complete("no sentence end at all") == ("", True)
+    v = E.view(rec("a", "use", text="Used for pain [1]. It also helps with"))
+    assert v["state"] == "answer" and v["text"] == "Used for pain [1]." and v["cut"] is True
+
+
+def test_a_cut_answer_with_nothing_left_is_held_back():
+    v = E.view(rec("a", "use", text="Used for pain and"))
+    assert v["state"] == "unchecked" and v["text"] == ""
+
+
+def test_summary_counts_answers_cut_short():
+    assert E.summarize([rec("a", "use", text="ok [1]. cut"), rec("b", "use")])["cut_short"] == 1

@@ -37,7 +37,7 @@ footer { color: var(--ink-2); font-size: .85rem; margin-top: 28px; }
 </head>
 <body>
 <div class="wrap">
-  <nav class="nav" aria-label="Pages"><a href="index.html">Ask</a> <a href="results.html" aria-current="page">Results</a> <a href="coverage.html">Coverage</a></nav>
+  <nav class="nav" aria-label="Pages"><a href="index.html">Home</a> <a href="ask.html">Find a drug</a> <a href="results.html" aria-current="page">Results</a> <a href="coverage.html">Coverage</a></nav>
   <h1>Results: how the answers held up</h1>
   <p class="sub">Every number below is counted from the saved answers file. Nothing is typed in by hand.</p>
   <div class="banner"><strong>Not medical advice.</strong> These numbers say whether an answer passed automatic checks. They do not say an answer is medically correct.</div>
@@ -94,7 +94,8 @@ footer { color: var(--ink-2); font-size: .85rem; margin-top: 28px; }
     [
       d.redone_after_gate + " of these questions were first refused by a match-score cutoff I had set without testing it. It refused a third of all questions before the model was asked, so I removed it for these four fixed questions and asked the model again. The counts above are the combined result.",
       "Many \u201cnot stated\u201d dose answers are search misses, not silent labels: the model only sees the 3 best-matching passages, and a rough check found that for about half of them another passage that was not shown does state a dose. Showing more passages is the obvious fix and has not been tried.",
-      "The checks miss claims with no numbers. In a small read of the answers I found one that adds a plain-words explanation not in the quoted label text, and it passed both checks.",
+      d.cut_short + " answers hit the model\u2019s length limit and ended mid-sentence; the page drops the unfinished last sentence and says so.",
+      "The checks miss claims with no numbers. In a small read of the answers I found one that adds a plain-words explanation not in the quoted label text, and another that explains to the reader why it used a brand-name label. Both passed the checks.",
       "Only two automatic checks were run: the answer must cite a label passage, and every number in it must appear in that passage. A wrong answer with no numbers, or a wrong claim that cites a real passage, passes.",
       "No person has read these answers to judge whether they are correct. That hand-checked sample is planned, not done, so there is no accuracy figure yet.",
       "\u201cHeld back\u201d is the check working, not an error rate: it shows how often the model wrote a number that was not in its own source.",

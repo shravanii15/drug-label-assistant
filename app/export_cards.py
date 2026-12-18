@@ -40,17 +40,31 @@ def tidy(text: str) -> str:
     return re.sub(r"(\[\d+(?:,\s*\d+)*\])(?:\s*\1)+", r"\1", text).strip()
 
 
+CLEAN_END = re.compile(r"[.!?)\]]\s*$")
+SENTENCE_END = re.compile(r"[.!?](?:\s*\[\d+(?:,\s*\d+)*\])?")
+
+
+def complete(text: str) -> tuple[str, bool]:
+    """Drop an unfinished last sentence (the model hit its length limit). Returns (text, was_cut)."""
+    t = tidy(text)
+    if CLEAN_END.search(t):
+        return t, False
+    ends = [m.end() for m in SENTENCE_END.finditer(t)]
+    return (t[: ends[-1]].strip() if ends else ""), True
+
+
 def view(record: dict) -> dict:
     """What the page needs for one answer, with an explicit display state."""
     answered = record["status"] == "answered"
-    if answered and record.get("numbers_ok") is True:
+    text, cut = complete(record["text"]) if answered else ("", False)
+    if answered and record.get("numbers_ok") is True and (not cut or re.search(r"\[\d+", text)):
         state = "answer"
     elif answered:
         state = "unchecked"          # a number in the answer is not in the cited text
     else:
         state = "not_stated"
     return {"qid": record["qid"], "title": TITLES[record["qid"]], "question": record["question"], "state": state,
-            "reason": record["reason"], "text": tidy(record["text"]) if state == "answer" else "",
+            "reason": record["reason"], "text": text if state == "answer" else "", "cut": cut and state == "answer",
             "sources": record["sources"] if state != "not_stated" else []}
 
 
@@ -66,6 +80,7 @@ def summarize(records: list[dict]) -> dict:
     seconds = [r["seconds"] for r in records if r.get("seconds") is not None]
     return {
         "total_answers": total, "drugs": len({r["drug"] for r in records}),
+        "cut_short": sum(1 for r in records if r["status"] == "answered" and complete(r["text"])[1]),
         "redone_after_gate": sum(1 for r in records if r.get("first_run_reason") == "weak_match"),
         "states": {k: by_state[k] for k in ("answer", "unchecked", "not_stated")},
         "reasons": dict(collections.Counter(r["reason"] for r in records)),
