@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Results: how often are the answers checked and supported?</title>
+<title>Results: how often are the answers right, and which checks catch the wrong ones?</title>
 <meta name="description" content="Counts from the drug-label answers: how many passed the automatic checks, how many were not stated, and what has not been measured yet.">
 <style>
 :root { color-scheme: light; --ink: #191919; --ink-2: #5c5c5c; --grid: #e7e7e7; --border: rgba(11,11,11,0.12); --bar: #257de0; --bar-ink: #0f5bb0; --soft: #f5f7fa; --warn: #fbb315; --focus: #1757ac; }
@@ -39,9 +39,10 @@ footer { color: var(--ink-2); font-size: .85rem; margin-top: 28px; }
 <div class="wrap">
   <nav class="nav" aria-label="Pages"><a href="index.html">Home</a> <a href="check.html">Check together</a> <a href="ask.html">Find a medicine</a> <a href="results.html" aria-current="page">Results</a> <a href="coverage.html">Coverage</a></nav>
   <h1>Results: how the answers held up</h1>
-  <p class="sub">Every number below is counted from the saved answers file. Nothing is typed in by hand.</p>
+  <p class="sub">Every number below is counted from saved files by code. Nothing is typed in by hand.</p>
   <div class="banner"><strong>Not medical advice.</strong> These numbers say whether an answer passed automatic checks. They do not say an answer is medically correct.</div>
   <div id="body"><p class="none">Loading...</p></div>
+  <div id="eval"></div>
   <footer id="foot"></footer>
 </div>
 <script>
@@ -50,6 +51,37 @@ footer { color: var(--ink-2); font-size: .85rem; margin-top: 28px; }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
   function pct(a, b) { return b ? (100 * a / b).toFixed(1) + "%" : "n/a"; }
   var body = document.getElementById("body");
+
+
+  fetch("data/evaluation.json").then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(function (e) {
+    var box = document.getElementById("eval"), a = e.accuracy, n = a.n;
+    function ci(x) { return Math.round(100 * x.rate) + "% (" + Math.round(100 * x.ci[0]) + "% to " + Math.round(100 * x.ci[1]) + "%)"; }
+    box.appendChild(el("h2", "", "How often is an answer right?"));
+    box.appendChild(el("p", "banner", "These " + n + " answers were judged by " + e.labeled_by.join(", ") + ", not by a person. Each was read once against the label text it cited."));
+    var tiles = el("div", "tiles");
+    [[a.labels.correct, "correct"], [a.labels.partial, "partly correct or incomplete"], [a.labels.wrong, "wrong or not supported"]].forEach(function (t) {
+      var tile = el("div", "tile"); tile.appendChild(el("b", "", t[0] + " (" + pct(t[0], n) + ")")); tile.appendChild(document.createTextNode(t[1])); tiles.appendChild(tile); });
+    box.appendChild(tiles);
+    box.appendChild(el("p", "legend", "Correct share: " + ci(a.correct) + ". 95% bootstrap interval in brackets. 25 answers per question, picked at random with a fixed seed."));
+    var t1 = el("table"), h1 = el("tr"); ["Question", "Correct of 25", "95% interval"].forEach(function (h, i) { h1.appendChild(el("th", i ? "n" : "", h)); });
+    var th1 = el("thead"); th1.appendChild(h1); t1.appendChild(th1); var tb1 = el("tbody");
+    var names = { use: "What it is used for", dose: "Usual dose", avoid: "Who should not take it", interactions: "What not to take with it" };
+    Object.keys(names).forEach(function (k) { var q = a.by_question[k], tr = el("tr"); [names[k], Math.round(q.rate * q.n) + " (" + Math.round(100 * q.rate) + "%)", Math.round(100 * q.ci[0]) + "% to " + Math.round(100 * q.ci[1]) + "%"].forEach(function (v, i) { tr.appendChild(el("td", i ? "n" : "", v)); }); tb1.appendChild(tr); });
+    t1.appendChild(tb1); box.appendChild(t1);
+    box.appendChild(el("p", "legend", "Because interaction answers were right only about a quarter of the time, the Find page now shows the label text itself for that card."));
+
+    var d = e.detectors, held = d.heldout;
+    box.appendChild(el("h2", "", "Which cheap checks catch the bad answers?"));
+    box.appendChild(el("p", "", "Two thresholds were chosen on " + d.tuning_n + " answers and every number below is from the other " + d.heldout_n + ", which were held out. In that half " + held.not_correct + " answers were not fully correct and " + held.wrong + " were wrong."));
+    var t2 = el("table"), h2 = el("tr"); ["Check", "Flagged", "Not-correct caught", "Recall (95%)", "Precision"].forEach(function (h, i) { h2.appendChild(el("th", i ? "n" : "", h)); });
+    var th2 = el("thead"); th2.appendChild(h2); t2.appendChild(th2); var tb2 = el("tbody");
+    Object.keys(d.detectors).forEach(function (k) { var m = d.detectors[k].not_correct, tr = el("tr");
+      [k, m.flagged, m.caught + " of " + m.positives, Math.round(100 * m.recall) + "% (" + Math.round(100 * m.recall_ci[0]) + "% to " + Math.round(100 * m.recall_ci[1]) + "%)", m.precision === null ? "n/a" : Math.round(100 * m.precision) + "%"].forEach(function (v, i) { tr.appendChild(el("td", i ? "n" : "", String(v))); }); tb2.appendChild(tr); });
+    t2.appendChild(tb2); box.appendChild(t2);
+    var c = d.detectors[Object.keys(d.detectors).filter(function (k) { return k.indexOf("cascade") === 0; })[0]];
+    if (c) box.appendChild(el("p", "legend", "No single check catches more than about a third. Combined, they catch " + c.not_correct.caught + " of " + c.not_correct.positives + ", and " + c.wrong.caught + " of the " + c.wrong.positives + " wrong ones (too few to quote as a rate)."));
+    box.appendChild(el("p", "banner", "Two of these rules were written after I had read the 100 answers, so the held-out numbers are optimistic. A fresh batch of answers is the real test and has not been run."));
+  }).catch(function () {});
 
   fetch("data/results.json").then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(function (d) {
     body.textContent = "";
@@ -93,15 +125,15 @@ footer { color: var(--ink-2); font-size: .85rem; margin-top: 28px; }
     var ul = el("ul", "limits");
     [
       d.redone_after_gate + " of these questions were first refused by a match-score cutoff I had set without testing it. It refused a third of all questions before the model was asked, so I removed it for these four fixed questions and asked the model again. The counts above are the combined result.",
-      "Many \u201cnot stated\u201d dose answers are search misses, not silent labels: the model only sees the 3 best-matching passages, and a rough check found that for about half of them another passage that was not shown does state a dose. Showing more passages is the obvious fix and has not been tried.",
+      "Many \u201cnot stated\u201d dose answers are search misses, not silent labels: the model only saw the 3 best-matching passages, and a rough check found that for about half of them another passage that was not shown does state a dose. A run with more passages is prepared and has not been done.",
       d.cut_short + " answers hit the model\u2019s length limit and ended mid-sentence; the page drops the unfinished last sentence and says so.",
       "The checks miss claims with no numbers. In a small read of the answers I found one that adds a plain-words explanation not in the quoted label text, and another that explains to the reader why it used a brand-name label. Both passed the checks.",
-      "Only two automatic checks were run: the answer must cite a label passage, and every number in it must appear in that passage. A wrong answer with no numbers, or a wrong claim that cites a real passage, passes.",
-      "No person has read these answers to judge whether they are correct. That hand-checked sample is planned, not done, so there is no accuracy figure yet.",
+      "The checks that decide what is shown on the site are only two: the answer must cite a label passage, and every number in it must appear in that passage. The comparison of other checks below was done after the fact and does not change what the site shows.",
+      "No person has read these answers. The accuracy figures above come from 100 answers judged by Claude alone, once, with no second reader, so they could change if a person labeled them.",
       "\u201cHeld back\u201d is the check working, not an error rate: it shows how often the model wrote a number that was not in its own source.",
       "Only drugs a person reviewed (200) have answers. The other drugs (rule-checked only) do not, yet.",
       "One model, one set of four questions, one date. The label passages are the first three the search returned for each question, and the search settings were not tuned.",
-      "Planned and not built: detectors compared against baselines, a second-model judge, injected-error tests, confidence intervals."
+      "Planned and not built: a judge model from a second family, injected-error tests, and a run on a fresh batch of answers."
     ].forEach(function (t) { ul.appendChild(el("li", "", t)); });
     body.appendChild(ul);
   }).catch(function () {
