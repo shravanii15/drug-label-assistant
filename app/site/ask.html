@@ -122,8 +122,8 @@ footer { color: var(--ink-2); font-size: .82rem; margin-top: 26px; }
   <details class="fold" id="aboutbox"><summary>About this tool and its limits</summary><ul class="limits" id="limits"></ul></details>
   <footer id="foot"></footer>
 </div>
-<script src="icons.js"></script>
-<script src="search.js"></script>
+<script src="icons.js?v=3"></script>
+<script src="search.js?v=3"></script>
 <script>
 (function () {
   "use strict";
@@ -352,7 +352,14 @@ footer { color: var(--ink-2); font-size: .82rem; margin-top: 26px; }
   fetch("data/cards_index.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     .then(function (c) { cardIndex = c; return fetch("data/drugs.json"); })
     .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
-    .then(function (d) { index = d; init(); })
+    .then(function (d) {
+      index = d;
+      try { init(); }
+      catch (e) {
+        if (window.console) console.error(e);
+        $("matches").appendChild(el("p", "status none", "Something went wrong on this page. Please refresh it (Ctrl+F5). If it keeps happening, the page needs a fix."));
+      }
+    })
     .catch(function () {
       $("matches").appendChild(el("p", "status none", location.protocol === "file:" ? "Open this page through a web address, not by double-clicking the file." : "Could not load the medicine list. Check your connection and try again."));
     });
