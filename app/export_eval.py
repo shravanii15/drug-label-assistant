@@ -13,12 +13,16 @@ from eval.score_labels import read, score
 OUT = Path("app/site/data/evaluation.json")
 DETECTORS = Path("eval/results_detectors.json")
 LABELS = Path("eval/claude_labels.jsonl")
+FRESH = Path("eval/results_fresh.json")
 
 
 def build() -> dict:
     det = json.loads(DETECTORS.read_text(encoding="utf-8"))
     acc = score(read(LABELS))
-    return {"labeled_by": acc["labeled_by"], "accuracy": acc, "detectors": det}
+    out = {"labeled_by": acc["labeled_by"], "accuracy": acc, "detectors": det}
+    if FRESH.exists():
+        out["fresh"] = json.loads(FRESH.read_text(encoding="utf-8"))
+    return out
 
 
 def main() -> None:

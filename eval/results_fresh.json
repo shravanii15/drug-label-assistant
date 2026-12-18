@@ -1,0 +1,183 @@
+{
+  "labeled_by": "claude",
+  "n": 100,
+  "frozen_thresholds": {
+    "overlap_threshold": 0.7,
+    "length_words": 40
+  },
+  "labels": {
+    "correct": 54,
+    "partial": 39,
+    "wrong": 7
+  },
+  "detectors": {
+    "random (flags 20%)": {
+      "not_correct": {
+        "flagged": 18,
+        "caught": 9,
+        "positives": 46,
+        "recall": 0.1956521739130435,
+        "precision": 0.5,
+        "recall_ci": [
+          0.08695652173913043,
+          0.30434782608695654
+        ]
+      },
+      "wrong": {
+        "flagged": 18,
+        "caught": 2,
+        "positives": 7,
+        "recall": 0.2857142857142857,
+        "precision": 0.1111111111111111,
+        "recall_ci": [
+          0.0,
+          0.7142857142857143
+        ]
+      }
+    },
+    "long answer (> 40 words)": {
+      "not_correct": {
+        "flagged": 21,
+        "caught": 10,
+        "positives": 46,
+        "recall": 0.21739130434782608,
+        "precision": 0.47619047619047616,
+        "recall_ci": [
+          0.10869565217391304,
+          0.34782608695652173
+        ]
+      },
+      "wrong": {
+        "flagged": 21,
+        "caught": 2,
+        "positives": 7,
+        "recall": 0.2857142857142857,
+        "precision": 0.09523809523809523,
+        "recall_ci": [
+          0.0,
+          0.5714285714285714
+        ]
+      }
+    },
+    "number not in quote": {
+      "not_correct": {
+        "flagged": 11,
+        "caught": 8,
+        "positives": 46,
+        "recall": 0.17391304347826086,
+        "precision": 0.7272727272727273,
+        "recall_ci": [
+          0.06521739130434782,
+          0.2826086956521739
+        ]
+      },
+      "wrong": {
+        "flagged": 11,
+        "caught": 4,
+        "positives": 7,
+        "recall": 0.5714285714285714,
+        "precision": 0.36363636363636365,
+        "recall_ci": [
+          0.14285714285714285,
+          0.8571428571428571
+        ]
+      }
+    },
+    "stray model text": {
+      "not_correct": {
+        "flagged": 3,
+        "caught": 3,
+        "positives": 46,
+        "recall": 0.06521739130434782,
+        "precision": 1.0,
+        "recall_ci": [
+          0.0,
+          0.15217391304347827
+        ]
+      },
+      "wrong": {
+        "flagged": 3,
+        "caught": 1,
+        "positives": 7,
+        "recall": 0.14285714285714285,
+        "precision": 0.3333333333333333,
+        "recall_ci": [
+          0.0,
+          0.42857142857142855
+        ]
+      }
+    },
+    "'should not' but label only says monitor/caution": {
+      "not_correct": {
+        "flagged": 9,
+        "caught": 9,
+        "positives": 46,
+        "recall": 0.1956521739130435,
+        "precision": 1.0,
+        "recall_ci": [
+          0.08695652173913043,
+          0.32608695652173914
+        ]
+      },
+      "wrong": {
+        "flagged": 9,
+        "caught": 1,
+        "positives": 7,
+        "recall": 0.14285714285714285,
+        "precision": 0.1111111111111111,
+        "recall_ci": [
+          0.0,
+          0.42857142857142855
+        ]
+      }
+    },
+    "low word overlap with quote (< 0.70)": {
+      "not_correct": {
+        "flagged": 21,
+        "caught": 13,
+        "positives": 46,
+        "recall": 0.2826086956521739,
+        "precision": 0.6190476190476191,
+        "recall_ci": [
+          0.15217391304347827,
+          0.41304347826086957
+        ]
+      },
+      "wrong": {
+        "flagged": 21,
+        "caught": 3,
+        "positives": 7,
+        "recall": 0.42857142857142855,
+        "precision": 0.14285714285714285,
+        "recall_ci": [
+          0.14285714285714285,
+          0.8571428571428571
+        ]
+      }
+    },
+    "cascade: any of the rule checks above (not random, not length)": {
+      "not_correct": {
+        "flagged": 35,
+        "caught": 26,
+        "positives": 46,
+        "recall": 0.5652173913043478,
+        "precision": 0.7428571428571429,
+        "recall_ci": [
+          0.41304347826086957,
+          0.6956521739130435
+        ]
+      },
+      "wrong": {
+        "flagged": 35,
+        "caught": 6,
+        "positives": 7,
+        "recall": 0.8571428571428571,
+        "precision": 0.17142857142857143,
+        "recall_ci": [
+          0.5714285714285714,
+          1.0
+        ]
+      }
+    }
+  }
+}

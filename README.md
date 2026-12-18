@@ -34,7 +34,7 @@ cd app\site
 ..\..\.venv\Scripts\python -m http.server 8000
 ```
 
-Then open http://127.0.0.1:8000. Not built yet: the "Can you beat the detectors?" game, the results page and a recorded walkthrough.
+Then open http://127.0.0.1:8000. Not built yet: the "Can you beat the detectors?" game and a recorded walkthrough.
 
 ## Results
 
@@ -102,9 +102,32 @@ What this does and does not show:
 - **Labels are Claude's, not a person's** (see above). If a person labels the same answers, every number here can move.
 - Not built yet: a judge model from a second family, answers with errors injected on purpose, and a cost-versus-recall plot (all of these checks are free, so there is no cost axis until a model judge exists).
 
+### The test on a fresh batch
+
+The 74% above was optimistic, as I warned. To check, I drew 100 more answers at random (none overlap with the first 100; seed in `eval/make_fresh_sample.py`) and labeled them **before** running any check, so the labels could not be influenced by what the checks flagged. Then I ran the same checks with the same rules and the same two thresholds, with nothing re-tuned (code unchanged since commit 8669eb0). Output: `eval/results_fresh.json`.
+
+In this batch 54 answers were correct, 39 partly correct and 7 wrong, so the accuracy picture is similar to the first sample (54% correct here, 57% before).
+
+| Check | Flagged | Not-correct caught (of 46) | Recall, 95% interval | Precision | Wrong caught (of 7) |
+|---|---|---|---|---|---|
+| Baseline: flag a random 20% | 18 | 9 | 20% (9% to 30%) | 50% | 2 |
+| Baseline: answer longer than 40 words | 21 | 10 | 22% (11% to 35%) | 48% | 2 |
+| A number is not in the quote | 11 | 8 | 17% (7% to 28%) | 73% | 4 |
+| Stray model text | 3 | 3 | 7% (0% to 15%) | 100% | 1 |
+| Says "should not" but the label only says monitor or caution | 9 | 9 | 20% (9% to 33%) | 100% | 1 |
+| Low word overlap with the quote (under 0.70) | 21 | 13 | 28% (15% to 41%) | 62% | 3 |
+| **Any of the four rule checks** | **35** | **26** | **57% (41% to 70%)** | **74%** | **6** |
+
+What this shows:
+- **The combined check holds up, but less than the first estimate said.** It catches about 6 in 10 answers that are not fully correct, against 2 in 10 for random flagging, and about three in four of its flags are real problems. The held-out half of the first sample said 74%, and the fresh batch says 57%. The fresh figure is the one to trust.
+- **The checks catch the worst answers best:** 6 of the 7 wrong answers were flagged by the combined check. With only 7 wrong answers, that is 86% with a very wide interval, so treat it as encouraging, not as a rate.
+- **Weak spots:** the checks mostly miss answers that are incomplete, such as a list of contraindications with items left out. Nothing here detects an omission.
+- **Not fully blind:** while labeling the first 14 answers of this batch, my display also showed the numbers check result. That check agrees with the labels on those items only as much as it does on the rest, but I am noting it.
+- Same limits as before: the labeler is Claude, with no second reader, and about 40% of my "partly correct" calls turn on a judgment about what counts as incomplete.
+
 Because of this, the site no longer shows the AI summary for the "what not to take with it" card. It shows the label text itself. The other three cards still show AI answers that passed the checks.
 
-Not built yet: the rest of the evaluation harness (more detectors compared against baselines, a judge from a second model family, injected failures). It is planned, and weak results will be reported as they are.
+Not built yet: a judge from a second model family, and injected failures. They are planned, and weak results will be reported as they are.
 
 ## Limitations and threats to validity
 

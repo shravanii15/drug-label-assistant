@@ -80,7 +80,19 @@ footer { color: var(--ink-2); font-size: .85rem; margin-top: 28px; }
     t2.appendChild(tb2); box.appendChild(t2);
     var c = d.detectors[Object.keys(d.detectors).filter(function (k) { return k.indexOf("cascade") === 0; })[0]];
     if (c) box.appendChild(el("p", "legend", "No single check catches more than about a third. Combined, they catch " + c.not_correct.caught + " of " + c.not_correct.positives + ", and " + c.wrong.caught + " of the " + c.wrong.positives + " wrong ones (too few to quote as a rate)."));
-    box.appendChild(el("p", "banner", "Two of these rules were written after I had read the 100 answers, so the held-out numbers are optimistic. A fresh batch of answers is the real test and has not been run."));
+    box.appendChild(el("p", "banner", "Two of these rules were written after I had read the 100 answers, so the held-out numbers are optimistic. The test below on a fresh batch is the one to trust."));
+    var f = e.fresh;
+    if (f) {
+      box.appendChild(el("h2", "", "The same checks on a fresh batch"));
+      box.appendChild(el("p", "", f.n + " new answers, none from the first sample. I labeled them before running any check, then ran the same rules with the same thresholds and changed nothing. " + f.labels.correct + " were correct, " + f.labels.partial + " partly correct, " + f.labels.wrong + " wrong."));
+      var t3 = el("table"), h3 = el("tr"); ["Check", "Flagged", "Not-correct caught", "Recall (95%)", "Precision", "Wrong caught"].forEach(function (h, i) { h3.appendChild(el("th", i ? "n" : "", h)); });
+      var th3 = el("thead"); th3.appendChild(h3); t3.appendChild(th3); var tb3 = el("tbody");
+      Object.keys(f.detectors).forEach(function (k) { var m = f.detectors[k].not_correct, w = f.detectors[k].wrong, tr = el("tr");
+        [k, m.flagged, m.caught + " of " + m.positives, Math.round(100 * m.recall) + "% (" + Math.round(100 * m.recall_ci[0]) + "% to " + Math.round(100 * m.recall_ci[1]) + "%)", m.precision === null ? "n/a" : Math.round(100 * m.precision) + "%", w.caught + " of " + w.positives].forEach(function (v, i) { tr.appendChild(el("td", i ? "n" : "", String(v))); }); tb3.appendChild(tr); });
+      t3.appendChild(tb3); box.appendChild(t3);
+      var fc = f.detectors[Object.keys(f.detectors).filter(function (k) { return k.indexOf("cascade") === 0; })[0]];
+      if (fc) box.appendChild(el("p", "legend", "Combined, the checks caught " + Math.round(100 * fc.not_correct.recall) + "% of the answers that were not fully correct, down from the optimistic figure above. They mostly miss incomplete answers, because nothing here can tell that an item is left out."));
+    }
   }).catch(function () {});
 
   fetch("data/results.json").then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(function (d) {
@@ -133,7 +145,7 @@ footer { color: var(--ink-2); font-size: .85rem; margin-top: 28px; }
       "\u201cHeld back\u201d is the check working, not an error rate: it shows how often the model wrote a number that was not in its own source.",
       "Only drugs a person reviewed (200) have answers. The other drugs (rule-checked only) do not, yet.",
       "One model, one set of four questions, one date. The label passages are the first three the search returned for each question, and the search settings were not tuned.",
-      "Planned and not built: a judge model from a second family, injected-error tests, and a run on a fresh batch of answers."
+      "Planned and not built: a judge model from a second family, and injected-error tests."
     ].forEach(function (t) { ul.appendChild(el("li", "", t)); });
     body.appendChild(ul);
   }).catch(function () {
