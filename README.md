@@ -4,6 +4,8 @@
 
 > **Not medical advice.** This is a portfolio project. It must not be used to make decisions about medication or health. Always ask a pharmacist or doctor.
 
+**Live site:** https://shravanii15.github.io/drug-label-assistant/ (static pages on GitHub Pages; tests run on every push)
+
 ## What it is
 
 A drug-label assistant that answers from FDA labels, cites its source, and refuses when the labels do not support an answer. The main work is an evaluation: when the assistant is wrong, which cheap checks catch it, which ones miss it, and what does catching more cost?
@@ -20,7 +22,7 @@ Static pages with no framework and no server-side code.
 
 The answer code (`rag/answer.py`, `rag/make_cards.py`) is tested with a stand-in model. Whether the real answers are on the page depends on whether `data/cards/answers.jsonl` has been produced and exported (`python -m app.export_cards`); the Results page shows the real counts once it has.
 
-Not measured yet: load time over a real network, and how the Ask page looks on every device. A public hosted URL is not set up yet.
+Hosted as static pages on GitHub Pages, published by `.github/workflows/site.yml` after the tests pass. Not measured yet: load time over a real network, and how the pages look on every device.
 
 To view it locally:
 
