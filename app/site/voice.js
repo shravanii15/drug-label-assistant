@@ -4,15 +4,22 @@
   "use strict";
   var synth = root.speechSynthesis, SR = root.SpeechRecognition || root.webkitSpeechRecognition, current = null, voiceName = null;
   function clean(t) { return String(t).replace(/\s*\[[\d,\s]+\]/g, "").replace(/\s+/g, " ").replace(/\bmg\b/gi, "milligrams").replace(/\bmcg\b/gi, "micrograms").replace(/\bMAOIs?\b/g, "M A O inhibitors").trim().slice(0, 900); }
+  // Prefer an American (en-US) female voice. Which voices exist depends on the device and browser, so this is a ranked guess by name.
+  var FEMALE = ["aria", "jenny", "michelle", "ana", "emma", "ava", "zira", "samantha", "allison", "ava", "susan", "joanna", "salli", "kendra", "kimberly", "google us english", "female"];
+  var MALE = /\b(david|mark|guy|ryan|eric|roger|steffan|christopher|brian|andrew|alex|fred|daniel|tom|male)\b/i;
   function pick() {
-    if (!synth) return null; var vs = synth.getVoices().filter(function (v) { return /^en(-|_|$)/i.test(v.lang); });
-    var pref = vs.filter(function (v) { return /natural|online|google us|samantha|jenny|aria|zira|female/i.test(v.name); })[0];
-    return pref || vs.filter(function (v) { return /en-US/i.test(v.lang); })[0] || vs[0] || null;
+    if (!synth) return null; var vs = synth.getVoices().filter(function (v) { return /^en(-|_)US$/i.test(v.lang) || /^en_US/i.test(v.lang); });
+    if (!vs.length) vs = synth.getVoices().filter(function (v) { return /^en(-|_|$)/i.test(v.lang); });
+    var cands = vs.filter(function (v) { return !MALE.test(v.name); });
+    function rank(v) { var n = v.name.toLowerCase(), r = 100; FEMALE.forEach(function (f, i) { if (n.indexOf(f) >= 0 && i < r) r = i; }); if (/natural|online/.test(n)) r -= 50; return r; }
+    cands.sort(function (x, y) { return rank(x) - rank(y); });
+    return cands[0] || vs[0] || null;
   }
+  function voiceLabel() { var v = pick(); return v ? v.name.replace(/^Microsoft\s+/, "") : ""; }
   function stop() { if (synth) synth.cancel(); if (current) { var c = current; current = null; if (c.onstop) c.onstop(); } }
   function speak(text, hooks) {
     if (!synth) return false; stop();
-    var u = new SpeechSynthesisUtterance(clean(text)), v = pick(); if (v) u.voice = v; u.lang = v ? v.lang : "en-US"; u.rate = 0.97; u.pitch = 1;
+    var u = new SpeechSynthesisUtterance(clean(text)), v = pick(); if (v) u.voice = v; u.lang = v ? v.lang : "en-US"; u.rate = 0.98; u.pitch = 1.05;
     hooks = hooks || {}; current = hooks;
     u.onend = function () { if (current === hooks) { current = null; if (hooks.onend) hooks.onend(); } };
     u.onerror = function () { if (current === hooks) { current = null; if (hooks.onend) hooks.onend(); } };
@@ -34,5 +41,5 @@
     return r;
   }
   if (synth && synth.addEventListener) synth.addEventListener("voiceschanged", function () {});
-  root.Voice = { canSpeak: !!synth, canListen: !!SR, speak: speak, stop: stop, listen: listen, clean: clean };
+  root.Voice = { canSpeak: !!synth, canListen: !!SR, speak: speak, stop: stop, listen: listen, clean: clean, voiceName: voiceLabel };
 })(typeof self !== "undefined" ? self : this);

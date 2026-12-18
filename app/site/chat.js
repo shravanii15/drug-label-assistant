@@ -48,7 +48,7 @@
   /* Voice: read replies aloud (off until switched on) and speak a question (asks permission first). Needs voice.js. */
   var voiceOn = false;
   (function () {
-    function withVoice(cb) { if (window.Voice) return cb(); script(BASE + "voice.js?v=1").then(cb, function () {}); }
+    function withVoice(cb) { if (window.Voice) return cb(); script(BASE + "voice.js?v=2").then(cb, function () {}); }
     var css = document.createElement("style"); css.textContent = ".lc-vbtn{border:0;background:rgba(255,255,255,.2);color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;display:grid;place-items:center;margin-left:auto}.lc-vbtn.on{background:#fff;color:#0a6c9e}.lc-vbtn+.lc-x{margin-left:6px}.lc-mic{border:0;background:#e8f4f9;color:#074e75;width:42px;border-radius:12px;cursor:pointer;display:grid;place-items:center}.lc-mic.on{background:#ffe4e8;color:#c0182f}";
     document.head.appendChild(css);
     var SPK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';

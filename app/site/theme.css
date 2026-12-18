@@ -18,3 +18,32 @@ h1, h2, h3 { letter-spacing: -0.02em; }
 .lc-foot .num { display: inline-block; background: rgba(255,255,255,.1); border-radius: 8px; padding: 2px 8px; color: #fff; font-weight: 700; }
 @media (max-width: 760px) { .lc-foot .in { grid-template-columns: 1fr; } }
 @media print { .lc-sos, .lc-foot { display: none; } }
+
+/* ---- inner pages: banner, softer canvas, livelier cards ---- */
+body:not(.lc-home) { background: linear-gradient(180deg, #eef7fa 0, #f7fafc 360px, #f7fafc 100%) fixed; }
+.lc-band { position: relative; overflow: hidden; color: #fff; background: radial-gradient(700px 260px at 90% -20%, rgba(255,255,255,.22), transparent 60%), linear-gradient(120deg, #074e75, #0a6c9e 55%, #0f9a98); }
+.lc-band .in { position: relative; max-width: 1180px; margin: 0 auto; padding: 30px 20px 34px; }
+.lc-band .kick { display: inline-flex; align-items: center; gap: 8px; font: 700 .76rem/1 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; background: rgba(255,255,255,.16); border-radius: 999px; padding: 6px 12px; margin-bottom: 10px; }
+.lc-band h1 { color: #fff !important; margin: 0 0 6px !important; font-size: clamp(1.8rem, 4.4vw, 2.7rem) !important; line-height: 1.08 !important; letter-spacing: -0.03em; }
+.lc-band p { color: rgba(255,255,255,.92) !important; margin: 0 !important; max-width: 46em; font-size: 1.08rem; }
+.lc-band svg.lc-beat { position: absolute; right: 18px; bottom: 10px; width: 260px; max-width: 40%; opacity: .5; }
+.lc-band svg.lc-beat path { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 300; stroke-dashoffset: 300; animation: lcdraw 3.2s linear infinite; }
+@keyframes lcdraw { to { stroke-dashoffset: -300; } }
+.panel, .card, .banner, .safe { border-radius: 16px !important; }
+.panel, .card { box-shadow: 0 8px 28px rgba(10,60,100,.08); border-color: var(--grid) !important; transition: box-shadow .2s, transform .2s; }
+.card:hover { box-shadow: 0 14px 36px rgba(10,60,100,.13); }
+.ans { border-radius: 16px !important; box-shadow: 0 6px 18px rgba(10,60,100,.07); transition: transform .2s, box-shadow .2s; }
+.ans:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(10,60,100,.14); }
+button.go, .go { background: linear-gradient(135deg, var(--brand), var(--brand-2)) !important; color: #fff !important; border: 0 !important; }
+th { background: #eaf4f8 !important; color: var(--brand-d) !important; }
+tbody tr:hover td { background: #f3fafb; }
+.chip { transition: transform .15s, background .15s, border-color .15s; } .chip:hover { transform: translateY(-2px); border-color: var(--brand-2); background: var(--tint); }
+.lc-rv { opacity: 0; transform: translateY(18px); transition: opacity .6s, transform .6s; } .lc-rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .lc-rv { opacity: 1; transform: none; transition: none; } .lc-band svg.lc-beat path { animation: none; stroke-dashoffset: 0; } }
+@media print { .lc-band svg.lc-beat { display: none; } .lc-band { background: none; color: #000; } .lc-band h1, .lc-band p { color: #000 !important; } }
+.nav { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; padding: 12px 0; font-size: .95rem; }
+.nav .logo { font-weight: 800; font-size: 1.1rem; color: var(--ink); text-decoration: none; margin-right: auto; display: flex; align-items: center; gap: 9px; }
+.nav .logo .mark { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; color: #fff; font-weight: 800; }
+.nav a { text-decoration: none; }
+.nav button.cta { font: inherit; font-weight: 700; color: #fff; border: 0; background: linear-gradient(135deg, var(--brand), #3a6fe0); border-radius: 12px; padding: 9px 16px; cursor: pointer; }
+.top .wrap { max-width: 1180px; padding-top: 0; padding-bottom: 0; }

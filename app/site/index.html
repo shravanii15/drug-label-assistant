@@ -153,7 +153,7 @@ section { padding: 52px 0 6px; }
 @media (max-width: 560px) { .badge { display: none; } .services { grid-template-columns: 1fr; } .vstage { height: 420px; } .search .go .t { display: none; } .four { grid-template-columns: 1fr; } .phone { transform: scale(.92); } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } .sc .pop { opacity: 1; transform: none; } .sc.on .typed { width: 6.2ch; } }
 </style>
-<link rel="stylesheet" href="theme.css?v=1">
+<link rel="stylesheet" href="theme.css?v=3">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -267,7 +267,7 @@ section { padding: 52px 0 6px; }
 <script src="icons.js?v=15"></script>
 <script src="art.js?v=14"></script>
 <script src="search.js?v=14"></script>
-<script src="voice.js?v=1"></script>
+<script src="voice.js?v=2"></script>
 <script>
 (function () {
   "use strict";
@@ -380,6 +380,7 @@ section { padding: 52px 0 6px; }
   $("vprev").addEventListener("click", function () { show(vi - 1); }); $("vnext").addEventListener("click", function () { show(vi + 1); });
   $("vvoice").addEventListener("change", function () { if (!$("vvoice").checked && window.Voice) Voice.stop(); else if (playing) show(vi); });
   if (!(window.Voice && Voice.canSpeak)) $("vvoice").parentNode.style.display = "none";
+  else { var vl = $("vvoice").parentNode; var setVN = function () { var n = Voice.voiceName(); vl.title = n ? "Voice: " + n : ""; if (n) vl.lastChild.nodeValue = " Voice-over (" + n.split(" - ")[0] + ")"; }; setVN(); speechSynthesis.addEventListener("voiceschanged", setVN); }
   $("vcap").textContent = SCENES[0][0]; scs[0].classList.add("on");
 
   /* problem tiles */
@@ -425,7 +426,7 @@ section { padding: 52px 0 6px; }
   }
 })();
 </script>
-<script src="shell.js?v=1"></script>
-<script src="chat.js?v=2" defer></script>
+<script src="shell.js?v=3"></script>
+<script src="chat.js?v=3" defer></script>
 </body>
 </html>
