@@ -45,6 +45,14 @@ button.pick:hover { background: #e8f1fc; }
 .chosen strong { text-transform: capitalize; font-size: 1.15rem; }
 button.linklike { font: inherit; font-size: .9rem; color: var(--bar-ink); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
 .hidden { display: none; }
+.qa { border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin: 0 0 10px; }
+.qa h3 { margin: 0 0 6px; font-size: 1rem; }
+.qa .ans { margin: 0 0 8px; font-size: 1.02rem; }
+.qa .note { color: var(--ink-2); font-size: .9rem; margin: 0 0 8px; }
+.qa details { border: 0; padding: 0; margin: 0; }
+.qa summary { font-weight: 500; font-size: .9rem; color: var(--bar-ink); }
+.qa details .quote { font-size: .92rem; margin: 8px 0; padding-left: 10px; border-left: 3px solid var(--grid); }
+.cardnote { color: var(--ink-2); font-size: .85rem; margin: 0 0 14px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
 .chip { font: inherit; font-size: .88rem; color: var(--ink); background: var(--soft); border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
 .chip:hover { border-color: var(--bar); }
@@ -72,7 +80,7 @@ footer a { color: inherit; }
 </head>
 <body>
 <div class="wrap">
-  <nav class="nav" aria-label="Pages"><a href="index.html" aria-current="page">Ask</a> <a href="coverage.html">Coverage</a></nav>
+  <nav class="nav" aria-label="Pages"><a href="index.html" aria-current="page">Ask</a> <a href="results.html">Results</a> <a href="coverage.html">Coverage</a></nav>
   <h1>Find a drug, then ask what its FDA label says</h1>
   <p class="sub">Type what you know: a health condition, a brand name or a drug name. Pick the drug, then ask a question. You get the exact passages from its official label. Nothing is written by an AI, so nothing is made up.</p>
   <div class="banner"><strong>Not medical advice.</strong> This is a portfolio project. Do not use it to make decisions about medication or health. Ask a pharmacist or doctor.</div>
@@ -92,9 +100,10 @@ footer a { color: inherit; }
   <section id="step2" class="hidden" aria-labelledby="s2">
     <p class="step" id="s2">2. Ask about your drug</p>
     <div class="chosen"><strong id="chosen"></strong><button type="button" class="linklike" id="change">Change drug</button></div>
+    <div id="cards" aria-live="polite"></div>
     <form id="form" autocomplete="off">
       <div>
-        <label for="q">Your question</label>
+        <label for="q">Or ask your own question</label>
         <div class="row">
           <input id="q" type="search" placeholder="For example: What is the usual starting dose?" required>
           <button class="go" type="submit">Search label</button>
@@ -124,7 +133,7 @@ footer a { color: inherit; }
     dosage_and_administration_tables: "Dosage table", drug_interactions_tables: "Drug interactions table"
   };
   var ORDER = ["indications_and_usage", "dosage_and_administration", "contraindications", "drug_interactions"];
-  var index, current = null, cache = {}, chosenEntry = null;
+  var index, current = null, cache = {}, chosenEntry = null, cardIndex = null;
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
   function base(s) { return s.replace(/_tables$/, ""); }
@@ -229,11 +238,39 @@ footer a { color: inherit; }
     }
   }
 
+  // The four ready-made answers for a drug, if its card exists. Every answer shows its label quote.
+  function renderCards(entry) {
+    var box = $("cards"); box.textContent = "";
+    if (!cardIndex || cardIndex.drugs.indexOf(entry.drug) < 0) return;
+    fetch("data/cards/" + encodeURIComponent(entry.file) + ".json").then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+      .then(function (card) {
+        if (!chosenEntry || chosenEntry.drug !== entry.drug) return;
+        box.textContent = "";
+        box.appendChild(el("h2", "", "Quick answers about " + entry.drug));
+        box.appendChild(el("p", "cardnote", "Written by an AI model using only this drug\u2019s FDA label text, with each answer tied to a label quote. A check confirms the answer cites the label and that every number in it appears in the quote. It can still be wrong or incomplete. Not medical advice."));
+        card.answers.forEach(function (a) {
+          var qa = el("div", "qa"); qa.appendChild(el("h3", "", a.title));
+          if (a.state === "answer") qa.appendChild(el("p", "ans", a.text));
+          else if (a.state === "unchecked") qa.appendChild(el("p", "note", "The model wrote an answer, but a number in it did not appear in the label text, so it is not shown. Read the label quote below or the full label."));
+          else qa.appendChild(el("p", "note", "The label text I searched does not clearly say. That does not mean the label is silent. Check the full official label."));
+          if (a.sources.length) {
+            var det = el("details"); det.appendChild(el("summary", "", "Label text this came from (" + a.sources.length + ")"));
+            a.sources.forEach(function (src) {
+              det.appendChild(el("p", "quote", "[" + src.n + "] " + src.section + ": " + (src.quote.length > 900 ? src.quote.slice(0, 900) + "\u2026" : src.quote)));
+            });
+            qa.appendChild(det);
+          }
+          box.appendChild(qa);
+        });
+      }).catch(function () { box.textContent = ""; });
+  }
+
   function choose(entry, focus) {
     $("chosen").textContent = entry.drug;
     $("step2").classList.remove("hidden");
     $("out").textContent = ""; $("browse").textContent = "";
     chosenEntry = entry;
+    renderCards(entry);
     if (focus) $("q").focus();
     $("step2").scrollIntoView({ block: "start" });
   }
@@ -296,7 +333,9 @@ footer a { color: inherit; }
     }
   }
 
-  fetch("data/drugs.json").then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+  fetch("data/cards_index.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+    .then(function (c) { cardIndex = c; return fetch("data/drugs.json"); })
+    .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
     .then(function (d) { index = d; init(); })
     .catch(function () {
       $("out").appendChild(el("p", "status none", location.protocol === "file:"

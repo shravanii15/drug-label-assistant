@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Results: how often are the answers checked and supported?</title>
+<meta name="description" content="Counts from the drug-label answers: how many passed the automatic checks, how many were not stated, and what has not been measured yet.">
+<style>
+:root { color-scheme: light; --ink: #191919; --ink-2: #5c5c5c; --grid: #e7e7e7; --border: rgba(11,11,11,0.12); --bar: #257de0; --bar-ink: #0f5bb0; --soft: #f5f7fa; --warn: #fbb315; --focus: #1757ac; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 56px; }
+.nav { display: flex; gap: 16px; margin: 0 0 16px; font-size: .95rem; }
+.nav a { color: var(--ink-2); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+.nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--bar); font-weight: 600; }
+a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+h1 { font-size: 1.7rem; line-height: 1.2; margin: 0 0 6px; }
+h2 { font-size: 1.1rem; margin: 28px 0 8px; }
+.sub { color: var(--ink-2); margin: 0 0 16px; }
+.banner { border: 1px solid var(--border); border-left: 4px solid var(--warn); border-radius: 8px; padding: 10px 14px; margin: 0 0 20px; font-size: .95rem; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 0 0 8px; }
+.tile { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+.tile b { display: block; font-size: 1.6rem; line-height: 1.2; }
+.tile span { color: var(--ink-2); font-size: .88rem; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--grid); }
+th { color: var(--ink-2); font-weight: 600; font-size: .85rem; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.bar { display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: var(--grid); margin: 6px 0 2px; }
+.bar i { display: block; height: 100%; }
+.legend { color: var(--ink-2); font-size: .85rem; margin: 0 0 8px; }
+ul.limits { color: var(--ink-2); font-size: .95rem; padding-left: 20px; }
+ul.limits li { margin: 0 0 6px; }
+.none { background: var(--soft); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; }
+footer { color: var(--ink-2); font-size: .85rem; margin-top: 28px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav" aria-label="Pages"><a href="index.html">Ask</a> <a href="results.html" aria-current="page">Results</a> <a href="coverage.html">Coverage</a></nav>
+  <h1>Results: how the answers held up</h1>
+  <p class="sub">Every number below is counted from the saved answers file. Nothing is typed in by hand.</p>
+  <div class="banner"><strong>Not medical advice.</strong> These numbers say whether an answer passed automatic checks. They do not say an answer is medically correct.</div>
+  <div id="body"><p class="none">Loading...</p></div>
+  <footer id="foot"></footer>
+</div>
+<script>
+(function () {
+  "use strict";
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  function pct(a, b) { return b ? (100 * a / b).toFixed(1) + "%" : "n/a"; }
+  var body = document.getElementById("body");
+
+  fetch("data/results.json").then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(function (d) {
+    body.textContent = "";
+    var s = d.states, total = d.total_answers;
+    body.appendChild(el("h2", "", "What happened to the " + total + " questions"));
+    var tiles = el("div", "tiles");
+    [[s.answer, "shown as an answer", "passed both checks"],
+     [s.unchecked, "held back", "a number was not in the label quote"],
+     [s.not_stated, "\u201cnot stated\u201d", "no supported answer, so it refused"]].forEach(function (t) {
+      var tile = el("div", "tile"); tile.appendChild(el("b", "", t[0] + " (" + pct(t[0], total) + ")"));
+      tile.appendChild(document.createTextNode(t[1])); tile.appendChild(el("br")); tile.appendChild(el("span", "", t[2]));
+      tiles.appendChild(tile);
+    });
+    body.appendChild(tiles);
+    var bar = el("div", "bar"); bar.setAttribute("role", "img");
+    bar.setAttribute("aria-label", s.answer + " shown, " + s.unchecked + " held back, " + s.not_stated + " not stated");
+    [[s.answer, "#257de0"], [s.unchecked, "#fbb315"], [s.not_stated, "#b5b5b5"]].forEach(function (p) {
+      var seg = el("i"); seg.style.width = (100 * p[0] / total) + "%"; seg.style.background = p[1]; bar.appendChild(seg);
+    });
+    body.appendChild(bar);
+    body.appendChild(el("p", "legend", "Blue: shown as an answer. Amber: held back. Grey: not stated."));
+
+    body.appendChild(el("h2", "", "By question"));
+    var table = el("table"), head = el("tr");
+    ["Question", "Asked", "Shown", "Held back", "Not stated"].forEach(function (h, i) { var th = el("th", i ? "n" : "", h); head.appendChild(th); });
+    var thead = el("thead"); thead.appendChild(head); table.appendChild(thead);
+    var tb = el("tbody");
+    Object.keys(d.per_question).forEach(function (k) {
+      var q = d.per_question[k], tr = el("tr");
+      [q.title, q.total, q.answer + " (" + pct(q.answer, q.total) + ")", q.unchecked, q.not_stated].forEach(function (v, i) { tr.appendChild(el("td", i ? "n" : "", String(v))); });
+      tb.appendChild(tr);
+    });
+    table.appendChild(tb); body.appendChild(table);
+
+    body.appendChild(el("h2", "", "How these answers were made"));
+    body.appendChild(el("p", "", d.drugs + " drugs, four questions each. Model: " + d.models.join(", ") +
+      ". Where it ran: " + d.runtimes.join(", ") + ". Written on " + d.generated_on.join(", ") + ". Median time per answer: " +
+      (d.median_seconds === null ? "n/a" : d.median_seconds + " seconds") + "."));
+
+    body.appendChild(el("h2", "", "What this does not tell you"));
+    var ul = el("ul", "limits");
+    [
+      "Only two automatic checks were run: the answer must cite a label passage, and every number in it must appear in that passage. A wrong answer with no numbers, or a wrong claim that cites a real passage, passes.",
+      "No person has read these answers to judge whether they are correct. That hand-checked sample is planned, not done, so there is no accuracy figure yet.",
+      "\u201cHeld back\u201d is the check working, not an error rate: it shows how often the model wrote a number that was not in its own source.",
+      "Only drugs a person reviewed (200) have answers. The other drugs (rule-checked only) do not, yet.",
+      "One model, one set of four questions, one date. The label passages are the first three the search returned for each question, and the search settings were not tuned.",
+      "Planned and not built: detectors compared against baselines, a second-model judge, injected-error tests, confidence intervals."
+    ].forEach(function (t) { ul.appendChild(el("li", "", t)); });
+    body.appendChild(ul);
+  }).catch(function () {
+    body.textContent = "";
+    body.appendChild(el("p", "none", location.protocol === "file:"
+      ? "This page must be opened through a web address, not by double-clicking the file."
+      : "No results yet. They appear here once the answers have been written and exported."));
+  });
+})();
+</script>
+</body>
+</html>

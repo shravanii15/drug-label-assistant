@@ -13,9 +13,11 @@ A drug-label assistant that answers from FDA labels, cites its source, and refus
 Two static pages exist, with no framework and no server-side code.
 
 - **Ask** (`index.html`): two steps. First, find a drug by typing a condition ("high blood pressure"), a brand name ("Lipitor") or a drug name; this is a keyword lookup in the start of each label's indications text, plus brand names from openFDA and a short hand-written list of everyday phrases mapped to label words. Second, type a question about that drug (590 drugs in all) and see the best-matching passages from that drug's FDA label, with matched words highlighted and a link to the full official label on DailyMed. It is a keyword search over the label text. No AI model writes the answer, so nothing can be made up, but it also does not understand meaning: it can miss a passage that uses different words and can show a loose match. It searches four label sections only (indications, dosage, contraindications, drug interactions). Its search code has unit tests, but how often it finds the right drug or the right passage has not been measured yet. The brand list leaves out combination products and misses some brands, so searching by generic name always works.
+- **Quick answers** (on the Ask page, for drugs a person reviewed): four ready-made answers per drug (what it is used for, usual dose, who should not take it, what not to mix it with). A local 3B model writes each one from the retrieved label passages and must cite them; the page shows the label quote under every answer. An answer is shown only if it cites a passage and every number in it appears in that passage, otherwise the page says it is not stated or could not be checked. The answers are written ahead of time (`rag/make_cards.py`, run on a free Google Colab GPU via `notebooks/answers_on_colab.ipynb`) and saved as files, so visitors need no model. Each saved answer records which model and machine wrote it.
+- **Results** (`results.html`): counts computed from the saved answers (shown, held back, not stated) and a list of what is not measured yet. It says plainly that no person has judged these answers, so there is no accuracy figure.
 - **Coverage** (`coverage.html`): which label sections exist for each drug, built from the dbt tables.
 
-The assistant that writes a cited answer or refuses is built as tested code (`rag/`) but has not been run with the real model yet, and it is not on the page.
+The answer code (`rag/answer.py`, `rag/make_cards.py`) is tested with a stand-in model. Whether the real answers are on the page depends on whether `data/cards/answers.jsonl` has been produced and exported (`python -m app.export_cards`); the Results page shows the real counts once it has.
 
 Not measured yet: load time over a real network, and how the Ask page looks on every device. A public hosted URL is not set up yet.
 
@@ -61,7 +63,7 @@ Build and test the models with dbt (run from the `dbt` folder):
 ..\.venv\Scripts\dbt test --profiles-dir .
 ```
 
-Current test counts: 91 pytest tests (all pass; the 23 browser-search tests run inside one of them) and 52 dbt tests (48 pass, 4 warnings, 0 fail). The warnings are real: 6 of 2,915 labels have a blank section (1 contraindications, 1 dosage, 3 drug interactions, 1 indications) even though openFDA reported the field as present.
+Current test counts: 103 pytest tests (all pass; the 23 browser-search tests run inside one of them) and 52 dbt tests (48 pass, 4 warnings, 0 fail). The warnings are real: 6 of 2,915 labels have a blank section (1 contraindications, 1 dosage, 3 drug interactions, 1 indications) even though openFDA reported the field as present.
 
 A single reproduce command and a Makefile are not built yet.
 

@@ -1,0 +1,95 @@
+"""Turn the saved answers (data/cards/answers.jsonl) into page data.
+
+Writes, under app/site/data:
+  cards/<drug>.json   the four answers for one drug, each with its label quote
+  cards_index.json    which drugs have a card
+  results.json        counts for the Results page, computed from the answers file
+
+An answer is SHOWN as an answer only when it is "answered" and every number in it also
+appears in the label text it cites. Anything else is shown as "not stated" or "could not
+be checked", never as an answer. Every count comes from the file; nothing is typed in.
+
+Run from the project root:  python -m app.export_cards
+"""
+from __future__ import annotations
+
+import collections
+import json
+from pathlib import Path
+
+from app.export_passages import slug
+from rag.make_cards import QUESTIONS
+
+ROOT = Path(__file__).resolve().parents[1]
+ANSWERS = ROOT / "data" / "cards" / "answers.jsonl"
+OUT_DIR = ROOT / "app" / "site" / "data"
+
+TITLES = {"use": "What it is used for", "dose": "Usual dose and how it is taken",
+          "avoid": "Who should not take it", "interactions": "What not to take with it"}
+
+
+def read_answers(path: Path = ANSWERS) -> list[dict]:
+    if not path.exists():
+        return []
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def view(record: dict) -> dict:
+    """What the page needs for one answer, with an explicit display state."""
+    answered = record["status"] == "answered"
+    if answered and record.get("numbers_ok") is True:
+        state = "answer"
+    elif answered:
+        state = "unchecked"          # a number in the answer is not in the cited text
+    else:
+        state = "not_stated"
+    return {"qid": record["qid"], "title": TITLES[record["qid"]], "question": record["question"], "state": state,
+            "reason": record["reason"], "text": record["text"] if state == "answer" else "",
+            "sources": record["sources"] if state != "not_stated" else []}
+
+
+def summarize(records: list[dict]) -> dict:
+    total = len(records)
+    by_state = collections.Counter(view(r)["state"] for r in records)
+    per_q = {}
+    for qid in QUESTIONS:
+        rs = [r for r in records if r["qid"] == qid]
+        c = collections.Counter(view(r)["state"] for r in rs)
+        per_q[qid] = {"title": TITLES[qid], "total": len(rs), "answer": c["answer"],
+                      "unchecked": c["unchecked"], "not_stated": c["not_stated"]}
+    seconds = [r["seconds"] for r in records if r.get("seconds") is not None]
+    return {
+        "total_answers": total, "drugs": len({r["drug"] for r in records}),
+        "states": {k: by_state[k] for k in ("answer", "unchecked", "not_stated")},
+        "reasons": dict(collections.Counter(r["reason"] for r in records)),
+        "per_question": per_q,
+        "models": sorted({r["model"] for r in records}), "runtimes": sorted({r.get("runtime", "unknown") for r in records}),
+        "generated_on": sorted({r["generated_on"] for r in records}),
+        "median_seconds": sorted(seconds)[len(seconds) // 2] if seconds else None,
+    }
+
+
+def export(records: list[dict], out_dir: Path = OUT_DIR) -> dict:
+    cards = out_dir / "cards"
+    cards.mkdir(parents=True, exist_ok=True)
+    for stale in cards.glob("*.json"):
+        stale.unlink()
+    dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))
+    by_drug: dict[str, list[dict]] = {}
+    for r in records:
+        by_drug.setdefault(r["drug"], []).append(r)
+    order = list(QUESTIONS)
+    for drug, rs in by_drug.items():
+        rs.sort(key=lambda r: order.index(r["qid"]))
+        (cards / f"{slug(drug)}.json").write_text(dump({"drug": drug, "answers": [view(r) for r in rs]}), encoding="utf-8")
+    (out_dir / "cards_index.json").write_text(dump({"drugs": sorted(by_drug)}), encoding="utf-8")
+    summary = summarize(records)
+    (out_dir / "results.json").write_text(dump(summary), encoding="utf-8")
+    return summary
+
+
+if __name__ == "__main__":
+    recs = read_answers()
+    if not recs:
+        raise SystemExit(f"no answers yet at {ANSWERS}")
+    print(export(recs))
