@@ -139,3 +139,25 @@ test("typing diabetes finds diabetes mellitus drugs, not diabetes insipidus", ()
   ];
   assert.deepStrictEqual(names(S.findDrugs("diabetes", list)), ["metformin"]);
 });
+
+// ---- product-form words and typos ----
+test("form words added to a name do not block the match", () => {
+  assert.deepStrictEqual(names(S.findDrugs("metformin tablets 500 mg", D)), ["metformin"]);
+  assert.deepStrictEqual(names(S.findDrugs("lipitor 10 mg", D)), ["atorvastatin"]);
+});
+
+test("a small typo gets a did-you-mean, an exact name does not", () => {
+  assert.deepStrictEqual(S.suggest("metformn", D).map((x) => x.drug.drug), ["metformin"]);
+  assert.deepStrictEqual(S.suggest("lipitr", D).map((x) => x.drug.drug), ["atorvastatin"]);
+  assert.deepStrictEqual(S.suggest("metformin", D), []);
+});
+
+test("far-off or very short words get no suggestion", () => {
+  assert.deepStrictEqual(S.suggest("xylophone", D), []);
+  assert.deepStrictEqual(S.suggest("met", D), []);
+  assert.deepStrictEqual(S.suggest("high blood", D), []);
+});
+
+test("a form word alone finds nothing", () => {
+  assert.deepStrictEqual(S.findDrugs("gel", D), []);
+});

@@ -41,6 +41,11 @@ h2 { font-size: 1.15rem; margin: 22px 0 10px; }
 .pick { font: inherit; font-weight: 700; font-size: .92rem; color: var(--brand); background: #fff; border: 2px solid var(--brand); border-radius: 12px; padding: 0 14px; min-height: 42px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; }
 .pick:hover { background: var(--tint); }
 .hidden { display: none; }
+.az { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.az button { font: inherit; font-size: .88rem; color: var(--ink); background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 5px 10px; cursor: pointer; text-transform: capitalize; }
+.az button:hover { border-color: var(--brand-2); background: var(--tint); }
+.az .letter { flex: 0 0 100%; font-weight: 700; color: var(--brand); margin-top: 6px; font-size: .95rem; }
+.sugg { margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .drughead { display: flex; align-items: center; gap: 12px; margin: 6px 0 14px; flex-wrap: wrap; }
 .drughead .ico { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--brand); color: #fff; }
 .drughead h2 { margin: 0; font-size: 1.7rem; text-transform: capitalize; letter-spacing: -0.01em; }
@@ -95,6 +100,7 @@ footer { color: var(--ink-2); font-size: .82rem; margin-top: 26px; }
     </form>
     <div class="chips" id="findchips" aria-label="Examples to try"></div>
     <div id="matches" aria-live="polite"></div>
+    <details class="fold" id="browsebox"><summary>Browse all medicines, A to Z</summary><div class="az" id="az"></div></details>
   </section>
 
   <section id="step2" class="hidden" aria-labelledby="chosen">
@@ -278,7 +284,17 @@ footer { color: var(--ink-2); font-size: .82rem; margin-top: 26px; }
     var box = $("matches"); box.textContent = "";
     var res = LabelSearch.findDrugs(query, index.drugs, 8);
     if (!res.length) {
-      box.appendChild(el("p", "status none", "Nothing found for \u201c" + query + "\u201d. Try the medicine\u2019s generic name, or the medical word for the problem (for example \u201chypertension\u201d)."));
+      var none = el("div", "status none");
+      none.appendChild(el("b", "", "Nothing found for \u201c" + query + "\u201d."));
+      var sg = LabelSearch.suggest(query, index.drugs, 3);
+      if (sg.length) {
+        var row = el("div", "sugg"); row.appendChild(document.createTextNode("Did you mean:"));
+        sg.forEach(function (x) { var b = el("button", "chip", x.via); b.type = "button"; b.addEventListener("click", function () { $("find").value = x.via; showMatches(x.via); }); row.appendChild(b); });
+        none.appendChild(row);
+      }
+      none.appendChild(el("p", "", "This site covers " + index.drugs.length + " prescription medicines. Creams and gels, over-the-counter products and some brand names are not included. Try the generic name, or the medical word for the problem (for example \u201chypertension\u201d), or browse the full list below."));
+      box.appendChild(none);
+      $("browsebox").open = true; fillAZ();
       return;
     }
     box.appendChild(el("p", "status", res.length + (res.length > 1 ? " medicines" : " medicine") + " found. Tap one."));
@@ -296,8 +312,20 @@ footer { color: var(--ink-2); font-size: .82rem; margin-top: 26px; }
     });
   }
 
+  var azDone = false;
+  function fillAZ() {
+    if (azDone) return; azDone = true;
+    var box = $("az"), cur = "";
+    index.drugs.slice().sort(function (a, b) { return a.drug < b.drug ? -1 : 1; }).forEach(function (d) {
+      var L = d.drug.charAt(0).toUpperCase();
+      if (L !== cur) { cur = L; box.appendChild(el("div", "letter", L)); }
+      var b = el("button", "", d.drug); b.type = "button"; b.addEventListener("click", function () { choose(d); }); box.appendChild(b);
+    });
+  }
+
   function init() {
     Icons.fill();
+    $("browsebox").addEventListener("toggle", function () { if ($("browsebox").open) fillAZ(); });
     FIND_EXAMPLES.forEach(function (t) {
       var b = el("button", "chip", t); b.type = "button"; b.addEventListener("click", function () { $("find").value = t; showMatches(t); }); $("findchips").appendChild(b);
     });

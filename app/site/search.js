@@ -142,7 +142,44 @@
   ];
   var FIND_STOP = new Set(("medicine medication medications drug drugs pill pills tablet tablets help helps something need needs " +
     "feel feeling want looking find condition conditions symptom symptoms treatment treat treats treating taking prescription " +
-    "thing things best good name").split(" "));
+    "thing things best good name gel cream ointment lotion tablet tablets capsule capsules syrup injection spray patch inhaler").split(" "));
+
+  // Product-form words people add to a name ("metformin tablets", "warfarin 5 mg"); they never help find the drug.
+  var FORMS = new Set(("gel cream ointment lotion tablet tablets tab capsule capsules caps syrup suspension injection injectable " +
+    "solution drops drop spray patch inhaler powder liquid oral topical mg mcg ml er xr sr dr").split(" "));
+  function stripForms(q) {
+    var words = String(q).toLowerCase().split(/[^a-z0-9]+/).filter(function (w) { return w && !FORMS.has(w) && !/^\d+$/.test(w); });
+    return words.join(" ");
+  }
+  function distance(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    var prev = [], cur, i, j;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      cur = [i];
+      for (j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+  /* "Did you mean": names or brands a letter or two away from what was typed. */
+  function suggest(query, drugs, limit) {
+    limit = limit || 3;
+    var q = normName(stripForms(query));
+    if (q.length < 4 || q.indexOf(" ") >= 0) return [];
+    var max = q.length <= 5 ? 1 : 2, found = [];
+    drugs.forEach(function (d) {
+      var best = null;
+      [[d.drug, "name"]].concat((d.brands || []).map(function (b) { return [b, "brand"]; })).forEach(function (nb) {
+        var n = normName(nb[0]);
+        var dd = distance(q, n.split(" ")[0], max);
+        if (dd <= max && dd > 0 && (!best || dd < best.d)) best = { d: dd, via: nb[0], kind: nb[1] };
+      });
+      if (best) found.push({ drug: d, d: best.d, via: best.via, kind: best.kind });
+    });
+    found.sort(function (a, b) { return a.d - b.d || (a.drug.drug < b.drug.drug ? -1 : 1); });
+    return found.slice(0, limit);
+  }
 
   function normName(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim(); }
 
@@ -170,7 +207,7 @@
 
   function findDrugs(query, drugs, limit) {
     limit = limit || 8;
-    var q = normName(query);
+    var q = normName(stripForms(query)) || normName(query);
     if (q.length < 2) return [];
     var results = [], named = {};
     drugs.forEach(function (d) {
@@ -233,6 +270,6 @@
   }
 
   var api = { search: search, root: root6, tokens: tokens, queryTerms: queryTerms, hintedSections: hintedSections, stem: stem,
-              findDrugs: findDrugs, queryGroups: queryGroups, snippet: snippet };
+              findDrugs: findDrugs, queryGroups: queryGroups, snippet: snippet, suggest: suggest, stripForms: stripForms };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.LabelSearch = api;
 })(typeof self !== "undefined" ? self : this);
