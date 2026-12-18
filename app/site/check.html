@@ -69,7 +69,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
 .hidden { display: none; }
 footer { color: var(--ink-2); font-size: .82rem; padding: 10px 0 36px; }
 @media print { .top, .search, .try, .actions, .mine button, .safe + .panel:first-of-type { display: none !important; } body { background: #fff; } .panel, .pair, .med { break-inside: avoid; } }
-.webp { overflow: hidden; } .web { width: 100%; max-height: 440px; display: block; }
+.webp { overflow: hidden; } .webp.example { opacity: .9; } .webp.example .edge { pointer-events: none; } .web { width: 100%; max-height: 440px; display: block; }
 .web .nb { fill: #fff; stroke: #0a6c9e; stroke-width: 3; filter: drop-shadow(0 8px 10px rgba(10,60,100,.22)); } .web .pl { fill: #cfe8f2; stroke: #0a6c9e; stroke-width: 2; } .web .pm { stroke: #0a6c9e; stroke-width: 2; }
 .web .lab { font: 700 15px "Segoe UI", sans-serif; fill: #0f2a3a; text-transform: capitalize; paint-order: stroke; stroke: #fff; stroke-width: 5px; }
 .web .node { animation: bob 5s ease-in-out infinite; } .web .node:nth-of-type(2n) { animation-delay: -2s; } @keyframes bob { 50% { transform: translateY(-5px); } }
@@ -80,7 +80,7 @@ footer { color: var(--ink-2); font-size: .82rem; padding: 10px 0 36px; }
 .pair.flash { animation: flashp 1.6s ease-out; } @keyframes flashp { 0% { box-shadow: 0 0 0 0 rgba(217,138,28,.7); } 40% { box-shadow: 0 0 0 12px rgba(217,138,28,.25); } 100% { box-shadow: 0 0 0 0 rgba(217,138,28,0); } }
 @media (prefers-reduced-motion: reduce) { .web .node, .web .edge.w .ln, .pair.flash { animation: none; } }
 </style>
-<link rel="stylesheet" href="theme.css?v=5">
+<link rel="stylesheet" href="theme.css?v=11">
 </head>
 <body>
 <div class="top"><div class="wrap">
@@ -212,7 +212,13 @@ footer { color: var(--ink-2); font-size: .82rem; padding: 10px 0 36px; }
   function update() {
     renderMine(); saveUrl();
     var out = $("results"); out.textContent = "";
-    if (chosen.length < 2) { if (chosen.length === 1) out.appendChild(el("div", "sum hint", "Add one more medicine to check them together.")); return; }
+    if (chosen.length < 2) {
+      out.appendChild(el("div", "sum hint", chosen.length === 1 ? "Add one more medicine to check them together." : "Add two or more medicines above. You will get a map like this one."));
+      var keep = chosen; chosen = [{ drug: "sertraline" }, { drug: "ibuprofen" }, { drug: "warfarin" }];
+      var dm = [0, 1, 2].map(function (k) { var pr = [[0, 1, false], [0, 2, true], [1, 2, true]][k]; return { i: pr[0], j: pr[1], pc: el("div"), warn: pr[2] }; });
+      var ex = web(dm); chosen = keep; ex.classList.add("example"); ex.querySelector("h2").lastChild.nodeValue = "Example: how your map will look"; out.appendChild(ex);
+      return;
+    }
     var my = ++token; out.appendChild(el("div", "sum hint", "Checking the labels..."));
     var cardP = function (d) { return cardIndex && cardIndex.drugs.indexOf(d.drug) >= 0 ? fetch("data/cards/" + encodeURIComponent(d.file) + ".json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }) : Promise.resolve(null); };
     Promise.all(chosen.map(function (d) { return Promise.all([load(d.file), cardP(d)]); })).then(function (loaded) {
