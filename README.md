@@ -1,45 +1,45 @@
-# Healthcare label assistant, with measured failure detection
-
-> **Work in progress.** Sections marked "Not built yet" have no results to report. This README only states numbers that came from a real run.
+# Label Check: a drug-label assistant with measured failure detection
 
 > **Not medical advice.** This is a portfolio project. It must not be used to make decisions about medication or health. Always ask a pharmacist or doctor.
 
-**Live site:** https://shravanii15.github.io/drug-label-assistant/ (static pages on GitHub Pages; tests run on every push)
+**One sentence:** a plain-word website over 590 FDA drug labels that shows sentences copied from the label with their source, says so when the label does not support an answer, and comes with an evaluation of when automatic answers go wrong and which cheap checks catch it.
 
-## What it is
+**Live site:** https://shravanii15.github.io/drug-label-assistant/ (static pages on GitHub Pages, tests run before every deploy). Screenshots of the pages are still to be added here.
 
-A drug-label assistant that answers from FDA labels, cites its source, and refuses when the labels do not support an answer. The main work is an evaluation: when the assistant is wrong, which cheap checks catch it, which ones miss it, and what does catching more cost?
+## What you can do on the site
 
-## Demo
+Static pages, no framework and no server. It also installs as a phone app (web app manifest and service worker, no library) and keeps visited pages and data for offline use.
 
-- **Chat helper** (button on every page): a small chat window for plain-word questions such as "I have high blood pressure" or "can I take ibuprofen with warfarin". It is not a language model. It matches the message to a medicine and a topic, then shows the site's checked answers or the label's own words, and it shows emergency numbers when the message sounds like an emergency. It cannot answer questions outside the four topics.
-- **Home page live search:** suggestions appear as you type, with plain-word groups, and a "medicine of the day" card.
+- **Home**: one search box with live suggestions, an interactive body figure, and a 40-second narrated tour.
+- **Body map**: a faceless anatomical figure with a beating heart. Tap an organ to see which kinds of medicine work around there. See inside, see the back, spin, three skin tones.
+- **Find a medicine**: search by medicine, brand, condition, or a name used outside the US (for example thyronorm, paracetamol, crocin). The page shows the plain-word group, the form of the label (tablet, injection and so on), where it works in the body, and four cards: what it is for, how much to take, who should not take it, what not to mix it with. Each card has a Listen button that reads it aloud using the device voice.
+- **My medicines**: a saved shelf (stored only in the browser), a daily schedule (morning, midday, evening, bedtime), questions to ask the pharmacist built from the label text, print and share link.
+- **Check together**: add two to eight medicines and see a web of where one label names another.
+- **Chat helper**: rule-based, not a language model. Matches a message to a medicine and topic and shows label sentences. Shows emergency numbers when a message sounds like an emergency.
+- **For reviewers** (results and coverage pages): the evaluation numbers below, counted from files by code.
 
-Static pages with no framework and no server-side code.
+## How the answers are made
 
-- **Home** (`index.html`): the front door. A search box, live stat tiles counted from the data, a few real example answers (one of them a "can't tell" case), how it works, and a plain "why you can check it" section. It reads `coverage.json`, `cards_index.json` and `results.json`, so its numbers cannot drift from the data.
-- **Find a drug** (`ask.html`): two steps. First, find a drug by typing a condition ("high blood pressure"), a brand name ("Lipitor") or a drug name; this is a keyword lookup in the start of each label's indications text, plus brand names from openFDA and a short hand-written list of everyday phrases mapped to label words. Second, read the drug's ready-made answers (below) or type your own question, which is answered by keyword search that shows the best-matching exact label passages with matched words highlighted and a link to the full official label on DailyMed. The finder and the question search use no AI model. They do not understand meaning: they can miss a drug or passage that uses different words and can show a loose match. They cover four label sections only (indications, dosage, contraindications, drug interactions). Their search code has unit tests, but how often they find the right drug or passage has not been measured. The brand list leaves out combination products and misses some brands, so searching by the generic name always works.
-- **Quick answers** (on the Ask page, for drugs a person reviewed): four ready-made answers per drug (what it is used for, usual dose, who should not take it, what not to mix it with). A local 3B model writes each one from the retrieved label passages and must cite them; the page shows the label quote under every answer. An answer is shown only if it cites a passage and every number in it appears in that passage, otherwise the page says it is not stated or could not be checked. The answers are written ahead of time (`rag/make_cards.py`, run on a free Google Colab GPU via `notebooks/answers_on_colab.ipynb`) and saved as files, so visitors need no model. Each saved answer records which model and machine wrote it.
-- **Results** (`results.html`): counts computed from the saved answers (shown, held back, not stated) and a list of what is not measured yet. It says plainly that no person has judged these answers, so there is no accuracy figure.
-- **Coverage** (`coverage.html`): which label sections exist for each drug, built from the dbt tables.
-
-The answer code (`rag/answer.py`, `rag/make_cards.py`) is tested with a stand-in model. Whether the real answers are on the page depends on whether `data/cards/answers.jsonl` has been produced and exported (`python -m app.export_cards`); the Results page shows the real counts once it has.
-
-Hosted as static pages on GitHub Pages, published by `.github/workflows/site.yml` after the tests pass. Not measured yet: load time over a real network, and how the pages look on every device.
-
-To view it locally:
-
-```
-.venv\Scripts\python -m ingest.fetch_brands   # only to refresh brand names (small count queries, about an hour)
-.venv\Scripts\python -m app.export_passages
-.venv\Scripts\python -m app.export_coverage
-cd app\site
-..\..\.venv\Scripts\python -m http.server 8000
-```
-
-Then open http://127.0.0.1:8000. Not built yet: the "Can you beat the detectors?" game and a recorded walkthrough.
+1. openFDA labels are pulled as dated raw snapshots, loaded to DuckDB and modelled with dbt (2,915 labels, 590 drugs).
+2. One **canonical label** per drug. The rule prefers a label taken by mouth (tablet or capsule), then the newest snapshot and effective date. Before this rule, 47 drugs (levothyroxine, for one) answered from a hospital injection label. After it, those 47 switched; 143 drugs still only have a non-oral label, and the page says which form it is.
+3. For each drug and each of the four questions, `app/extract.py` picks sentences from the matching label section with fixed rules. Every sentence is copied from the label after removing section-number references such as "( 2.1 )". No model writes these, so a card cannot say something the label does not.
+4. An older approach, a small model writing the answers, is kept as an optional "AI-written summary (experimental)" under each card for 177 drugs. It was only about half correct (see below), so it is no longer the main answer. AI cards whose source label changed in step 2 are hidden.
 
 ## Results
+
+### Sentences copied from the label (the answers now on the site)
+
+I drew 100 of the 2,319 extracted answers at random (seed 7, `eval/extract_sample.json`) and judged each against its label section. **The judge was Claude, not a person, and one reader judged each item.** Labels: `eval/extract_labels.json`.
+
+| Judgment | Answers | Share |
+|---|---|---|
+| Correct: on the question, faithful to the label, nothing misleading | 86 | 86% (95% interval about 78% to 92%) |
+| Partial: faithful but a table fragment, a heading cut in the middle, only one of several uses, or an unhelpful lead sentence | 14 | 14% |
+| Wrong or misleading | 0 | 0% (95% upper bound about 3.6%) |
+
+How to read this: because the text is copied, the realistic failure is a poor choice of sentences, not an invented claim. Zero misleading answers in 100 is encouraging, but it is a small sample and one judge. The honest accuracy figure is **86% fully useful**, not 99%. The 14 partial answers are mostly dose and interaction sections that the label writes as tables or per-population lists. 40 drugs have no contraindications section text, so that card says the label has none. Reaching a higher fully-useful rate needs a person to review the failures and better handling of tables.
+
+### Earlier approach: answers written by a small AI model
 
 First measured results: the 800 plain-language answers on the drug pages (200 human-verified drugs, four questions each), written by `llama3.2:3b` on Google Colab, Tesla T4 on 2026-12-18. Counts come from `data/cards/answers.jsonl` through `app/export_cards.py`.
 
@@ -59,7 +59,7 @@ What these numbers mean, and do not mean:
 - 7 answers hit the model's length limit and ended mid-sentence; the page drops the unfinished last sentence and says so. Another answer explains to the reader why it used a brand-name label, which the checks cannot catch.
 - One model, one set of four questions, one date.
 
-### First accuracy check (labeled by Claude, not by a person)
+#### First accuracy check (labeled by Claude, not by a person)
 
 I picked 100 of the written answers at random (25 per question, fixed seed, `eval/make_label_sample.py`) and judged each one against the label text it cited. **The judge was Claude, not a human**, and I read every item once with no second reader. Labels are in `eval/claude_labels.jsonl`; `python -m eval.score_labels` reproduces the numbers. Intervals are 95% bootstrap intervals.
 
@@ -84,7 +84,7 @@ What the check showed:
 
 Limits of this check: one model as the only judge, no human review, 100 answers from 200 reviewed drugs, one date. The "partly correct" line is a judgment call. A person reading the same sample (the page is `data/eval/label.html`, built by `eval/make_label_sample.py`) would replace these labels and could change the figures.
 
-### Which cheap checks catch the bad answers?
+#### Which cheap checks catch the bad answers?
 
 Using the same 100 labeled answers, I tested five checks that need no model and cost nothing to run, plus two baselines. The 100 were split by id: the even half (50) was used to choose the two thresholds, and the odd half (50, held out) was used for the numbers below. Held out: 23 answers are not fully correct and 4 are wrong. Code: `eval/detectors.py` and `eval/run_detectors.py`; output: `eval/results_detectors.json`. Intervals are 95% bootstrap intervals on recall.
 
@@ -105,7 +105,7 @@ What this does and does not show:
 - **Labels are Claude's, not a person's** (see above). If a person labels the same answers, every number here can move.
 - Not built yet: a judge model from a second family, answers with errors injected on purpose, and a cost-versus-recall plot (all of these checks are free, so there is no cost axis until a model judge exists).
 
-### The test on a fresh batch
+#### The test on a fresh batch
 
 The 74% above was optimistic, as I warned. To check, I drew 100 more answers at random (none overlap with the first 100; seed in `eval/make_fresh_sample.py`) and labeled them **before** running any check, so the labels could not be influenced by what the checks flagged. Then I ran the same checks with the same rules and the same two thresholds, with nothing re-tuned (code unchanged since commit 8669eb0). Output: `eval/results_fresh.json`.
 
@@ -132,8 +132,33 @@ Because of this, the site no longer shows the AI summary for the "what not to ta
 
 Not built yet: a judge from a second model family, and injected failures. They are planned, and weak results will be reported as they are.
 
+## How to run
+
+```
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\python -m pytest -q                 # 137 checks, including the JavaScript search tests (needs Node)
+.venv\Scripts\python -m app.export_passages       # rebuild per-drug files and extracted answers from the warehouse
+.venv\Scripts\python -m app.export_cards          # AI summaries that still match the current label
+.venv\Scripts\python -m app.export_coverage
+cd app\site
+..\..\.venv\Scripts\python -m http.server 8000   # then open http://127.0.0.1:8000
+```
+
+Rebuilding the warehouse (`ingest/` then `cd dbt && dbt run --profiles-dir .`) uses a capped one thread and 1 GB memory profile so it can run on a laptop.
+
+## Data sources
+
+- openFDA drug label API, https://open.fda.gov/apis/drug/label/ , dated snapshots 2026-12-01 and 2026-12-17. openFDA states its data is unvalidated and not for medical decisions.
+- Brand names from the same API (`ingest/brands.csv`). Official label pages link to DailyMed, https://dailymed.nlm.nih.gov/ .
+- Written by hand, not from the FDA: the 299 plain-word group names (`plain.json`), the body-map organ lists, the everyday-phrase synonyms, and the list of names used outside the US (`ALIASES` in `search.js`). A reviewer such as a clinician should check them.
+
 ## Limitations and threats to validity
 
+- The extraction rules were tuned while looking at about ten drugs, then judged on a random 100. The 86% is from that fresh draw, but the draw and the judge are both mine.
+- Names used outside the US map to a US generic through a hand-written list; a brand with different ingredients abroad could be mapped wrongly.
+- Sentences are cut from tables as plain text; layout is lost.
+- Embeddings in the warehouse for the 47 switched drugs have not been rebuilt (the website does not use them).
 - Public label data only, from one source, pulled on one date.
 - One assistant, one domain, one embedding model.
 - Small local models on a laptop CPU, so quality and speed are limited.

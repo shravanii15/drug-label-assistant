@@ -132,6 +132,12 @@
   function answerCard(d, qid, card, pass) {
     var k = KIND[qid], c = el("div", "lc-card " + k[0]); c.appendChild(el("h4", "", k[1]));
     var a = card && card.answers.filter(function (x) { return x.qid === qid && x.state === "answer"; })[0];
+    if (pass.x && pass.x[qid]) {
+      c.appendChild(el("p", "", pass.x[qid]));
+      c.appendChild(el("span", "lc-ok", "Sentences copied from the FDA label"));
+      var det0 = el("details"); det0.appendChild(el("summary", "", "Read the whole section")); pass.passages.filter(function (p) { return base(p.s) === QSEC[qid]; }).slice(0, 3).forEach(function (p) { det0.appendChild(el("div", "q", nice(p.t, 900))); }); c.appendChild(det0);
+      return c;
+    }
     if (a && qid !== "interactions") {
       String(a.text).replace(/\s*\[[\d,\s]+\]/g, "").split(/\n+/).forEach(function (p) { if (p.trim()) c.appendChild(el("p", "", p.trim())); });
       var ok = el("span", "lc-ok", "\u2713 Written by a small AI from the label, then checked by computer"); c.appendChild(ok);

@@ -251,14 +251,15 @@ footer { color: var(--ink-2); font-size: .8rem; padding: 0 0 30px; }
     var items = d ? d.passages.filter(function (p) { return base(p.s) === QSEC[qid]; }) : [];
     if (!items.length) { card.appendChild(el("p", "note", "This label has no text under this heading. Read the full label or ask a pharmacist.")); return card; }
     card.appendChild(el("p", "note", lead));
-    card.appendChild(el("p", "txt", excerpt(items[0].t, 420)));
-    if (items.length > 1 || items[0].t.length > 420) {
-      var det = el("details"); det.appendChild(el("summary", "", "Read all of it"));
+    var picked = d.x && d.x[qid];
+    card.appendChild(el("p", "txt", picked || excerpt(items[0].t, 420)));
+    if (picked || items.length > 1 || items[0].t.length > 420) {
+      var det = el("details"); det.appendChild(el("summary", "", "Read the whole section of the label"));
       items.forEach(function (p) { det.appendChild(el("p", "proofq", p.t)); });
       card.appendChild(det);
     }
-    var b = el("span", "badge"); b.appendChild(icon("file", 15)); b.appendChild(document.createTextNode("From the FDA label (reference numbers removed)")); card.appendChild(b);
-    listenBtn(card, function () { return k[2] + ". " + excerpt(items[0].t, 420); });
+    var b = el("span", "badge"); b.appendChild(icon("file", 15)); b.appendChild(document.createTextNode("Sentences copied from the FDA label")); card.appendChild(b);
+    listenBtn(card, function () { return k[2] + ". " + (picked || excerpt(items[0].t, 420)); });
     return card;
   }
 
@@ -308,11 +309,16 @@ footer { color: var(--ink-2); font-size: .8rem; padding: 0 0 30px; }
       var order = ["use", "dose", "avoid", "interactions"], anyAI = false, anyLabel = false;
       order.forEach(function (qid) {
         var a = card && card.answers.filter(function (x) { return x.qid === qid; })[0];
-        if (a && a.state === "answer" && qid !== "interactions") { box.appendChild(answerCard(a)); anyAI = true; }
-        else { box.appendChild(labelCard(qid, d, qid === "interactions" ? "AI summaries of interactions were often wrong in my check, so here is the label itself:" : a ? "No checked AI answer here. This is what the label says:" : "This is what the label says:")); anyLabel = true; }
+        var lc = labelCard(qid, d, qid === "interactions" ? "The most relevant sentences from the label:" : "The most relevant sentences from the label:"); anyLabel = true;
+        if (a && a.state === "answer" && qid !== "interactions") {
+          var ai = el("details", "aibox"); ai.appendChild(el("summary", "", "AI-written summary (experimental)"));
+          paragraphs(a.text).forEach(function (p) { ai.appendChild(el("p", "txt", p)); });
+          ai.appendChild(el("p", "note", "A small AI model wrote this from the label and a computer checked it. In my review only about half of such summaries were fully correct, so rely on the label sentences above."));
+          lc.insertBefore(ai, lc.querySelector(".badge")); anyAI = true;
+        }
+        box.appendChild(lc);
       });
-      var msg = anyAI ? "Cards with a green check were written by a small AI model from this label only, then checked by computer. It can still be wrong or leave things out. Cards marked \u201cword for word\u201d are the label itself. Not medical advice."
-                      : "These cards are the label text itself, not AI. Not medical advice.";
+      var msg = "Each card shows sentences copied from the official label, picked by a fixed rule (no AI writes them), so they cannot say something the label does not. The rule can still pick a less useful sentence or leave something out, so open the full section for anything that matters. Not medical advice.";
       var note = el("p", "cardnote", msg); note.style.gridColumn = "1 / -1"; box.appendChild(note);
     });
   }
@@ -501,6 +507,6 @@ footer { color: var(--ink-2); font-size: .8rem; padding: 0 0 30px; }
 })();
 </script>
 <script src="shell.js?v=9"></script>
-<script src="chat.js?v=5" defer></script>
+<script src="chat.js?v=6" defer></script>
 </body>
 </html>

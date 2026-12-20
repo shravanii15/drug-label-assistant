@@ -13,6 +13,8 @@ import json
 import re
 from pathlib import Path
 
+from app.extract import answers_for
+
 import duckdb
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -61,6 +63,13 @@ def form_word(route: str | None) -> str:
     return "not stated"
 
 
+def _sections(rows) -> dict[str, str]:
+    out: dict[str, str] = {}
+    for sec, t in rows:
+        out[sec] = (out.get(sec, "") + " " + t).strip()
+    return out
+
+
 def slug(drug: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", drug.lower()).strip("-")
 
@@ -85,6 +94,7 @@ def export(con: duckdb.DuckDBPyConnection, brands: dict[str, list[str]] | None =
             "drug": name, "label_date": date.isoformat() if date else None, "manufacturer": maker,
             "label_url": DAILYMED + set_id, "route": route,
             "passages": [{"s": s, "t": t} for s, t in rows],
+            "x": answers_for(_sections(rows)),
         }
     index["snapshot_date"] = con.execute("select max(snapshot_date) from rag.chunk").fetchall()[0][0].isoformat()
     return index, files

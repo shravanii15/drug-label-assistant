@@ -1,0 +1,702 @@
+[
+ {
+  "i": 0,
+  "drug": "maraviroc",
+  "qid": "interactions",
+  "label": "correct",
+  "answer": "Coadministration with CYP3A inhibitors, including protease inhibitors (except tipranavir/ritonavir), will increase the concentration of maraviroc. Coadministration with CYP3A inducers, including efavirenz, may decrease the concentration of maraviroc. Coadministration with St. John's wort is not recommended."
+ },
+ {
+  "i": 1,
+  "drug": "dicyclomine",
+  "qid": "avoid",
+  "label": "correct",
+  "answer": "Dicyclomine hydrochloride is contraindicated in infants less than 6 months of age, nursing mothers, and in patients with: unstable cardiovascular status in acute hemorrhage myasthenia gravis glaucoma obstructive uropathy obstructive disease of the gastrointestinal tract severe ulcerative colitis reflux esophagitis Infants less than 6 months of age Glaucoma Nursing mothers Obstructive uropathy Unstable cardiovascular status in acute hemorrhage Obstructive disease of the…"
+ },
+ {
+  "i": 2,
+  "drug": "olopatadine",
+  "qid": "use",
+  "label": "correct",
+  "answer": "Olopatadine hydrochloride nasal spray is indicated for the relief of the symptoms of seasonal allergic rhinitis in adults and pediatric patients 6 years of age and older."
+ },
+ {
+  "i": 3,
+  "drug": "benzphetamine",
+  "qid": "avoid",
+  "label": "correct",
+  "answer": "Benzphetamine hydrochloride tablets are contraindicated in patients with advanced arteriosclerosis, symptomatic cardiovascular disease, moderate to severe hypertension, hyperthyroidism, known hypersensitivity or idiosyncrasy to sympathomimetic amines, and glaucoma. Benzphetamine should not be given to patients who are in an agitated state or who have a history of drug abuse."
+ },
+ {
+  "i": 4,
+  "drug": "candesartan",
+  "qid": "dose",
+  "label": "partial",
+  "answer": "1 The target dose is 32 mg once daily, which is achieved by doubling the dose at approximately 2 week intervals, as tolerated by patient Starting Dose Target Dose Adult Hypertension 16 mg tablet once daily 8 mg to 32 mg tablet total daily dose Pediatric Hypertension (1 year to < 6 years) 0.20 mg/kg oral suspension once daily 0.05 mg/kg to 0.4 mg/kg oral suspension once daily or consider divided dose Pediatric Hypertension (6 years to < 17 years) < 50 kg 4 mg to 8 mg tablet once daily < 50 kg 4 mg to 16 mg tablet…"
+ },
+ {
+  "i": 5,
+  "drug": "triamcinolone",
+  "qid": "dose",
+  "label": "correct",
+  "answer": "The initial dose of triamcinolone acetonide injectable suspension may vary from 2.5 mg to 100 mg per day depending on the specific disease entity being treated. IT SHOULD BE EMPHASIZED THAT DOSAGE REQUIREMENTS ARE VARIABLE AND MUST BE INDIVIDUALIZED ON THE BASIS OF THE DISEASE UNDER TREATMENT AND THE RESPONSE OF THE PATIENT."
+ },
+ {
+  "i": 6,
+  "drug": "cevimeline",
+  "qid": "interactions",
+  "label": "partial",
+  "answer": "Beta-adrenergic Antagonists Prevention or Management Closely monitor patients who concomitantly use EVOXAC with beta-adrenergic antagonists. Mechanism and Clinical Effect(s) Concomitant use of EVOXAC with beta-adrenergic antagonists may result in cardiac conduction disturbances."
+ },
+ {
+  "i": 7,
+  "drug": "morphine",
+  "qid": "use",
+  "label": "correct",
+  "answer": "Morphine sulfate tablets are indicated for the management of: adult and pediatric patients weighing at least 50 kg and above with acute pain severe enough to require an opioid analgesic and for which alternative treatments are inadequate."
+ },
+ {
+  "i": 8,
+  "drug": "brinzolamide",
+  "qid": "avoid",
+  "label": "correct",
+  "answer": "Brinzolamide ophthalmic suspension is contraindicated in patients who are hypersensitive to any component of this product. Hypersensitivity to any component of this product."
+ },
+ {
+  "i": 9,
+  "drug": "tenofovir disoproxil",
+  "qid": "interactions",
+  "label": "correct",
+  "answer": "Tenofovir disoproxil fumarate increases didanosine concentrations. Dose reduction and close monitoring for didanosine toxicity are warranted. When coadministered with tenofovir disoproxil fumarate, use atazanavir given with ritonavir. Coadministration of tenofovir disoproxil fumarate with certain HIV-1 protease inhibitors or certain drugs to treat HCV increases tenofovir concentrations."
+ },
+ {
+  "i": 10,
+  "drug": "fingolimod",
+  "qid": "avoid",
+  "label": "correct",
+  "answer": "Fingolimod capsules are contraindicated in patients who have: in the last 6 months experienced myocardial infarction, unstable angina, stroke, transient ischemic attack (TIA), decompensated heart failure requiring hospitalization or Class III/IV heart failure a history or presence of Mobitz Type II second-degree or third-degree AV block or sick sinus syndrome, unless patient has a functioning pacemaker a baseline QTc interval ≥ 500 msec cardiac arrhythmias requiring…"
+ },
+ {
+  "i": 11,
+  "drug": "atorvastatin",
+  "qid": "use",
+  "label": "correct",
+  "answer": "Atorvastatin calcium tablets are indicated: To reduce the risk of: Myocardial infarction (MI), stroke, revascularization procedures, and angina in adults with multiple risk factors for coronary heart disease (CHD) but without clinically evident CHD MI and stroke in adults with type 2 diabetes mellitus with multiple risk factors for CHD but without clinically evident CHD…"
+ },
+ {
+  "i": 12,
+  "drug": "cefoxitin",
+  "qid": "avoid",
+  "label": "correct",
+  "answer": "Cefoxitin for Injection is contraindicated in patients who have shown hypersensitivity to cefoxitin and the cephalosporin group of antibiotics."
+ },
+ {
+  "i": 13,
+  "drug": "prazosin",
+  "qid": "dose",
+  "label": "correct",
+  "answer": "The dose of prazosin hydrochloride capsules should be adjusted according to the patient’s individual blood pressure response. The following is a guide to its administration: Initial Dose 1 mg two or three times a day Maintenance Dose Dosage may be slowly increased to a total daily dose of 20 mg given in divided doses. The therapeutic dosages most commonly employed have ranged from 6 mg to 15 mg daily given in divided doses."
+ },
+ {
+  "i": 14,
+  "drug": "phenazopyridine",
+  "qid": "avoid",
+  "label": "correct",
+  "answer": "Phenazopyridine Hydrochloride should not be used in patients who are hypersensitive to the drug or its ingredients. Phenazopyridine Hydrochloride is contraindicated in patients with renal insufficiency, severe liver disease, severe hepatitis or pyelonephritis of pregnancy. It should be used cautiously in the presence of GI disturbances."
+ },
+ {
+  "i": 15,
+  "drug": "calcitonin salmon",
+  "qid": "interactions",
+  "label": "correct",
+  "answer": "Concomitant use of calcitonin salmon and lithium may lead to a reduction in plasma lithium concentrations due to increased urinary clearance of lithium."
+ },
+ {
+  "i": 16,
+  "drug": "ganirelix",
+  "qid": "avoid",
+  "label": "correct",
+  "answer": "Ganirelix Acetate Injection is contraindicated under the following conditions: Known hypersensitivity to Ganirelix Acetate or to any of its components. Known hypersensitivity to GnRH or any other GnRH analog."
+ },
+ {
+  "i": 17,
+  "drug": "celecoxib",
+  "qid": "dose",
+  "label": "correct",
+  "answer": "Use the lowest effective dosage for shortest duration consistent with individual patient treatment goals OA: 200 mg once daily or 100 mg twice daily RA: 100 mg to 200 mg twice daily JRA: 50 mg twice daily in patients 10 kg to 25 kg. 100 mg twice daily in patients more than 25 kg AS: 200 mg once daily single dose or 100 mg twice daily. If no effect is observed after 6 weeks, a trial of 400 mg (single or divided doses) may be of benefit AP and PD: 400 mg initially, followed by 200 mg dose if needed on first day."
+ },
+ {
+  "i": 18,
+  "drug": "vecuronium",
+  "qid": "dose",
+  "label": "correct",
+  "answer": "Dosage must be individualized in each case. The dosage information which follows is derived from studies based upon units of drug per unit of body weight and is intended to serve as a guide only, especially regarding enhancement of neuromuscular blockade of vecuronium bromide by volatile anesthetics and by prior use of succinylcholine. The recommended initial dose of vecuronium bromide is 0.08 to 0.1 mg/kg (1.4 to 1.75 times the ED90) given as an intravenous bolus injection."
+ },
+ {
+  "i": 19,
+  "drug": "pindolol",
+  "qid": "dose",
+  "label": "correct",
+  "answer": "The dosage of pindolol tablets should be individualized. The recommended initial dose of pindolol tablets is 5 mg b.i.d. alone or in combination with other antihypertensive agents. If a satisfactory reduction in blood pressure does not occur within 3 to 4 weeks, the dose may be adjusted in increments of 10 mg/day at these intervals up to a maximum of 60 mg/day."
+ },
+ {
+  "i": 20,
+  "drug": "brivaracetam",
+  "qid": "interactions",
+  "label": "correct",
+  "answer": "Rifampin: Because of decreased concentrations, increasing brivaracetam oral solution dosage in patients on concomitant rifampin is recommended. Carbamazepine: Because of increased exposure to carbamazepine metabolite, if tolerability issues arise, consider reducing carbamazepine dosage in patients on concomitant brivaracetam oral solution. Phenytoin: Because phenytoin concentrations can increase, phenytoin levels should be monitored in patients on concomitant brivaracetam oral solution."
+ },
+ {
+  "i": 21,
+  "drug": "zonisamide",
+  "qid": "dose",
+  "label": "correct",
+  "answer": "Zonisamide should be administered once or twice daily, using 25 mg or 100 mg capsules. Zonisamide is given orally and can be taken with or without food. Adults over Age 16: The prescriber should be aware that, because of the long half-life of zonisamide, up to two weeks may be required to achieve steady state levels upon reaching a stable dose or following dosage adjustment."
+ },
+ {
+  "i": 22,
+  "drug": "cytarabine",
+  "qid": "dose",
+  "label": "partial",
+  "answer": "Cytarabine Injection is not active orally. In the induction therapy of acute non-lymphocytic leukemia, the usual cytarabine dose in combination with other anti-cancer drugs is 100 mg/m 2 /day by continuous intravenous infusion (Days 1-7) or 100 mg/m 2 intravenous every 12 hours (Days 1-7). The frequency of administration varied from once a day for 4 days to once every 4 days."
+ },
+ {
+  "i": 23,
+  "drug": "fluticasone",
+  "qid": "interactions",
+  "label": "partial",
+  "answer": "Strong cytochrome P450 3A4 inhibitors (e.g., ritonavir, ketoconazole): Use not recommended. May increase risk of systemic corticosteroid effects. Inhibitors of Cytochrome P450 3A4 Fluticasone propionate is a substrate of CYP3A4."
+ },
+ {
+  "i": 24,
+  "drug": "bumetanide",
+  "qid": "avoid",
+  "label": "correct",
+  "answer": "Bumetanide is contraindicated in anuria. Although bumetanide can be used to induce diuresis in renal insufficiency, any marked increase in blood urea nitrogen or creatinine, or the development of oliguria during therapy of patients with progressive renal disease, is an indication for discontinuation of treatment with bumetanide."
+ },
+ {
+  "i": 25,
+  "drug": "ondansetron",
+  "qid": "use",
+  "label": "correct",
+  "answer": "Ondansetron tablets are indicated for the prevention of nausea and vomiting associated with: highly emetogenic cancer chemotherapy, including cisplatin greater than or equal to 50 mg/m 2. initial and repeat courses of moderately emetogenic cancer chemotherapy. radiotherapy in patients receiving either total body irradiation, single high-dose fraction to the abdomen, or daily…"
+ },
+ {
+  "i": 26,
+  "drug": "bexarotene",
+  "qid": "use",
+  "label": "correct",
+  "answer": "Bexarotene capsules are indicated for the treatment of cutaneous manifestations of cutaneous T-cell lymphoma in patients who are refractory to at least one prior systemic therapy."
+ },
+ {
+  "i": 27,
+  "drug": "fluorouracil",
+  "qid": "dose",
+  "label": "partial",
+  "answer": "Adenocarcinoma of the Colon and Rectum In combination with leucovorin or as a component of a multidrug chemotherapy regimen that includes leucovorin (infusional regimen): 400 mg/m 2 for one dose, followed by 2,400 mg/m 2 to 3,000 mg/m 2 over 46 hours on day 1 of each 2-week cycle or In combination with leucovorin (bolus regimen): 500 mg/m 2 on days 1, 8, 15, 22, 29 and 36 of each 8-week cycle."
+ },
+ {
+  "i": 28,
+  "drug": "benazepril",
+  "qid": "interactions",
+  "label": "partial",
+  "answer": "Diuretics: Excessive drop in blood pressure Antidiabetics: Increased risk of hypoglycaemia NSAIDS: Increased risk of renal impairment and loss of antihypertensive efficacy Dual inhibition of the renin-angiotensin system: Increased risk of renal impairment, hypotension and hyperkalemia Lithium: Symptoms of lithium toxicity Neprilysin Inhibitor: Increased risk of angioedema Gold: Nitritoid reactions Diuretics Hypotension Patients on diuretics, especially those in whom diuretic therapy was recently instituted, may…"
+ },
+ {
+  "i": 29,
+  "drug": "warfarin",
+  "qid": "dose",
+  "label": "correct",
+  "answer": "Individualize dosing regimen for each patient, and adjust based on INR response. Knowledge of genotype can inform initial dose selection. Individualized Dosing The dosage and administration of warfarin sodium must be individualized for each patient according to the patient's International Normalized Ratio (INR) response to the drug."
+ },
+ {
+  "i": 30,
+  "drug": "decitabine",
+  "qid": "use",
+  "label": "correct",
+  "answer": "Decitabine for injection is indicated for treatment of adult patients with myelodysplastic syndromes (MDS) including previously treated and untreated, de novo and secondary MDS of all French-American-British subtypes (refractory anemia, refractory anemia with ringed sideroblasts, refractory anemia with excess blasts, refractory anemia with excess blasts in transformation, and…"
+ },
+ {
+  "i": 31,
+  "drug": "lactulose",
+  "qid": "avoid",
+  "label": "correct",
+  "answer": "Since lactulose solution contains galactose (less than 1.6 g/15 mL), it is contraindicated in patients who require a low galactose diet."
+ },
+ {
+  "i": 32,
+  "drug": "phenobarbital",
+  "qid": "avoid",
+  "label": "correct",
+  "answer": "Phenobarbital is contraindicated in patients who are hypersensitive to barbiturates, in patients with a history of manifest or latent porphyria, and in patients with marked impairment of liver function or respiratory disease in which dyspnea or obstruction is evident."
+ },
+ {
+  "i": 33,
+  "drug": "dexlansoprazole",
+  "qid": "avoid",
+  "label": "correct",
+  "answer": "Dexlansoprazole delayed-release capsules are contraindicated in patients with known hypersensitivity to any component of the formulation. Hypersensitivity reactions may include anaphylaxis, anaphylactic shock, angioedema, bronchospasm, acute tubulointerstitial nephritis and urticaria. PPIs, including dexlansoprazole delayed-release capsules, are contraindicated with rilpivirine-containing products. Patients with known hypersensitivity to any component of the formulation."
+ },
+ {
+  "i": 34,
+  "drug": "tropicamide",
+  "qid": "avoid",
+  "label": "correct",
+  "answer": "Contraindicated in persons showing hypersensitivity to any component of this preparation."
+ },
+ {
+  "i": 35,
+  "drug": "colestipol",
+  "qid": "use",
+  "label": "correct",
+  "answer": "Colestipol Hydrochloride Tablets are indicated as adjunctive therapy to diet for the reduction of elevated serum total and LDL-C in patients with primary hypercholesterolemia (elevated LDL-C) who do not respond adequately to diet. According to the NCEP guidelines, the goal of treatment is to lower LDL-C, and LDL-C is to be used to initiate and assess treatment response."
+ },
+ {
+  "i": 36,
+  "drug": "liothyronine",
+  "qid": "use",
+  "label": "correct",
+  "answer": "Liothyronine sodium is an L-triiodothyronine (T3) indicated for: Hypothyroidism: As replacement in primary (thyroidal), secondary (pituitary), and tertiary (hypothalamic) congenital or acquired hypothyroidism Pituitary Thyrotropin (Thyroid-Stimulating Hormone, TSH) Suppression: As an adjunct to surgery and radioiodine therapy in the management of well-differentiated thyroid…"
+ },
+ {
+  "i": 37,
+  "drug": "zidovudine",
+  "qid": "interactions",
+  "label": "correct",
+  "answer": "Bone marrow suppressive/cytotoxic agents: May increase the hematologic toxicity of zidovudine. Antiretroviral Agents Stavudine Concomitant use of zidovudine with stavudine should be avoided since an antagonistic relationship has been demonstrated in vitro. Nucleoside Analogues Affecting DNA Replication Some nucleoside analogues affecting DNA replication, such as ribavirin, antagonize the in vitro antiviral activity of zidovudine against HIV-1; concomitant use of such drugs should be avoided."
+ },
+ {
+  "i": 38,
+  "drug": "entecavir",
+  "qid": "interactions",
+  "label": "correct",
+  "answer": "Since entecavir is primarily eliminated by the kidneys, coadministration of entecavir with drugs that reduce renal function or compete for active tubular secretion may increase serum concentrations of either entecavir or the coadministered drug. Coadministration of entecavir with lamivudine, adefovir dipivoxil, or tenofovir disoproxil fumarate did not result in significant drug interactions."
+ },
+ {
+  "i": 39,
+  "drug": "cisplatin",
+  "qid": "use",
+  "label": "correct",
+  "answer": "Cisplatin Injection is indicated as therapy to be employed as follows: Metastatic Testicular Tumors In established combination therapy with other approved chemotherapeutic agents in patients with metastatic testicular tumors who have already received appropriate surgical and/or radio therapeutic procedures."
+ },
+ {
+  "i": 40,
+  "drug": "erythromycin",
+  "qid": "interactions",
+  "label": "correct",
+  "answer": "Theophylline: Erythromycin use in patients who are receiving high doses of theophylline may be associated with an increase in serum theophylline levels and potential theophylline toxicity. In case of theophylline toxicity and/or elevated serum theophylline levels, the dose of theophylline should be reduced while the patient is receiving concomitant erythromycin therapy."
+ },
+ {
+  "i": 41,
+  "drug": "nalbuphine",
+  "qid": "use",
+  "label": "correct",
+  "answer": "Nalbuphine Hydrochloride Injection is indicated for the management of pain severe enough to require an opioid analgesic and for which alternative treatments are inadequate."
+ },
+ {
+  "i": 42,
+  "drug": "cholestyramine",
+  "qid": "dose",
+  "label": "correct",
+  "answer": "The recommended starting adult dose for cholestyramine for oral suspension, USP powder is 1 pouch or 1 level scoopful (8.780 grams of cholestyramine for oral suspension, USP powder contains 4 grams of anhydrous cholestyramine resin) once or twice a day. The recommended maintenance dose for cholestyramine for oral suspension, USP powder is 2 to 4 pouches or scoopfuls daily (8 to 16 grams anhydrous cholestyramine resin) divided into two doses."
+ },
+ {
+  "i": 43,
+  "drug": "vancomycin",
+  "qid": "interactions",
+  "label": "correct",
+  "answer": "Concomitant administration of vancomycin and anesthetic agents has been associated with erythema and histamine-like flushing and anaphylactoid reactions. Monitor renal function in patients receiving vancomycin and concurrent and/or sequential systemic or topical use of other potentially, neurotoxic and/or nephrotoxic drugs, such as amphotericin B, aminoglycosides, bacitracin, polymyxin B, colistin, viomycin, or cisplatin."
+ },
+ {
+  "i": 44,
+  "drug": "bupivacaine",
+  "qid": "avoid",
+  "label": "correct",
+  "answer": "Bupivacaine hydrochloride is contraindicated in: obstetrical paracervical block anesthesia. Its use in this technique has resulted in fetal bradycardia and death. intravenous regional anesthesia (Bier Block). patients with a known hypersensitivity to bupivacaine or to any local anesthetic agent of the amide-type or to other components of bupivacaine hydrochloride injection. Its use in this technique has resulted in fetal bradycardia and death."
+ },
+ {
+  "i": 45,
+  "drug": "zolpidem",
+  "qid": "use",
+  "label": "correct",
+  "answer": "Zolpidem tartrate extended-release tablets, USP are indicated for the short-term treatment of insomnia characterized by difficulties with sleep onset and/or sleep maintenance (as measured by wake time after sleep onset)."
+ },
+ {
+  "i": 46,
+  "drug": "bromocriptine",
+  "qid": "dose",
+  "label": "correct",
+  "answer": "Take bromocriptine mesylate capsules orally with food Recommended dosage for hyperprolactinemia-associated dysfunction is 1.25 mg (one-half of a tablet) to 2.5 mg once daily. Increase the dosage up to 2.5 mg once daily every two to seven days within a recommended dosage of 2.5 mg to 15 mg once daily Recommended dosage for prolactin-secreting adenomas is 1.25 mg to 2.5 mg once daily."
+ },
+ {
+  "i": 47,
+  "drug": "felbamate",
+  "qid": "avoid",
+  "label": "correct",
+  "answer": "Felbamate oral suspension, USP is contraindicated in patients with known hypersensitivity to felbamate oral suspension, its ingredients, or known sensitivity to other carbamates. It should not be used in patients with a history of any blood dyscrasia or hepatic dysfunction."
+ },
+ {
+  "i": 48,
+  "drug": "sulindac",
+  "qid": "use",
+  "label": "correct",
+  "answer": "Sulindac tablets, USP are indicated for acute or long-term use in the relief of signs and symptoms of the following: Osteoarthritis Rheumatoid arthritis** Ankylosing spondylitis Acute painful shoulder (Acute subacromial bursitis/supraspinatus tendinitis) Acute gouty arthritis **The safety and effectiveness of sulindac have not been established in rheumatoid arthritis patients…"
+ },
+ {
+  "i": 49,
+  "drug": "tramadol",
+  "qid": "interactions",
+  "label": "partial",
+  "answer": "Table 2: Clinically Significant Drug Interactions with tramadol hydrochloride tablets Inhibitors of CYP2D6 Clinical Impact: The concomitant use of tramadol hydrochloride tablets and CYP2D6 inhibitors may result in an increase in the plasma concentration of tramadol and a decrease in the plasma concentration of M1, particularly when an inhibitor is added after a stable dose of tramadol hydrochloride tablets is achieved."
+ },
+ {
+  "i": 50,
+  "drug": "piroxicam",
+  "qid": "interactions",
+  "label": "correct",
+  "answer": "Drugs that Interfere with Hemostasis (e.g. warfarin, aspirin, selective serotonin reuptake inhibitors [SSRIs]/serotonin norepinephrine reuptake inhibitors [SNRIs]): Monitor patients for bleeding who are concomitantly taking Piroxicam Capsules with drugs that interfere with hemostasis."
+ },
+ {
+  "i": 51,
+  "drug": "loperamide",
+  "qid": "interactions",
+  "label": "correct",
+  "answer": "Effects of Other Drugs on Loperamide Concomitant use of loperamide hydrochloride with inhibitors of CYP3A4 (e.g., itraconazole) or CYP2C8 (e.g., gemfibrozil) or inhibitors of P-glycoprotein (e.g., quinidine, ritonavir) can increase exposure to loperamide. The increased systemic exposure to loperamide may increase a risk for cardiac adverse reactions especially in patients who are taking multiple CYP enzyme inhibitors, or in patients with underlying cardiac conditions. Monitor patients for cardiac adverse reactions."
+ },
+ {
+  "i": 52,
+  "drug": "rocuronium",
+  "qid": "dose",
+  "label": "correct",
+  "answer": "Individualize the dose for each patient. Tracheal intubation: Recommended initial dose is 0.6 mg/kg. Maintenance doses: Guided by response to prior dose, not administered until recovery is evident."
+ },
+ {
+  "i": 53,
+  "drug": "ranolazine",
+  "qid": "avoid",
+  "label": "partial",
+  "answer": "Ranolazine extended-release tablets is contraindicated in patients: Taking strong inhibitors of CYP3A Taking inducers of CYP3A With liver cirrhosis Strong CYP3A inhibitors (e.g., ketoconazole, clarithromycin, nelfinavir) CYP3A inducers (e.g., rifampin, phenobarbital, St. John's wort) Liver cirrhosis."
+ },
+ {
+  "i": 54,
+  "drug": "misoprostol",
+  "qid": "use",
+  "label": "correct",
+  "answer": "Misoprostol is indicated for reducing the risk of NSAID (nonsteroidal anti-inflammatory drugs, including aspirin)–induced gastric ulcers in patients at high risk of complications from gastric ulcer, e.g., the elderly and patients with concomitant debilitating disease, as well as patients at high risk of developing gastric ulceration, such as patients with a history of ulcer."
+ },
+ {
+  "i": 55,
+  "drug": "levalbuterol",
+  "qid": "interactions",
+  "label": "correct",
+  "answer": "Other short-acting sympathomimetic aerosol bronchodilators or epinephrine should not be used concomitantly with XOPENEX HFA. If additional adrenergic drugs are to be administered by any route, they should be used with caution to avoid deleterious cardiovascular effects. Patients with asthma should not normally be treated with beta-blockers. Digoxin: May decrease serum digoxin levels."
+ },
+ {
+  "i": 56,
+  "drug": "granisetron",
+  "qid": "avoid",
+  "label": "correct",
+  "answer": "Granisetron is contraindicated in patients with known hypersensitivity to the drug or any of its components."
+ },
+ {
+  "i": 57,
+  "drug": "entacapone",
+  "qid": "avoid",
+  "label": "correct",
+  "answer": "Entacapone tablets are contraindicated in patients who have demonstrated hypersensitivity to the drug or its ingredients."
+ },
+ {
+  "i": 58,
+  "drug": "glucagon",
+  "qid": "use",
+  "label": "correct",
+  "answer": "GVOKE is an antihypoglycemic agent indicated for subcutaneous use for the treatment of severe hypoglycemia in adult and pediatric patients aged two years and older with diabetes GVOKE VialDx is a gastrointestinal motility inhibitor indicated for intravenous use as a diagnostic aid during radiologic examinations to temporarily inhibit movement of the gastrointestinal tract in…"
+ },
+ {
+  "i": 59,
+  "drug": "cefazolin",
+  "qid": "dose",
+  "label": "partial",
+  "answer": "If a dose of Cefazolin in Dextrose Injection is required that does not equal 1 gram, 2 grams or 3 grams, this product is not recommended for use and an alternative formulation of cefazolin should be considered. Recommended Dosing Schedule in Adult Patients with CLcr Greater Than or Equal To 55 m L/min."
+ },
+ {
+  "i": 60,
+  "drug": "levetiracetam",
+  "qid": "dose",
+  "label": "partial",
+  "answer": "For pediatric patients, use weight-based dosing for the oral solution with a calibrated measuring device (not a household teaspoon or tablespoon) Partial-Onset Seizures (monotherapy or adjunctive therapy). 1 Month to < 6 Months: 7 mg/kg twice daily; increase by 7 mg/kg twice daily every 2 weeks to recommended dose of 21 mg/kg twice daily. 6 Months to < 4 Years: 10 mg/kg twice daily; increase by 10 mg/kg twice daily every 2 weeks to recommended dose of 25 mg/kg twice daily."
+ },
+ {
+  "i": 61,
+  "drug": "tobramycin",
+  "qid": "use",
+  "label": "correct",
+  "answer": "Tobramycin Inhalation Solution is indicated for the management of cystic fibrosis patients with Pseudomonas aeruginosa. Tobramycin Inhalation Solution is an inhaled aminoglycoside antibacterial indicated for the management of cystic fibrosis patients with Pseudomonas aeruginosa."
+ },
+ {
+  "i": 62,
+  "drug": "sulfacetamide",
+  "qid": "avoid",
+  "label": "correct",
+  "answer": "Sulfacetamide sodium ophthalmic solution USP, 10% is contraindicated in individuals who have a hypersensitivity to sulfonamides or to any ingredient of the preparation."
+ },
+ {
+  "i": 63,
+  "drug": "methylene blue",
+  "qid": "use",
+  "label": "correct",
+  "answer": "PROVAYBLUE is indicated for the treatment of pediatric and adult patients with acquired methemoglobinemia."
+ },
+ {
+  "i": 64,
+  "drug": "rabeprazole",
+  "qid": "interactions",
+  "label": "partial",
+  "answer": "Table 2 includes drugs with clinically important drug interactions and interaction with diagnostics when administered concomitantly with rabeprazole sodium delayed-release tablets and instructions for preventing or managing them. Consult the labeling of concomitantly used drugs to obtain further information about interactions with PPIs."
+ },
+ {
+  "i": 65,
+  "drug": "labetalol",
+  "qid": "avoid",
+  "label": "correct",
+  "answer": "Labetalol hydrochloride is contraindicated in bronchial asthma, overt cardiac failure, greater-than-first-degree heart block, cardiogenic shock, severe bradycardia, other conditions associated with severe and prolonged hypotension, and in patients with a history of hypersensitivity to any component of the product. Beta-blockers, even those with apparent cardioselectivity, should not be used in patients with a history of obstructive airway disease, including asthma."
+ },
+ {
+  "i": 66,
+  "drug": "capecitabine",
+  "qid": "use",
+  "label": "correct",
+  "answer": "XELODA (capecitabine) is a nucleoside metabolic inhibitor indicated for: Colorectal Cancer adjuvant treatment of patients with Stage III colon cancer as a single agent or as a component of a combination chemotherapy regimen. perioperative treatment of adults with locally advanced rectal cancer as a component of chemoradiotherapy. treatment of patients with unresectable or…"
+ },
+ {
+  "i": 67,
+  "drug": "colestipol",
+  "qid": "dose",
+  "label": "correct",
+  "answer": "The starting dose should be 2 grams once or twice daily. Dosage increases of 2 grams, once or twice daily should occur at 1- or 2-month intervals. If the desired therapeutic effect is not obtained at a dose of 2 to 16 grams/day with good compliance and acceptable side effects, combined therapy or alternate treatment should be considered."
+ },
+ {
+  "i": 68,
+  "drug": "teriflunomide",
+  "qid": "dose",
+  "label": "correct",
+  "answer": "The recommended dose of teriflunomide tablet is 7 mg or 14 mg orally once daily. 7 mg or 14 mg orally once daily, with or without food."
+ },
+ {
+  "i": 69,
+  "drug": "doxercalciferol",
+  "qid": "use",
+  "label": "correct",
+  "answer": "Doxercalciferol capsules are indicated for the treatment of secondary hyperparathyroidism in adult patients with Stage 3 or Stage 4 chronic kidney disease (CKD) and adult patients with CKD on dialysis."
+ },
+ {
+  "i": 70,
+  "drug": "methocarbamol",
+  "qid": "interactions",
+  "label": "partial",
+  "answer": "See WARNINGS and PRECAUTIONS for interaction with CNS drugs and alcohol. Methocarbamol may inhibit the effect of pyridostigmine bromide."
+ },
+ {
+  "i": 71,
+  "drug": "diethylpropion",
+  "qid": "interactions",
+  "label": "correct",
+  "answer": "Because diethylpropion hydrochloride extended release tablets, 75 mg are monoamines, hypertension may result when either agent is used with monoamine oxidase (MAO) inhibitors. Efficacy of diethylpropion with other anorectic agents has not been studied and the combined use may have the potential for serious cardiac problems; therefore, the concomitant use with other anorectic agents is contraindicated."
+ },
+ {
+  "i": 72,
+  "drug": "sorafenib",
+  "qid": "dose",
+  "label": "correct",
+  "answer": "Recommended Dosage The recommended dosage of sorafenib tablets is 400 mg orallytwice daily without food (at least 1 hourbefore or 2 hours after a meal) until the patient is no longer clinically benfiting from therapy or until unacceptable toxicity. The recommended dosage is 400 mg orally twice daily without food. Dose Modifications for Adverse Reactions Recommended Dosage Modifications The recommended dosage modifications for adverse reactions are provided in Tables 1, 2, and 3."
+ },
+ {
+  "i": 73,
+  "drug": "phenytoin",
+  "qid": "avoid",
+  "label": "correct",
+  "answer": "Extended phenytoin sodium capsules are contraindicated in patients with:. A history of hypersensitivity to phenytoin, its inactive ingredients, or other hydantoins. A history of prior acute hepatotoxicity attributable to phenytoin. Coadministration with delavirdine because of the potential for loss of virologic response and possible resistance to delavirdine or to the class of non-nucleoside reverse transcriptase inhibitors."
+ },
+ {
+  "i": 74,
+  "drug": "atovaquone",
+  "qid": "interactions",
+  "label": "correct",
+  "answer": "Concomitant administration of rifampin or rifabutin reduces atovaquone concentrations; concomitant use with atovaquone oral suspension is not recommended. Concomitant administration of tetracycline reduces atovaquone concentrations; use caution when coadministering. Monitor patients for potential loss of efficacy of atovaquone if coadministration of tetracycline is necessary."
+ },
+ {
+  "i": 75,
+  "drug": "carboplatin",
+  "qid": "interactions",
+  "label": "correct",
+  "answer": "Aminoglycosides: Avoid concomitant use with aminoglycosides. Use with Aminoglycosides Avoid concomitant use of aminoglycosides with KYXATA. Concomitant use of KYXATA with aminoglycosides increased renal toxicity and ototoxicity."
+ },
+ {
+  "i": 76,
+  "drug": "zafirlukast",
+  "qid": "avoid",
+  "label": "correct",
+  "answer": "Zafirlukast tablets are contraindicated in patients who are hypersensitive to zafirlukast or any of its inactive ingredients. Zafirlukast tablets are contraindicated in patients with hepatic impairment including hepatic cirrhosis."
+ },
+ {
+  "i": 77,
+  "drug": "loperamide",
+  "qid": "avoid",
+  "label": "correct",
+  "answer": "Loperamide hydrochloride capsules are contraindicated in: pediatric patients less than 2 years of age due to the risks of respiratory depression and serious cardiac adverse reactions. patients with a known hypersensitivity to loperamide hydrochloride or to any of the excipients. patients with abdominal pain in the absence of diarrhea. patients with acute dysentery, which is characterized by blood in stools and high fever. patients with acute ulcerative colitis. patients with…"
+ },
+ {
+  "i": 78,
+  "drug": "methenamine",
+  "qid": "interactions",
+  "label": "correct",
+  "answer": "Formaldehyde and sulfamethizole form an insoluble precipitate in acid urine; therefore, methenamine mandelate should not be administered concurrently with sulfamethizole or other sulfonamides. Concurrent use of salicylates may lead to increased serum salicylate levels since excretion of salicylates is reduced in acidified urine."
+ },
+ {
+  "i": 79,
+  "drug": "metronidazole",
+  "qid": "use",
+  "label": "correct",
+  "answer": "Metronidazole tablets are indicated for the treatment of T. vaginalis infection in females and males when the presence of the trichomonad has been confirmed by appropriate laboratory procedures (wet smears and/or cultures)."
+ },
+ {
+  "i": 80,
+  "drug": "sulindac",
+  "qid": "dose",
+  "label": "correct",
+  "answer": "Use the lowest effective dose for the shortest duration consistent with individual patient treatment goals. After observing the response to initial therapy with sulindac, the dose and frequency should be adjusted to suit an individual patient's needs. Sulindac should be administered orally twice a day with food."
+ },
+ {
+  "i": 81,
+  "drug": "repaglinide",
+  "qid": "avoid",
+  "label": "partial",
+  "answer": "Repaglinide tablets are contraindicated in patients with: Concomitant use of gemfibrozil Known hypersensitivity to repaglinide or any inactive ingredients Concomitant use with gemfibrozil Known hypersensitivity to repaglinide or any inactive ingredients."
+ },
+ {
+  "i": 82,
+  "drug": "caffeine",
+  "qid": "avoid",
+  "label": "correct",
+  "answer": "Caffeine citrate is contraindicated in patients who have demonstrated hypersensitivity to any of its components."
+ },
+ {
+  "i": 83,
+  "drug": "cevimeline",
+  "qid": "dose",
+  "label": "correct",
+  "answer": "EVOXAC Capsules The recommended dosage of EVOXAC capsules is 30 mg (1 capsule) orally three times a day with or without food. EVOXAC Oral Solution The recommended dosage of EVOXAC oral solution is 30 mg (5 mL) three times a day taken with a glass of water. Missed Doses If a dose is missed, administer it as soon as possible."
+ },
+ {
+  "i": 84,
+  "drug": "insulin glargine",
+  "qid": "use",
+  "label": "correct",
+  "answer": "LANTUS is indicated to improve glycemic control in adult and pediatric patients with diabetes mellitus."
+ },
+ {
+  "i": 85,
+  "drug": "selegiline",
+  "qid": "use",
+  "label": "correct",
+  "answer": "Selegiline hydrochloride capsules, USP are indicated as an adjunct in the management of Parkinsonian patients being treated with levodopa/carbidopa who exhibit deterioration in the quality of their response to this therapy."
+ },
+ {
+  "i": 86,
+  "drug": "bupropion",
+  "qid": "interactions",
+  "label": "correct",
+  "answer": "CYP2B6 inducers: Dose increase may be necessary if coadministered with CYP2B6 inducers (e.g., ritonavir, lopinavir, efavirenz, carbamazepine, phenobarbital, and phenytoin) based on clinical response, but should not exceed the maximum recommended dose."
+ },
+ {
+  "i": 87,
+  "drug": "budesonide",
+  "qid": "dose",
+  "label": "partial",
+  "answer": "Recommended dosing based on previous therapy."
+ },
+ {
+  "i": 88,
+  "drug": "liraglutide",
+  "qid": "dose",
+  "label": "correct",
+  "answer": "Adult Patients: Initiate at 0.6 mg injected subcutaneously once daily for one week then increase to 1.2 mg daily. If additional glycemic control is required, increase the dose to 1.8 mg daily after one week of treatment with the 1.2 mg daily dose. Pediatric Patients: Initiate at 0.6 mg injected subcutaneously once daily for at least one week."
+ },
+ {
+  "i": 89,
+  "drug": "pyrimethamine",
+  "qid": "avoid",
+  "label": "correct",
+  "answer": "Use of pyrimethamine tablets are contraindicated in patients with known hypersensitivity to pyrimethamine or to any component of the formulation. Use of the drug is also contraindicated in patients with documented megaloblastic anemia due to folate deficiency."
+ },
+ {
+  "i": 90,
+  "drug": "ketamine",
+  "qid": "use",
+  "label": "correct",
+  "answer": "Ketamine hydrochloride injection is indicated: as the sole anesthetic agent for diagnostic and surgical procedures that do not require skeletal muscle relaxation. for the induction of anesthesia prior to the administration of other general anesthetic agents. as a supplement to other anesthetic agents."
+ },
+ {
+  "i": 91,
+  "drug": "nitisinone",
+  "qid": "dose",
+  "label": "correct",
+  "answer": "Recommended Dosage: The recommended starting dosage is 0.5 mg/kg orally twice daily. In patients 5 years of age and older who have undetectable serum and urine succinylacetone concentrations after a minimum of 4 weeks on a stable dosage of nitisinone, the total daily dose may be given once daily. Titrate the dosage based on biochemical and/or clinical response, as described in the full prescribing information."
+ },
+ {
+  "i": 92,
+  "drug": "methylprednisolone",
+  "qid": "interactions",
+  "label": "correct",
+  "answer": "Drugs that induce hepatic enzymes such as phenobarbital, phenytoin and rifampin may increase the clearance of methylprednisolone and may require increases in methylprednisolone dose to achieve the desired response. Drugs such as troleandomycin and ketoconazole may inhibit the metabolism of methylprednisolone and thus decrease its clearance. Therefore, the dose of methylprednisolone should be titrated to avoid steroid toxicity. Methylprednisolone may increase the clearance of chronic high dose aspirin."
+ },
+ {
+  "i": 93,
+  "drug": "amitriptyline",
+  "qid": "interactions",
+  "label": "correct",
+  "answer": "Topiramate Some patients may experience a large increase in amitriptyline concentration in the presence of topiramate and any adjustments in amitriptyline dose should be made according to the patient's clinical response and not on the basis of plasma levels."
+ },
+ {
+  "i": 94,
+  "drug": "ritonavir",
+  "qid": "dose",
+  "label": "correct",
+  "answer": "Adult patients: 600 mg twice-day with meals Pediatrics patients: Do not exceed 600 mg twice daily dose with meals for children greater than one month of age. The dose is based on body surface area Dose modification for ritonavir tablet is necessary when used with other protease inhibitors General Administration Recommendations Ritonavir tablets must be used in combination with other antiretroviral agents. Take ritonavir tablets with meals."
+ },
+ {
+  "i": 95,
+  "drug": "miglustat",
+  "qid": "dose",
+  "label": "correct",
+  "answer": "Recommended dosage is 100 mg administered orally three times a day at regular intervals. May reduce dosage to 100 mg once or twice a day in some patients due to tremor or diarrhea."
+ },
+ {
+  "i": 96,
+  "drug": "dronabinol",
+  "qid": "dose",
+  "label": "correct",
+  "answer": "The recommended adult starting dosage is 2.5 mg orally twice daily, one hour before lunch and dinner. See the full prescribing information for dosage titration to manage adverse reactions and to achieve desired therapeutic effect. The recommended starting dosage is 5 mg/m 2, administered 1 to 3 hours prior to the administration of chemotherapy, then every 2 to 4 hours after chemotherapy, for a total of 4 to 6 doses per day."
+ },
+ {
+  "i": 97,
+  "drug": "colesevelam",
+  "qid": "dose",
+  "label": "correct",
+  "answer": "The recommended dosage for adults and for boys and postmenarchal girls aged 10 to 17 years with primary hyperlipidemia is 3.75 grams daily. Colesevelam hydrochloride for oral suspension should be taken as follows: For Oral Suspension Take one packet once daily with a meal."
+ },
+ {
+  "i": 98,
+  "drug": "sugammadex",
+  "qid": "dose",
+  "label": "correct",
+  "answer": "Dosing is based on actual body weight. Monitor for twitch responses to determine the timing and dose for sugammadex injection administration. 4 mg/kg is recommended if spontaneous recovery of the twitch response has reached 1 to 2 post-tetanic counts (PTC) and there are no twitch responses to train-of-four (TOF) stimulation."
+ },
+ {
+  "i": 99,
+  "drug": "brivaracetam",
+  "qid": "avoid",
+  "label": "correct",
+  "answer": "Hypersensitivity to brivaracetam or any of the inactive ingredients in brivaracetam oral solution (bronchospasm and angioedema have occurred)."
+ }
+]
