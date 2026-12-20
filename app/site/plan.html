@@ -13,7 +13,7 @@
 <title>Pill planner: your day at a glance | Label Check</title>
 <meta name="description" content="Build a simple daily pillbox from your own medicine list. Kept in your browser only. Not medical advice.">
 <style>
-:root { --ink:#0f2a3a; --ink-2:#4d6475; --grid:#dfeaf0; --brand:#0a6c9e; --brand-2:#12b3a8; --brand-d:#074e75; --tint:#e8f4f9; --soft:#f2f8fb; --focus:#0a4f7a; }
+:root { --ink:#0f2a3a; --ink-2:#4d6475; --grid:#dfeaf0; --brand:#0e7c86; --brand-2:#0e7c86; --brand-d:#0b2540; --tint:#eef3f4; --soft:#f7f6f3; --focus:#0a4f7a; }
 * { box-sizing: border-box; }
 body { margin: 0; color: var(--ink); font: 17px/1.55 "Inter","Segoe UI",system-ui,sans-serif; }
 a { color: var(--brand); } a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
@@ -32,7 +32,7 @@ a { color: var(--brand); } a:focus-visible, button:focus-visible, input:focus-vi
 .sugg button { display: block; width: 100%; text-align: left; font: inherit; background: #fff; border: 0; border-bottom: 1px solid var(--grid); padding: 10px 14px; cursor: pointer; text-transform: capitalize; } .sugg button:hover { background: var(--tint); }
 .box { perspective: 1200px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 8px; }
 .slot { position: relative; transform-style: preserve-3d; min-height: 250px; }
-.slot .base { position: absolute; inset: 0; background: linear-gradient(160deg, #fff, #eaf4f8); border: 2px solid var(--c); border-radius: 18px; padding: 54px 12px 12px; box-shadow: 0 14px 30px rgba(10,60,100,.14), inset 0 -8px 18px rgba(10,60,100,.06); }
+.slot .base { position: absolute; inset: 0; background: linear-gradient(160deg, #fff, #f7f6f3); border: 2px solid var(--c); border-radius: 18px; padding: 54px 12px 12px; box-shadow: 0 14px 30px rgba(10,60,100,.14), inset 0 -8px 18px rgba(10,60,100,.06); }
 .slot .lid { position: absolute; top: 0; left: 0; right: 0; height: 44px; border-radius: 18px 18px 6px 6px; background: var(--c); color: #fff; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 800; transform-origin: top center; transition: transform .6s cubic-bezier(.3,1.3,.5,1); z-index: 2; box-shadow: 0 6px 12px rgba(0,0,0,.18); }
 .slot:hover .lid, .slot:focus-within .lid, .slot.has .lid { transform: rotateX(-62deg); }
 .slot .pillz { display: flex; flex-direction: column; gap: 8px; }
@@ -40,7 +40,7 @@ a { color: var(--brand); } a:focus-visible, button:focus-visible, input:focus-vi
 @keyframes drop { from { opacity: 0; transform: translateY(-26px) rotate(-6deg); } to { opacity: 1; transform: none; } }
 .pz svg { flex: 0 0 20px; color: var(--c); } .pz a { color: inherit; text-decoration: none; flex: 1; } .pz button { border: 0; background: none; color: var(--ink-2); font-size: 1.2rem; cursor: pointer; line-height: 1; }
 .empty { color: #7d909e; font-size: .9rem; text-align: center; margin-top: 30px; }
-.s1 { --c: #f0a01a; } .s2 { --c: #12b3a8; } .s3 { --c: #e8683f; } .s4 { --c: #5b5fd6; }
+.s1 { --c: #f0a01a; } .s2 { --c: #0e7c86; } .s3 { --c: #e8683f; } .s4 { --c: #5b5fd6; }
 .tools { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
 .warn { background: #fff3dd; border-radius: 14px; padding: 12px 14px; color: #6b3d00; margin: 0 0 8px; }
 .my { margin: 8px 0 0; color: var(--ink-2); font-size: .92rem; }
@@ -48,7 +48,7 @@ a { color: var(--brand); } a:focus-visible, button:focus-visible, input:focus-vi
 @media print { .panel.add, .tools, .warn { display: none; } .slot .lid { transform: none; } .slot .base { box-shadow: none; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
-<link rel="stylesheet" href="theme.css?v=20">
+<link rel="stylesheet" href="theme.css?v=21">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -118,7 +118,7 @@ a { color: var(--brand); } a:focus-visible, button:focus-visible, input:focus-vi
   fetch("data/drugs.json").then(function (r) { return r.json(); }).then(function (d) { DRUGS = d.drugs; }).catch(function () {});
 })();
 </script>
-<script src="shell.js?v=8"></script>
+<script src="shell.js?v=9"></script>
 <script src="chat.js?v=5" defer></script>
 </body>
 </html>

@@ -13,8 +13,8 @@
 <title>Label Check: understand your medicine in plain words</title>
 <meta name="description" content="Search a medicine or a health problem. Get four plain answers from the official FDA label, with the proof. Not medical advice.">
 <style>
-:root { color-scheme: light; --ink: #0f2a3a; --ink-2: #4d6475; --grid: #dfeaf0; --brand: #0a6c9e; --brand-d: #074e75; --brand-2: #12b3a8; --tint: #e8f4f9; --soft: #f2f8fb; --focus: #0a4f7a;
-  --use: #0a6c9e; --use-t: #e6f2f9; --dose: #1b7a4b; --dose-t: #e7f6ee; --avoid: #b3261e; --avoid-t: #fdecea; --mix: #a35a00; --mix-t: #fff3dd; }
+:root { color-scheme: light; --ink: #0f2a3a; --ink-2: #4d6475; --grid: #dfeaf0; --brand: #0e7c86; --brand-d: #0b2540; --brand-2: #0e7c86; --tint: #eef3f4; --soft: #f7f6f3; --focus: #0a4f7a;
+  --use: #0e7c86; --use-t: #e6f2f9; --dose: #1b7a4b; --dose-t: #e7f6ee; --avoid: #b3261e; --avoid-t: #fdecea; --mix: #a35a00; --mix-t: #fff3dd; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.55 "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; }
@@ -105,19 +105,19 @@ section { padding: 52px 0 6px; }
 .sec-h h2 { font-size: clamp(1.7rem, 3.6vw, 2.4rem); line-height: 1.1; margin: 0 0 8px; letter-spacing: -0.03em; }
 .sec-h p { color: var(--ink-2); margin: 0; font-size: 1.08rem; }
 .sec-h .tag { display: inline-block; font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--brand-2); margin-bottom: 6px; }
-.strip { background: linear-gradient(135deg, #0a4f7a, #0a6c9e 55%, #0f9a98); color: #fff; }
+.strip { background: linear-gradient(135deg, #0a4f7a, #0e7c86 55%, #0f9a98); color: #fff; }
 .strip .in { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 26px 0; text-align: center; }
 .strip b { display: block; font-size: 2.3rem; line-height: 1.1; font-variant-numeric: tabular-nums; } .strip span { opacity: .9; font-size: .93rem; }
 
 .tour > summary { cursor: pointer; list-style: none; text-align: center; font-weight: 800; font-size: 1.15rem; color: var(--brand-d); background: var(--tint); border: 1px solid var(--grid); border-radius: 18px; padding: 16px 20px; } .tour > summary small { font-weight: 600; color: var(--ink-2); } .tour[open] > summary { margin-bottom: 16px; }
-.video { max-width: 920px; margin: 0 auto; border-radius: 24px; overflow: hidden; background: #0b2433; box-shadow: 0 30px 70px rgba(10,60,100,.3); }
-.vstage { position: relative; height: 380px; background: radial-gradient(600px 300px at 70% 0%, #14506b, transparent 70%), linear-gradient(160deg, #0b2f46, #0b2433); overflow: hidden; }
+.video { max-width: 920px; margin: 0 auto; border-radius: 24px; overflow: hidden; background: #0b2540; box-shadow: 0 30px 70px rgba(10,60,100,.3); }
+.vstage { position: relative; height: 380px; background: radial-gradient(600px 300px at 70% 0%, #14506b, transparent 70%), linear-gradient(160deg, #0b2f46, #0b2540); overflow: hidden; }
 .sc { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; visibility: hidden; transition: opacity .5s; padding: 10px; }
 .sc.on { opacity: 1; visibility: visible; }
-.vcap { padding: 14px 20px 6px; color: #fff; font-size: 1.12rem; font-weight: 600; min-height: 66px; background: #0b2433; }
-.vbar { display: flex; gap: 6px; align-items: center; padding: 6px 16px 14px; background: #0b2433; flex-wrap: wrap; }
+.vcap { padding: 14px 20px 6px; color: #fff; font-size: 1.12rem; font-weight: 600; min-height: 66px; background: #0b2540; }
+.vbar { display: flex; gap: 6px; align-items: center; padding: 6px 16px 14px; background: #0b2540; flex-wrap: wrap; }
 .vbar .seg { flex: 1 1 24px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.18); overflow: hidden; border: 0; padding: 0; cursor: pointer; }
-.vbar .seg i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--brand-2), #7ad7ff); }
+.vbar .seg i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--brand-2), #8fd3d8); }
 .vbar .seg.done i { width: 100%; } .vbar .seg.now i { width: 100%; transition: width 6.5s linear; }
 .vbtn { font: inherit; font-weight: 700; color: #fff; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); border-radius: 10px; padding: 7px 12px; cursor: pointer; }
 .vbtn:hover { background: rgba(255,255,255,.2); } .vbtn.play { background: linear-gradient(135deg, var(--brand-2), var(--brand)); border: 0; min-width: 76px; }
@@ -178,7 +178,7 @@ section { padding: 52px 0 6px; }
 @media (max-width: 700px) { .rc { transform-origin: center; } .rc:nth-child(n) { } .ring3d { width: 210px; } }
 @media (prefers-reduced-motion: reduce) { .ringwrap { height: auto; display: block; } .ring3d { width: auto; height: auto; display: grid; gap: 10px; } .rc { position: static; transform: none !important; } }
 </style>
-<link rel="stylesheet" href="theme.css?v=20">
+<link rel="stylesheet" href="theme.css?v=21">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -220,10 +220,10 @@ section { padding: 52px 0 6px; }
           <div class="a pop" style="--d:.9s"><span data-art="avoid" data-size="52"></span>Who should not take it</div><div class="m pop" style="--d:1.3s"><span data-art="mix" data-size="52"></span>What not to mix it with</div></div></div></div>
         <div class="sc"><div class="scn"><div class="paper"><b>FDA label</b><div class="ln" style="width:92%"></div><div class="ln" style="width:70%"></div><span class="hl">&hellip;the label&rsquo;s own words, highlighted as proof&hellip;</span><div class="ln" style="width:84%"></div></div>
           <div class="mock pop" style="--d:1s;margin-top:12px;color:var(--dose);font-weight:800">&#10003; Checked against the label text</div></div></div>
-        <div class="sc"><div class="scn"><div class="pillrow"><span class="p1" data-art="mix" data-size="64" style="color:#7ad7ff"></span><span class="p2" data-art="mix" data-size="64" style="color:#ffc857"></span>
-          <span class="warnpop" data-icon="warn" data-size="40" style="color:#ffc857"></span></div><div class="mock pop" style="--d:1.6s;font-weight:700">A label names the other medicine. Ask your pharmacist.</div></div></div>
+        <div class="sc"><div class="scn"><div class="pillrow"><span class="p1" data-art="mix" data-size="64" style="color:#8fd3d8"></span><span class="p2" data-art="mix" data-size="64" style="color:#d9a441"></span>
+          <span class="warnpop" data-icon="warn" data-size="40" style="color:#d9a441"></span></div><div class="mock pop" style="--d:1.6s;font-weight:700">A label names the other medicine. Ask your pharmacist.</div></div></div>
         <div class="sc"><div class="scn"><div class="waves"><i></i><i></i><i></i><span class="micbig" data-icon="mic" data-size="34"></span></div><div class="mock pop" style="--d:.6s;margin-top:12px">&ldquo;What is sertraline for?&rdquo;</div></div></div>
-        <div class="sc"><div class="scn"><span data-icon="shield" data-size="84" style="color:#7ad7ff"></span><div style="font-size:1.4rem;font-weight:800;margin-top:6px">Not medical advice</div><div style="opacity:.9">Always check with a pharmacist or doctor.<br>Emergency? Call 911.</div></div></div>
+        <div class="sc"><div class="scn"><span data-icon="shield" data-size="84" style="color:#8fd3d8"></span><div style="font-size:1.4rem;font-weight:800;margin-top:6px">Not medical advice</div><div style="opacity:.9">Always check with a pharmacist or doctor.<br>Emergency? Call 911.</div></div></div>
       </div>
       <div class="vcap" id="vcap" aria-live="polite"></div>
       <div class="vbar" id="vbar"><button type="button" class="vbtn play" id="vplay">Play</button><button type="button" class="vbtn" id="vprev" aria-label="Previous scene">&larr;</button><button type="button" class="vbtn" id="vnext" aria-label="Next scene">&rarr;</button>
@@ -388,7 +388,7 @@ section { padding: 52px 0 6px; }
   }
 })();
 </script>
-<script src="shell.js?v=8"></script>
+<script src="shell.js?v=9"></script>
 <script src="chat.js?v=5" defer></script>
 </body>
 </html>

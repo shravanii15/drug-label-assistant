@@ -13,7 +13,7 @@
 <title>Results: how often are the answers right, and which checks catch the wrong ones?</title>
 <meta name="description" content="Counts from the drug-label answers: how many passed the automatic checks, how many were not stated, and what has not been measured yet.">
 <style>
-:root { color-scheme: light; --ink: #191919; --ink-2: #5c5c5c; --grid: #e7e7e7; --border: rgba(11,11,11,0.12); --bar: #257de0; --bar-ink: #0f5bb0; --soft: #f5f7fa; --warn: #fbb315; --focus: #1757ac; }
+:root { color-scheme: light; --ink: #191919; --ink-2: #5c5c5c; --grid: #e7e7e7; --border: rgba(11,11,11,0.12); --bar: #0e7c86; --bar-ink: #0e7c86; --soft: #f5f7fa; --warn: #c98a1a; --focus: #1757ac; }
 * { box-sizing: border-box; }
 body { margin: 0; background: #fff; color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
 .wrap { max-width: 980px; margin: 0 auto; padding: 24px 16px 56px; }
@@ -41,12 +41,12 @@ ul.limits li { margin: 0 0 6px; }
 .none { background: var(--soft); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; }
 footer { color: var(--ink-2); font-size: .85rem; margin-top: 28px; }
 .bigs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 0 0 18px; }
-.bigs .bg { border-radius: 18px; padding: 16px 16px 14px; color: #fff; background: linear-gradient(135deg, #074e75, #0a6c9e); box-shadow: 0 10px 28px rgba(10,60,100,.18); }
-.bigs .bg:nth-child(2) { background: linear-gradient(135deg, #0a6c9e, #0f9a98); } .bigs .bg:nth-child(3) { background: linear-gradient(135deg, #1b7a4b, #12b3a8); } .bigs .bg:nth-child(4) { background: linear-gradient(135deg, #a35a00, #d98a1c); }
+.bigs .bg { border-radius: 18px; padding: 16px 16px 14px; color: #fff; background: linear-gradient(135deg, #0b2540, #0e7c86); box-shadow: 0 10px 28px rgba(10,60,100,.18); }
+.bigs .bg:nth-child(2) { background: linear-gradient(135deg, #0e7c86, #0f9a98); } .bigs .bg:nth-child(3) { background: linear-gradient(135deg, #1b7a4b, #0e7c86); } .bigs .bg:nth-child(4) { background: linear-gradient(135deg, #a35a00, #d98a1c); }
 .bigs b { display: block; font-size: 2.5rem; line-height: 1.05; font-variant-numeric: tabular-nums; } .bigs span { display: block; font-size: .9rem; opacity: .95; margin-top: 4px; } .bigs small { display: block; opacity: .8; font-size: .78rem; margin-top: 6px; }
 @media (max-width: 760px) { .bigs { grid-template-columns: repeat(2, 1fr); } }
 </style>
-<link rel="stylesheet" href="theme.css?v=20">
+<link rel="stylesheet" href="theme.css?v=21">
 </head>
 <body>
 <div class="wrap">
@@ -134,7 +134,7 @@ footer { color: var(--ink-2); font-size: .85rem; margin-top: 28px; }
     body.appendChild(tiles);
     var bar = el("div", "bar"); bar.setAttribute("role", "img");
     bar.setAttribute("aria-label", s.answer + " shown, " + s.unchecked + " held back, " + s.not_stated + " not stated");
-    [[s.answer, "#257de0"], [s.unchecked, "#fbb315"], [s.not_stated, "#b5b5b5"]].forEach(function (p) {
+    [[s.answer, "#0e7c86"], [s.unchecked, "#c98a1a"], [s.not_stated, "#b5b5b5"]].forEach(function (p) {
       var seg = el("i"); seg.style.width = (100 * p[0] / total) + "%"; seg.style.background = p[1]; bar.appendChild(seg);
     });
     body.appendChild(bar);
@@ -180,7 +180,8 @@ footer { color: var(--ink-2); font-size: .85rem; margin-top: 28px; }
   });
 })();
 </script>
-<script src="shell.js?v=8"></script>
+<script src="icons.js?v=17"></script>
+<script src="shell.js?v=9"></script>
 <script src="chat.js?v=5" defer></script>
 </body>
 </html>

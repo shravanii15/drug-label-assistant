@@ -13,10 +13,10 @@
 <title>Can I take these together? | Label Check</title>
 <meta name="description" content="Add the medicines you take. See where their FDA labels warn about each other. Not medical advice.">
 <style>
-:root { color-scheme: light; --ink: #14202b; --ink-2: #51606d; --grid: #e6ebf0; --border: rgba(20,32,43,0.12); --brand: #0f5bb0; --brand-2: #257de0; --tint: #eef5fd; --soft: #f6f8fa; --mark: #fff0b3; --focus: #1757ac;
+:root { color-scheme: light; --ink: #14202b; --ink-2: #51606d; --grid: #e6ebf0; --border: rgba(20,32,43,0.12); --brand: #0e7c86; --brand-2: #0e7c86; --tint: #eef5fd; --soft: #f6f8fa; --mark: #fff0b3; --focus: #1757ac;
   --warn: #a35a00; --warn-t: #fff3dd; --ok: #1b7a4b; --ok-t: #e7f6ee; --none: #6a7783; --none-t: #eef0f2; --bad: #b3261e; --bad-t: #fdecea; }
 * { box-sizing: border-box; }
-body { margin: 0; background: #f7f9fb; color: var(--ink); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+body { margin: 0; background: #f7f6f3; color: var(--ink); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
 a { color: var(--brand); }
 a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .top { background: #fff; border-bottom: 1px solid var(--grid); }
@@ -59,7 +59,7 @@ h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.1; letter-spacing: -0
 .pair.none .h { background: var(--none-t); } .pair.none .tag { background: #fff; color: var(--none); }
 .pair .b { padding: 6px 16px 14px; }
 .pair .src { margin: 10px 0 4px; font-size: .85rem; font-weight: 700; color: var(--ink-2); text-transform: capitalize; }
-.pair .q { margin: 0 0 6px; padding: 8px 12px; background: #f7f9fb; border-left: 3px solid var(--warn); border-radius: 4px; font-size: .95rem; overflow-wrap: anywhere; }
+.pair .q { margin: 0 0 6px; padding: 8px 12px; background: #f7f6f3; border-left: 3px solid var(--warn); border-radius: 4px; font-size: .95rem; overflow-wrap: anywhere; }
 .pair p.note { margin: 10px 0 0; color: var(--ink-2); font-size: .95rem; }
 mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1px; }
 .meds { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
@@ -77,7 +77,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
 footer { color: var(--ink-2); font-size: .82rem; padding: 10px 0 36px; }
 @media print { .top, .search, .try, .actions, .mine button, .safe + .panel:first-of-type { display: none !important; } body { background: #fff; } .panel, .pair, .med { break-inside: avoid; } }
 .webp { overflow: hidden; } .webp.example { opacity: .9; } .webp.example .edge { pointer-events: none; } .web { width: 100%; max-height: 440px; display: block; }
-.web .nb { fill: #fff; stroke: #0a6c9e; stroke-width: 3; filter: drop-shadow(0 8px 10px rgba(10,60,100,.22)); } .web .pl { fill: #cfe8f2; stroke: #0a6c9e; stroke-width: 2; } .web .pm { stroke: #0a6c9e; stroke-width: 2; }
+.web .nb { fill: #fff; stroke: #0e7c86; stroke-width: 3; filter: drop-shadow(0 8px 10px rgba(10,60,100,.22)); } .web .pl { fill: #cfe8f2; stroke: #0e7c86; stroke-width: 2; } .web .pm { stroke: #0e7c86; stroke-width: 2; }
 .web .lab { font: 700 15px "Segoe UI", sans-serif; fill: #0f2a3a; text-transform: capitalize; paint-order: stroke; stroke: #fff; stroke-width: 5px; }
 .web .node { animation: bob 5s ease-in-out infinite; } .web .node:nth-of-type(2n) { animation-delay: -2s; } @keyframes bob { 50% { transform: translateY(-5px); } }
 .web .edge { cursor: pointer; } .web .edge .ln { stroke: #b9c8d2; stroke-width: 3; stroke-dasharray: 3 7; stroke-linecap: round; } .web .edge .hit { stroke: transparent; stroke-width: 26; }
@@ -87,7 +87,7 @@ footer { color: var(--ink-2); font-size: .82rem; padding: 10px 0 36px; }
 .pair.flash { animation: flashp 1.6s ease-out; } @keyframes flashp { 0% { box-shadow: 0 0 0 0 rgba(217,138,28,.7); } 40% { box-shadow: 0 0 0 12px rgba(217,138,28,.25); } 100% { box-shadow: 0 0 0 0 rgba(217,138,28,0); } }
 @media (prefers-reduced-motion: reduce) { .web .node, .web .edge.w .ln, .pair.flash { animation: none; } }
 </style>
-<link rel="stylesheet" href="theme.css?v=20">
+<link rel="stylesheet" href="theme.css?v=21">
 </head>
 <body>
 <div class="top"><div class="wrap">
@@ -279,7 +279,7 @@ footer { color: var(--ink-2); font-size: .82rem; padding: 10px 0 36px; }
     .catch(function () { $("results").appendChild(el("div", "sum none", location.protocol === "file:" ? "Open this page through a web address, not by double-clicking the file." : "Could not load the medicine list. Check your connection and try again.")); });
 })();
 </script>
-<script src="shell.js?v=8"></script>
+<script src="shell.js?v=9"></script>
 <script src="chat.js?v=5" defer></script>
 </body>
 </html>

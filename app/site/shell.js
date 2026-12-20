@@ -23,10 +23,9 @@
   (function () {
     if (document.querySelector(".top")) return; var old = document.querySelector("nav.nav"); if (!old) return;
     var top = el("div", "top"), w = el("div", "wrap"), nav = el("nav", "nav"); nav.setAttribute("aria-label", "Pages");
-    var logo = el("a", "logo"); logo.href = "index.html"; logo.appendChild(el("span", "mark", "+")); logo.appendChild(document.createTextNode("Label Check")); nav.appendChild(logo);
+    var logo = el("a", "logo"); logo.href = "index.html"; var mk = el("span", "mark"); if (window.Icons) mk.appendChild(Icons.make("pill", 20)); else mk.textContent = "+"; logo.appendChild(mk); logo.appendChild(document.createTextNode("Label Check")); nav.appendChild(logo);
     Array.prototype.forEach.call(old.querySelectorAll("a"), function (a) { nav.appendChild(a); });
-    var cta = el("button", "cta", "Chat with us"); cta.type = "button"; cta.addEventListener("click", function () { if (window.LabelChat) window.LabelChat.open(); }); nav.appendChild(cta);
-    w.appendChild(nav); top.appendChild(w); old.parentNode.removeChild(old); document.body.insertBefore(top, bar.nextSibling);
+        w.appendChild(nav); top.appendChild(w); old.parentNode.removeChild(old); document.body.insertBefore(top, bar.nextSibling);
   })();
 
   /* One menu everywhere: the things a visitor uses first, with the evidence pages tucked under "For reviewers". */
