@@ -4,10 +4,7 @@
   if (/[?&]embed=1/.test(location.search)) return;
   if (window.__shell) return; window.__shell = true;
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
-  var bar = el("div", "lc-sos"); bar.setAttribute("role", "note");
-  bar.appendChild(document.createTextNode("Emergency? Call 911. "));
-  bar.appendChild(el("span", "", "Poison Control (US): 1-800-222-1222. Crisis line: call or text 988. This site is not medical advice."));
-  document.body.insertBefore(bar, document.body.firstChild);
+  var bar = { nextSibling: document.body.firstChild }; // the red emergency strip was removed; the numbers stay in the footer and the chat helper
   var f = el("footer", "lc-foot"), inn = el("div", "in");
   var c1 = el("div"); c1.appendChild(el("h4", "", "Label Check"));
   c1.appendChild(el("p", "", "Plain-word answers about prescription medicines, taken from official FDA drug labels. Every answer shows its proof."));
