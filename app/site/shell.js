@@ -10,7 +10,7 @@
   c1.appendChild(el("p", "", "Plain-word answers about prescription medicines, taken from official FDA drug labels. Every answer shows its proof."));
   c1.appendChild(el("p", "", "It does not diagnose, prescribe or replace a pharmacist or doctor."));
   var c2 = el("div"); c2.appendChild(el("h4", "", "Explore"));
-  [["Home", "index.html"], ["Find a medicine", "ask.html"], ["Check medicines together", "check.html"], ["Body map", "body.html"], ["Pill planner", "plan.html"], ["For reviewers: results", "results.html"], ["For reviewers: coverage", "coverage.html"]].forEach(function (l) { var a = el("a", "", l[0]); a.href = l[1]; c2.appendChild(a); });
+  [["Home", "index.html"], ["Find a medicine", "ask.html"], ["My medicines", "mine.html"], ["Check medicines together", "check.html"], ["Body map", "body.html"], ["Pill planner", "plan.html"], ["For reviewers: results", "results.html"], ["For reviewers: coverage", "coverage.html"]].forEach(function (l) { var a = el("a", "", l[0]); a.href = l[1]; c2.appendChild(a); });
   var c3 = el("div"); c3.appendChild(el("h4", "", "Need help now?"));
   var p = el("p"); p.appendChild(document.createTextNode("Emergency: ")); p.appendChild(el("span", "num", "911")); c3.appendChild(p);
   p = el("p"); p.appendChild(document.createTextNode("Poison Control: ")); p.appendChild(el("span", "num", "1-800-222-1222")); c3.appendChild(p);
@@ -34,7 +34,7 @@
     var nav = document.querySelector(".top nav.nav"); if (!nav) return;
     var page = location.pathname.split("/").pop() || "index.html", cta = nav.querySelector("button.cta"), logo = nav.querySelector(".logo");
     Array.prototype.forEach.call(nav.querySelectorAll("a"), function (a) { if (a !== logo) nav.removeChild(a); });
-    [["Home", "index.html"], ["Find a medicine", "ask.html"], ["Check together", "check.html"], ["Body map", "body.html"], ["Pill planner", "plan.html"], ["For reviewers", "results.html"]].forEach(function (l) {
+    [["Home", "index.html"], ["Find a medicine", "ask.html"], ["My medicines", "mine.html"], ["Body map", "body.html"], ["For reviewers", "results.html"]].forEach(function (l) {
       var a = el("a", "", l[1] === "results.html" ? "For reviewers" : l[0]); a.href = l[1]; if (page === l[1] || (l[1] === "results.html" && page === "coverage.html")) a.setAttribute("aria-current", "page"); if (l[1] === "results.html") a.className = "rev"; nav.insertBefore(a, cta || null);
     });
   })();
@@ -42,7 +42,7 @@
   (function () {
     if (document.querySelector(".hero")) { document.body.classList.add("lc-home"); return; }
     var h1 = document.querySelector("h1"); if (!h1) return;
-    var KICK = { "ask.html": "Find a medicine", "body.html": "Body map", "plan.html": "Pill planner", "check.html": "Check together", "results.html": "For reviewers", "coverage.html": "For reviewers" };
+    var KICK = { "ask.html": "Find a medicine", "body.html": "Body map", "plan.html": "Pill planner", "mine.html": "My medicines", "check.html": "Check together", "results.html": "For reviewers", "coverage.html": "For reviewers" };
     var page = (location.pathname.split("/").pop() || "index.html"), band = el("div", "lc-band"), inn = el("div", "in");
     var k = el("div", "kick", KICK[page] || "Label Check"); inn.appendChild(k);
     var nx = h1.nextElementSibling, sub = nx && nx.tagName === "P" && /lead|sub/.test(nx.className) ? nx : null;

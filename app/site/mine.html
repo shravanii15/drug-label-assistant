@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My medicines | Label Check</title>
+<meta name="description" content="Keep your medicines in one place: plain answers, your daily schedule, questions for your pharmacist and a printable card. Saved in your browser only.">
+<style>
+:root { --ink:#0f2a3a; --ink-2:#4d6475; --grid:#dfeaf0; --brand:#0a6c9e; --brand-2:#12b3a8; --brand-d:#074e75; --tint:#e8f4f9; --soft:#f2f8fb; --focus:#0a4f7a; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); font: 17px/1.55 "Inter","Segoe UI",system-ui,sans-serif; }
+a { color: var(--brand); } a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.nav a { color: var(--ink-2); } .nav a[aria-current="page"] { color: var(--ink); border-bottom: 2px solid var(--brand-2); font-weight: 700; }
+.panel { background: #fff; border: 1px solid var(--grid); border-radius: 22px; padding: 22px; box-shadow: 0 12px 36px rgba(10,60,100,.09); margin: 20px 0; position: relative; }
+.panel h2 { margin: 0 0 4px; font-size: 1.35rem; } .panel > p.sub { margin: 0 0 14px; color: var(--ink-2); }
+.addrow { position: relative; display: flex; gap: 10px; flex-wrap: wrap; }
+.addrow input { flex: 1 1 280px; font: inherit; font-size: 1.05rem; padding: 12px 14px; border: 2px solid #b7c9d6; border-radius: 14px; }
+.btn { font: inherit; font-weight: 800; color: #fff; border: 0; border-radius: 14px; padding: 0 20px; min-height: 48px; cursor: pointer; background: linear-gradient(135deg, var(--brand), var(--brand-2)); text-decoration: none; display: inline-flex; align-items: center; }
+.btn.ghost { background: #fff; color: var(--brand-d); border: 1px solid var(--grid); font-weight: 700; }
+.sugg { position: absolute; top: 56px; left: 0; right: 0; max-width: 560px; z-index: 20; background: #fff; border: 1px solid var(--grid); border-radius: 14px; box-shadow: 0 16px 36px rgba(15,42,58,.2); overflow: hidden; } .sugg[hidden] { display: none; }
+.sugg button { display: block; width: 100%; text-align: left; font: inherit; background: #fff; border: 0; border-bottom: 1px solid var(--grid); padding: 10px 14px; cursor: pointer; text-transform: capitalize; } .sugg button:hover { background: var(--tint); }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; align-items: center; color: var(--ink-2); font-size: .92rem; }
+.chip { font: inherit; font-size: .92rem; background: #fff; border: 1px solid var(--grid); border-radius: 999px; padding: 6px 14px; cursor: pointer; } .chip:hover { background: var(--tint); border-color: var(--brand-2); }
+.shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.med { border: 1px solid var(--grid); border-radius: 18px; padding: 16px; background: linear-gradient(160deg, #fff, var(--soft)); display: flex; flex-direction: column; gap: 8px; animation: rise .4s both; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.med h3 { margin: 0; text-transform: capitalize; font-size: 1.25rem; display: flex; align-items: center; gap: 10px; } .med h3 span.ic { width: 38px; height: 38px; border-radius: 12px; background: var(--brand); color: #fff; display: grid; place-items: center; flex: 0 0 38px; }
+.med .g { margin: 0; color: var(--brand); font-weight: 700; } .med .use { margin: 0; color: var(--ink); font-size: .95rem; }
+.times { display: flex; gap: 6px; flex-wrap: wrap; } .times button { font: inherit; font-size: .82rem; font-weight: 700; border: 1px solid var(--grid); background: #fff; color: var(--ink-2); border-radius: 999px; padding: 5px 11px; cursor: pointer; }
+.times button[aria-pressed="true"] { color: #fff; border-color: transparent; background: var(--c); } .t0 { --c: #f0a01a; } .t1 { --c: #12b3a8; } .t2 { --c: #e8683f; } .t3 { --c: #5b5fd6; }
+.med .row { display: flex; gap: 12px; align-items: center; margin-top: auto; font-size: .92rem; } .med .row button { border: 0; background: none; color: var(--ink-2); cursor: pointer; text-decoration: underline; font: inherit; font-size: .9rem; }
+.day { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; } .slot { border: 2px solid var(--c); border-radius: 16px; overflow: hidden; background: #fff; min-height: 120px; } .slot h4 { margin: 0; padding: 8px 12px; background: var(--c); color: #fff; font-size: .95rem; } .slot ul { list-style: none; margin: 0; padding: 10px 12px; display: grid; gap: 6px; } .slot li { text-transform: capitalize; font-weight: 700; } .slot .none { color: #8aa0ae; font-weight: 500; text-transform: none; }
+.qs { counter-reset: q; display: grid; gap: 10px; padding: 0; list-style: none; margin: 0; } .qs li { counter-increment: q; background: var(--soft); border: 1px solid var(--grid); border-radius: 14px; padding: 12px 14px 12px 50px; position: relative; } .qs li::before { content: counter(q); position: absolute; left: 14px; top: 12px; width: 26px; height: 26px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: .9rem; } .qs q { color: var(--ink-2); font-style: italic; quotes: "\201C" "\201D"; } .qs small { display: block; color: var(--ink-2); margin-top: 2px; }
+.tools { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.empty { text-align: center; padding: 26px 10px; color: var(--ink-2); } .empty svg { color: var(--brand-2); }
+.warn { background: #fff3dd; border-radius: 14px; padding: 12px 14px; color: #6b3d00; margin: 0 0 8px; }
+@media (max-width: 900px) { .day { grid-template-columns: repeat(2, 1fr); } } @media (max-width: 520px) { .day { grid-template-columns: 1fr; } }
+@media print { .noprint { display: none !important; } .panel { box-shadow: none; } body { font-size: 14px; } .top, .lc-band, .lc-foot { display: none; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+<link rel="stylesheet" href="theme.css?v=16">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <nav class="nav" aria-label="Pages"><a class="logo" href="index.html"><span class="mark" data-icon="pill" data-size="20"></span>Label Check</a>
+    <a href="index.html">Home</a><button class="cta" type="button" id="navchat">Chat with us</button></nav>
+</div></header>
+<main class="wrap">
+  <h1>My medicines</h1>
+  <p class="lead">Keep everything you take in one place. Saved only in this browser. Nothing is sent anywhere.</p>
+  <div class="warn noprint"><b>Not medical advice.</b> This arranges what you tell it and quotes the official labels. Follow your doctor&rsquo;s and pharmacist&rsquo;s instructions and the label on your bottle.</div>
+
+  <div class="panel noprint">
+    <h2>Add a medicine</h2>
+    <div class="addrow"><input id="q" type="search" autocomplete="off" aria-label="Medicine name" placeholder="Type a medicine or a brand name, like Zoloft"><div class="sugg" id="sugg" hidden></div></div>
+    <div class="chips" id="ex"><span>Or start with an example:</span></div>
+  </div>
+
+  <div class="panel" id="shelfp"><h2>On my shelf</h2><p class="sub" id="shelfsub"></p><div class="shelf" id="shelf"></div></div>
+  <div class="panel" id="dayp"><h2>My day</h2><p class="sub">Tap the time chips on a medicine to place it in your day.</p><div class="day" id="day"></div></div>
+  <div class="panel" id="qp"><h2>Questions to ask my pharmacist</h2><p class="sub">Written from the official labels of what is on your shelf. Bring them to your next visit.</p><ol class="qs" id="qs"></ol></div>
+  <div class="tools noprint" id="tools"><a class="btn" id="chk" href="check.html">See how they interact</a><button class="btn ghost" type="button" id="print">Print my card</button><button class="btn ghost" type="button" id="copy">Copy a link to my list</button><button class="btn ghost" type="button" id="clear">Clear my shelf</button></div>
+  <p class="sub" style="font-size:.9rem;color:#4d6475;margin:16px 0 40px">Questions are built from label text by code: the first warning each label gives, and any label that names another medicine on your shelf. They are prompts for a conversation, not findings.</p>
+</main>
+<script src="icons.js?v=17"></script>
+<script src="search.js?v=14"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (i) { return document.getElementById(i); };
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }
+  var KEY = "lc_plan", SL = ["Morning", "Midday", "Evening", "Bedtime"], DRUGS = [], PLAIN = {}, CARDS = [], PASS = {}, plan = load();
+  function load() { try { var p = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(p) ? p.filter(function (x) { return x && typeof x.drug === "string" && Array.isArray(x.t); }) : []; } catch (e) { return []; } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(plan)); } catch (e) {} }
+  function find(n) { n = String(n).toLowerCase(); return DRUGS.filter(function (d) { return d.drug === n; })[0]; }
+  function get(u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
+  function sentence(t, n) { t = String(t).replace(/\s*\[[\d,\s]+\]/g, "").replace(/\s+/g, " ").replace(/^(\d+(\.\d+)?\s*)?(DRUG INTERACTIONS|CONTRAINDICATIONS|INDICATIONS\s*(AND|&)\s*USAGE|DOSAGE\s*(AND|&)\s*ADMINISTRATION)[:\s]*/i, "").trim(); var m = t.match(/^(.+?[.!?])(\s|$)/), s = m ? m[1] : t; return s.length > (n || 170) ? s.slice(0, n || 170).replace(/\s+\S*$/, "") + "\u2026" : s; }
+
+  /* add */
+  var inp = $("q"), sugg = $("sugg");
+  function add(d, t) { var ex = plan.filter(function (p) { return p.drug === d.drug; })[0]; if (!ex) plan.push({ drug: d.drug, t: t || [] }); save(); render(); }
+  inp.addEventListener("input", function () {
+    var q = inp.value.trim(); sugg.textContent = ""; if (q.length < 2 || !DRUGS.length) { sugg.hidden = true; return; }
+    var res = LabelSearch.findDrugs(q, DRUGS, 12).filter(function (r) { return r.kind === "name" || r.kind === "brand"; }).slice(0, 5); if (!res.length) { sugg.hidden = true; return; }
+    res.forEach(function (r) { var b = el("button", "", r.drug.drug + (r.kind === "brand" ? " (brand name)" : "") + (PLAIN[r.drug.drug] ? " \u2013 " + PLAIN[r.drug.drug] : "")); b.type = "button"; b.addEventListener("mousedown", function (e) { e.preventDefault(); add(r.drug); inp.value = ""; sugg.hidden = true; }); sugg.appendChild(b); }); sugg.hidden = false;
+  });
+  inp.addEventListener("blur", function () { sugg.hidden = true; });
+  inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { var f = sugg.querySelector("button"); if (f) { e.preventDefault(); f.dispatchEvent(new MouseEvent("mousedown")); } } });
+  [["Zoloft + ibuprofen + warfarin", [["sertraline", [0]], ["ibuprofen", [1, 2]], ["warfarin", [2]]]], ["Lisinopril + naproxen", [["lisinopril", [0]], ["naproxen", [1]]]]].forEach(function (ex) { var b = el("button", "chip", ex[0]); b.type = "button"; b.addEventListener("click", function () { ex[1].forEach(function (x) { var d = find(x[0]); if (d) add(d, x[1]); }); }); $("ex").appendChild(b); });
+
+  /* shelf */
+  function drawShelf() {
+    var box = $("shelf"); box.textContent = "";
+    if (!plan.length) { var e = el("div", "empty"); e.appendChild(Icons.make("pill", 40)); e.appendChild(el("p", "", "Nothing here yet. Add a medicine above, or use \u201cAdd to my medicines\u201d on any medicine page.")); box.appendChild(e); return; }
+    plan.forEach(function (p, idx) {
+      var d = find(p.drug), c = el("div", "med"); c.style.animationDelay = (idx * 60) + "ms";
+      var h = el("h3"), ic = el("span", "ic"); ic.appendChild(Icons.make("pill", 20)); h.appendChild(ic); h.appendChild(document.createTextNode(p.drug)); c.appendChild(h);
+      if (PLAIN[p.drug]) c.appendChild(el("p", "g", PLAIN[p.drug]));
+      var u = el("p", "use", ""); c.appendChild(u);
+      if (d && CARDS.indexOf(p.drug) >= 0) get("data/cards/" + encodeURIComponent(d.file) + ".json").then(function (card) { var a = card && card.answers.filter(function (x) { return x.qid === "use" && x.state === "answer"; })[0]; if (a) u.textContent = sentence(a.text, 130); });
+      var t = el("div", "times noprint"); SL.forEach(function (n, i) { var b = el("button", "t" + i, n); b.type = "button"; b.setAttribute("aria-pressed", String(p.t.indexOf(i) >= 0)); b.addEventListener("click", function () { var k = p.t.indexOf(i); if (k >= 0) p.t.splice(k, 1); else p.t.push(i); save(); render(true); }); t.appendChild(b); }); c.appendChild(t);
+      var r = el("div", "row noprint"), a = el("a", "", "All four answers"); a.href = "ask.html?drug=" + encodeURIComponent(p.drug); r.appendChild(a);
+      var x = el("button", "", "Remove"); x.type = "button"; x.addEventListener("click", function () { plan = plan.filter(function (q) { return q !== p; }); save(); render(); }); r.appendChild(x); c.appendChild(r); box.appendChild(c);
+    });
+    $("shelfsub").textContent = plan.length + (plan.length === 1 ? " medicine." : " medicines.");
+  }
+  function drawDay() {
+    var box = $("day"); box.textContent = ""; $("dayp").hidden = !plan.length;
+    SL.forEach(function (n, i) { var s = el("div", "slot t" + i); s.appendChild(el("h4", "", n)); var ul = el("ul"), any = false; plan.forEach(function (p) { if (p.t.indexOf(i) >= 0) { any = true; ul.appendChild(el("li", "", p.drug)); } }); if (!any) ul.appendChild(el("li", "none", "Nothing")); s.appendChild(ul); box.appendChild(s); });
+  }
+  /* pharmacist questions, from label text */
+  function loadPass(d) { if (PASS[d.file]) return Promise.resolve(PASS[d.file]); return get("data/passages/" + encodeURIComponent(d.file) + ".json").then(function (x) { if (x) PASS[d.file] = x; return x; }); }
+  function namesOf(d) { var n = [d.drug]; (d.brands || []).forEach(function (b) { n.push(b); }); return n; }
+  function drawQs() {
+    var ol = $("qs"); ol.textContent = ""; $("qp").hidden = !plan.length; if (!plan.length) return;
+    var ds = plan.map(function (p) { return find(p.drug); }).filter(Boolean);
+    Promise.all(ds.map(loadPass)).then(function (all) {
+      ol.textContent = "";
+      function item(q, why) { var li = el("li"); li.appendChild(el("b", "", q)); if (why) { var s = el("small"); s.appendChild(document.createTextNode(why)); li.appendChild(s); } ol.appendChild(li); }
+      var seen = {};
+      ds.forEach(function (d, i) {
+        var ps = all[i] ? all[i].passages : []; if (!ps.length) return;
+        var contra = ps.filter(function (p) { return /contraindications/.test(p.s); })[0];
+        if (contra) item("Does this warning about " + d.drug + " apply to me?", "Its label says: \u201c" + sentence(contra.t, 200) + "\u201d");
+        ds.forEach(function (o, j) { if (j === i || seen[[d.drug, o.drug].sort().join("|")]) return; var hit = LabelSearch.sentencesMentioning(ps, namesOf(o), 1)[0]; if (hit) { seen[[d.drug, o.drug].sort().join("|")] = 1; } if (hit) item("Is it safe for me to take " + d.drug + " together with " + o.drug + "?", "The " + d.drug + " label mentions " + o.drug + ": \u201c" + sentence(hit.text, 200) + "\u201d"); });
+      });
+      item("Are the times and doses I use for each medicine right for me?", "Bring this list. Only your prescriber can answer that.");
+      item("Is there anything I take (vitamins, herbal products, alcohol) that I should add to this list?", "");
+    });
+  }
+  function render(light) { drawShelf(); drawDay(); if (!light) drawQs(); $("chk").href = "check.html" + (plan.length > 1 ? "?m=" + plan.map(function (p) { return encodeURIComponent(p.drug); }).join(",") : ""); $("tools").hidden = !plan.length; }
+  $("print").addEventListener("click", function () { window.print(); });
+  $("copy").addEventListener("click", function () { var u = new URL(location.href); u.search = ""; u.searchParams.set("m", plan.map(function (p) { return p.drug + (p.t.length ? ":" + p.t.join("") : ""); }).join(",")); if (navigator.clipboard) navigator.clipboard.writeText(u.toString()).then(function () { $("copy").textContent = "Link copied"; }); });
+  $("clear").addEventListener("click", function () { if (plan.length && confirm("Remove everything from your shelf?")) { plan = []; save(); render(); } });
+  $("navchat").addEventListener("click", function () { if (window.LabelChat) window.LabelChat.open(); });
+  Icons.fill(); render();
+  Promise.all([get("data/drugs.json"), get("data/plain.json"), get("data/cards_index.json")]).then(function (r) {
+    DRUGS = r[0] ? r[0].drugs : []; PLAIN = r[1] || {}; CARDS = r[2] ? r[2].drugs : [];
+    var m = new URLSearchParams(location.search).get("m");
+    if (m) { m.split(",").forEach(function (x) { var parts = x.split(":"), d = find(parts[0]); if (d && !plan.filter(function (p) { return p.drug === d.drug; })[0]) plan.push({ drug: d.drug, t: (parts[1] || "").split("").map(Number).filter(function (n) { return n >= 0 && n < 4; }) }); }); save(); history.replaceState(null, "", location.pathname); }
+    render();
+  });
+})();
+</script>
+<script src="shell.js?v=7"></script>
+<script src="chat.js?v=4" defer></script>
+</body>
+</html>

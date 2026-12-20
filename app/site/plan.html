@@ -41,7 +41,7 @@ a { color: var(--brand); } a:focus-visible, button:focus-visible, input:focus-vi
 @media print { .panel.add, .tools, .warn { display: none; } .slot .lid { transform: none; } .slot .base { box-shadow: none; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
-<link rel="stylesheet" href="theme.css?v=5">
+<link rel="stylesheet" href="theme.css?v=16">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -65,7 +65,7 @@ a { color: var(--brand); } a:focus-visible, button:focus-visible, input:focus-vi
     <div class="tools"><button class="btn ghost" type="button" id="print">Print my list</button><a class="btn ghost" id="chk" href="check.html" style="display:inline-flex;align-items:center;text-decoration:none">Check them together</a><button class="btn ghost" type="button" id="clear">Clear all</button></div>
   </div>
 </main>
-<script src="icons.js?v=16"></script>
+<script src="icons.js?v=17"></script>
 <script src="search.js?v=14"></script>
 <script>
 (function () {
@@ -111,7 +111,7 @@ a { color: var(--brand); } a:focus-visible, button:focus-visible, input:focus-vi
   fetch("data/drugs.json").then(function (r) { return r.json(); }).then(function (d) { DRUGS = d.drugs; }).catch(function () {});
 })();
 </script>
-<script src="shell.js?v=6"></script>
+<script src="shell.js?v=7"></script>
 <script src="chat.js?v=4" defer></script>
 </body>
 </html>

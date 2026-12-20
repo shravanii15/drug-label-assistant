@@ -135,7 +135,7 @@ section { padding: 52px 0 6px; }
 @keyframes ring { from { transform: scale(.4); opacity: .9; } to { transform: scale(1.1); opacity: 0; } }
 .micbig { width: 76px; height: 76px; border-radius: 50%; background: linear-gradient(135deg, var(--brand-2), var(--brand)); display: grid; place-items: center; color: #fff; z-index: 1; }
 
-.services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .svc.s5 .pic { background: #fde6ea; color: #c0182f; } .svc.s6 .pic { background: #e5eaff; color: #3a4fd6; }
 .svc { display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: inherit; border: 1px solid var(--grid); border-radius: 22px; padding: 20px; background: #fff; transition: transform .2s, box-shadow .2s; }
 .svc:hover { transform: translateY(-6px); box-shadow: 0 22px 44px rgba(10,60,100,.14); }
@@ -171,7 +171,7 @@ section { padding: 52px 0 6px; }
 @media (max-width: 700px) { .rc { transform-origin: center; } .rc:nth-child(n) { } .ring3d { width: 210px; } }
 @media (prefers-reduced-motion: reduce) { .ringwrap { height: auto; display: block; } .ring3d { width: auto; height: auto; display: grid; gap: 10px; } .rc { position: static; transform: none !important; } }
 </style>
-<link rel="stylesheet" href="theme.css?v=15">
+<link rel="stylesheet" href="theme.css?v=16">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -225,12 +225,11 @@ section { padding: 52px 0 6px; }
   </section>
 
   <section class="reveal" aria-labelledby="h-svc">
-    <div class="sec-h"><span class="tag">What you can do</span><h2 id="h-svc">Your tools</h2></div>
+    <div class="sec-h"><span class="tag">What you can do</span><h2 id="h-svc">What you can do</h2></div>
     <div class="services">
       <a class="svc s1" href="ask.html"><span class="pic" data-art="use" data-size="46"></span><h3>Find a medicine</h3><p>Search by name, brand or problem. Four colour-coded answers and the proof.</p><span class="more">Open &rarr;</span></a>
-      <a class="svc s2" href="check.html"><span class="pic" data-art="mix" data-size="46"></span><h3>Check together</h3><p>Taking several? See where their labels warn about each other. Print a sheet for your pharmacist.</p><span class="more">Open &rarr;</span></a>
+      <a class="svc s2" href="mine.html"><span class="pic" data-art="mix" data-size="46"></span><h3>My medicines</h3><p>Keep what you take in one place: answers, your daily schedule, interactions and questions for your pharmacist.</p><span class="more">Open my shelf &rarr;</span></a>
       <a class="svc s3" href="#" id="svc-chat"><span class="pic" data-icon="help" data-size="30"></span><h3>Chat helper</h3><p>Ask in plain words, or talk. It answers only from label text and knows emergency numbers.</p><span class="more">Start chat &rarr;</span></a>
-      <a class="svc s6" href="plan.html"><span class="pic" data-icon="clock" data-size="30"></span><h3>Pill planner</h3><p>Drop your medicines into a morning-to-bedtime pillbox. Saved only in your browser.</p><span class="more">Plan my day &rarr;</span></a>
     </div>
   </section>
 
@@ -239,7 +238,7 @@ section { padding: 52px 0 6px; }
 </div>
 </main>
 
-<script src="icons.js?v=16"></script>
+<script src="icons.js?v=17"></script>
 <script src="art.js?v=14"></script>
 <script src="search.js?v=14"></script>
 <script src="voice.js?v=2"></script>
@@ -381,7 +380,7 @@ section { padding: 52px 0 6px; }
   }
 })();
 </script>
-<script src="shell.js?v=6"></script>
+<script src="shell.js?v=7"></script>
 <script src="chat.js?v=4" defer></script>
 </body>
 </html>
