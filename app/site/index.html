@@ -2,7 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b2540">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Label Check">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>Label Check: understand your medicine in plain words</title>
 <meta name="description" content="Search a medicine or a health problem. Get four plain answers from the official FDA label, with the proof. Not medical advice.">
 <style>
@@ -25,7 +32,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 
 .hsplit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: center; } .hleft h1 { font-size: clamp(2.1rem, 4.4vw, 3.3rem); margin-top: 0; } .hright .bodyframe { height: 740px; border: 0; background: transparent; box-shadow: none; border-radius: 0; }
 .three { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 10px; color: var(--ink-2); } .three li { display: flex; gap: 10px; align-items: center; } .three li span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--tint); color: var(--brand); flex: 0 0 34px; } .three b { color: var(--ink); }
-@media (max-width: 900px) { .hsplit { grid-template-columns: 1fr; } .hright .bodyframe { height: 760px; } }
+@media (max-width: 900px) { .hsplit { grid-template-columns: minmax(0, 1fr); } .hsplit > * { min-width: 0; } .hright .bodyframe { height: 760px; } }
 .hcenter { max-width: 760px; margin: 0 auto; text-align: center; } .hcenter .lead { margin-left: auto; margin-right: auto; } .hcenter .chips { justify-content: center; } .hcenter h1 { font-size: clamp(2.1rem, 5vw, 3.3rem); }
 .hero { position: relative; overflow: hidden; background: radial-gradient(900px 480px at 85% 10%, #d6f3ef 0%, transparent 60%), radial-gradient(800px 500px at 0% 0%, #dcebfb 0%, transparent 60%), linear-gradient(180deg, #f3fafc, #fff); padding: 28px 0 24px; }
 .split { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 40px; align-items: center; }
@@ -171,7 +178,7 @@ section { padding: 52px 0 6px; }
 @media (max-width: 700px) { .rc { transform-origin: center; } .rc:nth-child(n) { } .ring3d { width: 210px; } }
 @media (prefers-reduced-motion: reduce) { .ringwrap { height: auto; display: block; } .ring3d { width: auto; height: auto; display: grid; gap: 10px; } .rc { position: static; transform: none !important; } }
 </style>
-<link rel="stylesheet" href="theme.css?v=16">
+<link rel="stylesheet" href="theme.css?v=19">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -182,6 +189,7 @@ section { padding: 52px 0 6px; }
 
 <main>
 <div class="hero">
+  <svg class="ecg" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30H300l12-14 14 36 14-30 10 8H700l12-14 14 36 14-30 10 8H1200"/></svg>
   <div class="wrap"><div class="hsplit">
     <div class="hleft">
       <h1>Understand your medicine, <em>in plain words.</em></h1>
@@ -380,7 +388,7 @@ section { padding: 52px 0 6px; }
   }
 })();
 </script>
-<script src="shell.js?v=7"></script>
-<script src="chat.js?v=4" defer></script>
+<script src="shell.js?v=8"></script>
+<script src="chat.js?v=5" defer></script>
 </body>
 </html>

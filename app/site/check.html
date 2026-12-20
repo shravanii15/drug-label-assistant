@@ -2,7 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b2540">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Label Check">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>Can I take these together? | Label Check</title>
 <meta name="description" content="Add the medicines you take. See where their FDA labels warn about each other. Not medical advice.">
 <style>
@@ -80,7 +87,7 @@ footer { color: var(--ink-2); font-size: .82rem; padding: 10px 0 36px; }
 .pair.flash { animation: flashp 1.6s ease-out; } @keyframes flashp { 0% { box-shadow: 0 0 0 0 rgba(217,138,28,.7); } 40% { box-shadow: 0 0 0 12px rgba(217,138,28,.25); } 100% { box-shadow: 0 0 0 0 rgba(217,138,28,0); } }
 @media (prefers-reduced-motion: reduce) { .web .node, .web .edge.w .ln, .pair.flash { animation: none; } }
 </style>
-<link rel="stylesheet" href="theme.css?v=16">
+<link rel="stylesheet" href="theme.css?v=19">
 </head>
 <body>
 <div class="top"><div class="wrap">
@@ -272,7 +279,7 @@ footer { color: var(--ink-2); font-size: .82rem; padding: 10px 0 36px; }
     .catch(function () { $("results").appendChild(el("div", "sum none", location.protocol === "file:" ? "Open this page through a web address, not by double-clicking the file." : "Could not load the medicine list. Check your connection and try again.")); });
 })();
 </script>
-<script src="shell.js?v=7"></script>
-<script src="chat.js?v=4" defer></script>
+<script src="shell.js?v=8"></script>
+<script src="chat.js?v=5" defer></script>
 </body>
 </html>

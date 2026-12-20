@@ -2,7 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b2540">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Label Check">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>Body map: tap where it hurts | Label Check</title>
 <meta name="description" content="Tap a part of the body to see common health problems and the medicines whose FDA labels mention them. Not medical advice.">
 <style>
@@ -14,12 +21,12 @@ a { color: var(--brand); } a:focus-visible, button:focus-visible { outline: 3px 
 .nav a[aria-current="page"] { color: var(--ink); border-bottom: 2px solid var(--brand-2); font-weight: 700; } .nav a { color: var(--ink-2); }
 .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: center; padding: 30px 0 10px; }
 .stage { perspective: 1100px; display: grid; place-items: center; min-height: 600px; position: relative; }
-.stage::before { content: ""; position: absolute; width: 420px; height: 420px; max-width: 90%; border-radius: 50%; background: radial-gradient(circle, rgba(18,179,168,.3), transparent 65%); }
+.stage::before { content: ""; position: absolute; width: 420px; height: 420px; max-width: 90%; border-radius: 50%; background: radial-gradient(circle, rgba(14,124,134,.16), transparent 65%); }
 .rig { position: relative; width: 300px; height: 580px; transform-style: preserve-3d; transition: transform .25s ease-out; }
 .rig svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .layer1 { transform: translateZ(0); } .layer2 { transform: translateZ(26px); opacity: .95; filter: drop-shadow(0 4px 5px rgba(10,60,100,.25)); } .layer3 { transform: translateZ(60px); }
 .shadow { position: absolute; left: 50px; right: 50px; bottom: -30px; height: 30px; border-radius: 50%; background: radial-gradient(rgba(10,60,100,.3), transparent 70%); transform: translateZ(-60px) rotateX(70deg); }
-.rig { --sk1: #f6d8c4; --sk2: #e6b898; --skl: #c88e6c; --hair: #4a3426; --tee: #12b3a8; --pants: #3d5a80; }
+.rig { --sk1: #efe9e1; --sk2: #d3cabd; --skl: #a79c8e; --hair: #4a3426; --tee: #12b3a8; --pants: #3d5a80; }
 .rig.m { --hair: #2e2924; --tee: #3a6fe0; --pants: #2f3b4d; }
 .body-shape { fill: url(#skin); stroke: var(--skl); stroke-width: 2.2; stroke-linejoin: round; }
 .ear { fill: var(--sk1); stroke: var(--skl); stroke-width: 1.4; }
@@ -27,13 +34,15 @@ a { color: var(--brand); } a:focus-visible, button:focus-visible { outline: 3px 
 .clothes, .hair, .face, .skinbody, .organ { transition: opacity .55s; }
 .rig.inside .clothes { opacity: 0; } .rig.inside .hair { opacity: .16; } .rig.inside .face { opacity: .2; } .rig.inside .skinbody { opacity: .4; }
 .rig.outside .organ { opacity: 0; }
+.heartbeat { transform-box: fill-box; transform-origin: center; animation: beat 1.3s ease-in-out infinite; } @keyframes beat { 0%, 100% { transform: scale(1); } 14% { transform: scale(1.14); } 28% { transform: scale(1); } 42% { transform: scale(1.08); } }
+.sweep { fill: none; stroke: rgba(14,124,134,.6); stroke-width: 2; opacity: 0; } .rig.inside .sweep { opacity: 1; animation: sweep 4.5s ease-in-out infinite; } @keyframes sweep { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(520px); } }
 
 .scan { fill: none; stroke: rgba(18,179,168,.55); stroke-width: 2; animation: scan 4.5s ease-in-out infinite; }
 @keyframes scan { 0%, 100% { transform: translateY(0); opacity: .2; } 50% { transform: translateY(540px); opacity: .9; } }
 .spot { cursor: pointer; }
-.spot .core { fill: #ff6b4a; stroke: #fff; stroke-width: 3; transition: r .15s, fill .15s; }
-.spot .ring { fill: none; stroke: #ff6b4a; stroke-width: 2.5; transform-box: fill-box; transform-origin: center; animation: ping 2.2s infinite; }
-.spot:hover .core, .spot.on .core { fill: #0a6c9e; } .spot.on .ring { stroke: #0a6c9e; }
+.spot .core { fill: #0b2540; stroke: #fff; stroke-width: 3; transition: r .15s, fill .15s; }
+.spot .ring { fill: none; stroke: #0e7c86; stroke-width: 2.5; transform-box: fill-box; transform-origin: center; animation: ping 2.2s infinite; }
+.spot:hover .core, .spot.on .core { fill: #0e7c86; } .spot.on .ring { stroke: #0e7c86; }
 @keyframes ping { from { transform: scale(.7); opacity: .7; } to { transform: scale(1.7); opacity: 0; } }
 .spot text { font: 700 13px "Segoe UI", sans-serif; fill: #074e75; paint-order: stroke; stroke: #fff; stroke-width: 4px; pointer-events: none; }
 .side { background: #fff; border: 1px solid var(--grid); border-radius: 24px; padding: 24px; box-shadow: 0 16px 44px rgba(10,60,100,.1); min-height: 420px; }
@@ -59,7 +68,7 @@ html.lc-embed .side { min-height: 0; }
 html.lc-compact .grid { grid-template-columns: 1fr; padding: 0; } html.lc-compact .stage { min-height: 560px; } html.lc-compact .side { position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 40; min-height: 0; max-height: 48%; overflow: auto; padding: 16px; box-shadow: 0 -8px 40px rgba(10,60,100,.25); } html.lc-compact .side.empty { display: none; } html.lc-compact .side h2 { font-size: 1.3rem; } html.lc-compact .hint { display: none; } html.lc-compact .probs { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 html.lc-mini .side, html.lc-mini .turn { display: none; } html.lc-mini .stage { min-height: 0; padding: 0; display: block; width: 300px; height: 580px; } html.lc-mini .stage::before { display: none; } html.lc-mini .rig { margin: 0; } html.lc-mini .grid { grid-template-columns: 1fr; padding: 0; } html.lc-mini body { overflow: hidden; background: transparent; } html.lc-mini main.wrap { padding: 0; }
 </style>
-<link rel="stylesheet" href="theme.css?v=16">
+<link rel="stylesheet" href="theme.css?v=19">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -80,36 +89,15 @@ html.lc-mini .side, html.lc-mini .turn { display: none; } html.lc-mini .stage { 
               <clipPath id="clipbody"><use href="#half"/><use href="#half" transform="translate(300,0) scale(-1,1)"/></clipPath>
             </defs>
             <ellipse cx="150" cy="572" rx="86" ry="9" fill="rgba(10,60,100,.12)"/>
-            <g class="hair" id="hbW"><path d="M110 58C102 12 198 12 190 58C196 94 204 132 208 170C180 162 120 162 92 170C96 132 104 94 110 58Z"/></g>
             <g class="skinbody"><g class="body-shape"><use href="#half"/><use href="#half" transform="translate(300,0) scale(-1,1)"/></g><path d="M150 17V348" style="stroke:var(--sk1)" stroke-width="3.4" fill="none"/></g>
             <g fill="none" style="stroke:var(--skl)" stroke-width="1.3" stroke-linecap="round"><path id="hl" d="M257 372V387M263 371V389M249 372V384"/><use href="#hl" transform="translate(300,0) scale(-1,1)"/></g>
-            <g class="clothes" clip-path="url(#clipbody)">
-              <path class="tee" d="M70 120H230V324H70Z M200 124H258L254 202L196 194Z M42 124H100L104 194L46 202Z"/>
-              <path d="M126 118Q150 146 174 118" fill="none" style="stroke:var(--skl)" stroke-width="3" stroke-linecap="round"/>
-              <path class="pants" d="M74 308H226V548H74Z"/>
-              <path d="M74 310H226" stroke="rgba(0,0,0,.25)" stroke-width="3"/><path d="M150 312V352" stroke="rgba(0,0,0,.22)" stroke-width="2"/>
-              <path class="shoe" d="M74 546H226V576H74Z"/>
-            </g>
-            <g class="face" id="faceG">
-              <ellipse cx="117" cy="62" rx="5" ry="9" class="ear"/><ellipse cx="183" cy="62" rx="5" ry="9" class="ear"/>
-              <g fill="#fff" style="stroke:var(--skl)" stroke-width="1.2"><ellipse cx="138" cy="58" rx="7" ry="4.2"/><ellipse cx="162" cy="58" rx="7" ry="4.2"/></g>
-              <g fill="#3b2a20"><circle cx="138" cy="58" r="2.9"/><circle cx="162" cy="58" r="2.9"/></g><g fill="#fff"><circle cx="139" cy="57" r=".9"/><circle cx="163" cy="57" r=".9"/></g>
-              <g fill="none" stroke="#3b2a20" stroke-width="2" stroke-linecap="round" opacity=".75"><path d="M130 49q8-5 16-1"/><path d="M154 48q8-4 16 1"/></g>
-              <path d="M150 62q-5 11-1 13q4 1 6-1" fill="none" style="stroke:var(--skl)" stroke-width="1.8" stroke-linecap="round"/>
-              <path d="M141 84q9 7 18 0" fill="none" stroke="#b4545c" stroke-width="2.4" stroke-linecap="round"/>
-              <g fill="#e98a8a" opacity=".22"><circle cx="131" cy="74" r="6"/><circle cx="169" cy="74" r="6"/></g>
-            </g>
-            <g class="hair" id="fW"><path d="M110 62C98 -8 202 -8 190 62C184 50 174 40 160 34C150 40 134 46 126 56C120 60 114 62 110 62Z"/></g>
-            <g class="hair" id="fM"><path d="M112 58C100 -6 200 -6 188 58C184 48 176 40 162 34C148 40 130 44 120 50C116 54 114 56 112 58Z"/></g>
-            <g class="hair" id="hairBW"><path d="M111 58C104 12 196 12 189 58C194 92 202 130 206 164C180 174 120 174 94 164C98 130 106 92 111 58Z"/></g>
-            <g class="hair" id="hairBM"><path d="M113 60C106 14 194 14 187 60C186 76 178 82 170 80L130 80C122 82 114 76 113 60Z"/></g>
           </svg>
           <svg class="layer2" viewBox="0 0 300 580" aria-hidden="true">
-            <g class="organ" id="orgF">
+            <g class="organ" id="orgF"><rect class="sweep" x="60" y="20" width="180" height="2" rx="1"/>
               <g fill="#f4c1c8" stroke="#d98a95" stroke-width="1.5"><ellipse cx="128" cy="262" rx="6" ry="11"/><ellipse cx="172" cy="262" rx="6" ry="11"/></g>
               <path d="M104 214C124 206 150 214 150 226C150 242 130 248 112 240C102 234 100 222 104 214Z" fill="#c98a6a" stroke="#a86a4c" stroke-width="1.5" opacity=".92"/>
               <g fill="#bfe6e2" stroke="#12b3a8" stroke-width="1.8"><path id="lung" d="M158 136C176 132 192 146 194 170C196 190 190 204 176 206C164 206 158 196 158 180Z"/><use href="#lung" transform="translate(300,0) scale(-1,1)"/></g>
-              <path d="M166 158c-9-11-24 2-13 17l13 18 13-18c11-15-4-28-13-17z" fill="#e0344f" stroke="#a8182f" stroke-width="1.8"/>
+              <path class="heartbeat" d="M166 158c-9-11-24 2-13 17l13 18 13-18c11-15-4-28-13-17z" fill="#e0344f" stroke="#a8182f" stroke-width="1.8"/>
               <path d="M160 214C186 208 196 226 188 244C180 258 160 252 164 238C166 230 156 226 160 214Z" fill="#f7c58d" stroke="#d98a1c" stroke-width="1.8"/>
               <path d="M118 266H182V278H118V290H182V302H128" fill="none" stroke="#f0a1b0" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
               <ellipse cx="150" cy="324" rx="12" ry="9" fill="#d6c8f5" stroke="#7a5fd0" stroke-width="1.5"/>
@@ -132,8 +120,7 @@ html.lc-mini .side, html.lc-mini .turn { display: none; } html.lc-mini .stage { 
         </div>
       </div>
       <div class="turn"><button type="button" id="inside" class="pri">See inside</button><button type="button" id="flip">See the back</button><button type="button" id="spin">Spin it</button></div>
-      <div class="turn who" role="group" aria-label="Choose a person"><button type="button" data-g="w" aria-pressed="true">Woman</button><button type="button" data-g="m" aria-pressed="false">Man</button>
-        <span class="sw"><button type="button" class="sk" data-t="0" style="background:#f6d8c4" aria-label="Lighter skin tone"></button><button type="button" class="sk" data-t="1" style="background:#d9a77d" aria-label="Medium skin tone"></button><button type="button" class="sk" data-t="2" style="background:#a56b46" aria-label="Deeper skin tone"></button></span></div>
+      <div class="turn who" role="group" aria-label="Skin tone"><span class="sw"><button type="button" class="sk" data-t="0" style="background:#efe9e1" aria-label="Lighter skin tone"></button><button type="button" class="sk" data-t="1" style="background:#d9a77d" aria-label="Medium skin tone"></button><button type="button" class="sk" data-t="2" style="background:#a56b46" aria-label="Deeper skin tone"></button></span></div>
     </div>
     <aside class="side" aria-live="polite" id="side"></aside>
   </div>
@@ -179,12 +166,8 @@ html.lc-mini .side, html.lc-mini .turn { display: none; } html.lc-mini .stage { 
     $("flip").textContent = v === "f" ? "See the back" : "See the front"; if (cur && cur.v.indexOf(v) < 0) { cur = null; hello(); }
   }
   function setInside(on) { var r = $("rig"); r.classList.toggle("inside", on); r.classList.toggle("outside", !on); $("inside").textContent = on ? "Put clothes on" : "See inside"; }
-  function hairs() {
-    var r = $("rig"), man = r.classList.contains("m"), fr = VIEW === "f";
-    $("hbW").style.display = fr && !man ? "" : "none"; $("fW").style.display = fr && !man ? "" : "none"; $("fM").style.display = fr && man ? "" : "none"; $("hairBW").style.display = !fr && !man ? "" : "none"; $("hairBM").style.display = !fr && man ? "" : "none"; $("faceG").style.display = fr ? "" : "none";
-  }
-  var TONES = [["#f6d8c4", "#e6b898", "#c88e6c"], ["#e0b48c", "#c58e63", "#9a6a44"], ["#b97a56", "#8f5a3b", "#5e3a24"]];
-  Array.prototype.forEach.call(document.querySelectorAll(".who [data-g]"), function (b) { b.addEventListener("click", function () { var man = b.getAttribute("data-g") === "m"; $("rig").classList.toggle("m", man); Array.prototype.forEach.call(document.querySelectorAll(".who [data-g]"), function (x) { x.setAttribute("aria-pressed", String(x === b)); }); hairs(); }); });
+  function hairs() {}
+  var TONES = [["#efe9e1", "#d3cabd", "#a79c8e"], ["#e0b48c", "#c58e63", "#9a6a44"], ["#b97a56", "#8f5a3b", "#5e3a24"]];
   Array.prototype.forEach.call(document.querySelectorAll(".who .sk"), function (b) { b.addEventListener("click", function () { var t = TONES[Number(b.getAttribute("data-t"))], st = $("rig").style; st.setProperty("--sk1", t[0]); st.setProperty("--sk2", t[1]); st.setProperty("--skl", t[2]); Array.prototype.forEach.call(document.querySelectorAll(".who .sk"), function (x) { x.classList.toggle("on", x === b); }); }); });
   $("inside").addEventListener("click", function () { setInside(!$("rig").classList.contains("inside")); });
   function count(term) { return window.LabelSearch && DRUGS.length ? LabelSearch.findDrugs(term, DRUGS, 200).length : null; }
@@ -213,7 +196,7 @@ html.lc-mini .side, html.lc-mini .turn { display: none; } html.lc-mini .stage { 
   Icons.fill(); $("navchat").addEventListener("click", function () { if (window.LabelChat) window.LabelChat.open(); });
 })();
 </script>
-<script src="shell.js?v=7"></script>
-<script src="chat.js?v=4" defer></script>
+<script src="shell.js?v=8"></script>
+<script src="chat.js?v=5" defer></script>
 </body>
 </html>

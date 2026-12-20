@@ -67,4 +67,19 @@
     });
     document.addEventListener("pointerleave", function () { if (window.__tiltEl) { window.__tiltEl.style.transform = ""; window.__tiltEl = null; } }, true);
   })();
+
+  /* App feel on phones: a bottom tab bar, and install/offline support through a service worker. */
+  (function () {
+    if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) navigator.serviceWorker.register("sw.js").catch(function () {});
+    var page = location.pathname.split("/").pop() || "index.html";
+    var I = { home: "M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z", find: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.35-4.35", mine: "M5 3h14v18l-7-4-7 4z", body: "M12 3a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM6 21v-8l-2-3h16l-2 3v8M9 21v-5M15 21v-5", chat: "M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5A8 8 0 1 1 21 12z" };
+    var tabs = [["Home", "index.html", "home"], ["Find", "ask.html", "find"], ["My meds", "mine.html", "mine"], ["Body", "body.html", "body"], ["Chat", "", "chat"]];
+    var nav = el("nav", "lc-tabs"); nav.setAttribute("aria-label", "App menu");
+    tabs.forEach(function (t) {
+      var a = el(t[1] ? "a" : "button", "lc-tab" + (t[1] === page ? " on" : "")); if (t[1]) a.href = t[1]; else { a.type = "button"; a.addEventListener("click", function () { if (window.LabelChat) window.LabelChat.open(); }); }
+      var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("width", "24"); svg.setAttribute("height", "24"); svg.setAttribute("fill", "none"); svg.setAttribute("stroke", "currentColor"); svg.setAttribute("stroke-width", "1.8"); svg.setAttribute("stroke-linecap", "round"); svg.setAttribute("stroke-linejoin", "round"); svg.setAttribute("aria-hidden", "true");
+      var pth = document.createElementNS("http://www.w3.org/2000/svg", "path"); pth.setAttribute("d", I[t[2]]); svg.appendChild(pth); a.appendChild(svg); a.appendChild(el("span", "", t[0])); nav.appendChild(a);
+    });
+    document.body.appendChild(nav);
+  })();
 })();

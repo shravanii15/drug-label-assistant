@@ -2,7 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b2540">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Label Check">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>Label Coverage</title>
 <meta name="description" content="Which FDA drug label sections the assistant has to work with. Prototype page, not medical advice.">
 <style>
@@ -82,7 +89,7 @@ footer a { color: inherit; }
 }
 @media (forced-colors: active) { .fill, .mini i { forced-color-adjust: none; background: CanvasText; } }
 </style>
-<link rel="stylesheet" href="theme.css?v=16">
+<link rel="stylesheet" href="theme.css?v=19">
 </head>
 <body>
 <div class="wrap">
@@ -279,7 +286,7 @@ footer a { color: inherit; }
     });
 })();
 </script>
-<script src="shell.js?v=7"></script>
-<script src="chat.js?v=4" defer></script>
+<script src="shell.js?v=8"></script>
+<script src="chat.js?v=5" defer></script>
 </body>
 </html>

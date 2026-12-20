@@ -2,7 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b2540">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Label Check">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>Pill planner: your day at a glance | Label Check</title>
 <meta name="description" content="Build a simple daily pillbox from your own medicine list. Kept in your browser only. Not medical advice.">
 <style>
@@ -41,7 +48,7 @@ a { color: var(--brand); } a:focus-visible, button:focus-visible, input:focus-vi
 @media print { .panel.add, .tools, .warn { display: none; } .slot .lid { transform: none; } .slot .base { box-shadow: none; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
-<link rel="stylesheet" href="theme.css?v=16">
+<link rel="stylesheet" href="theme.css?v=19">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -111,7 +118,7 @@ a { color: var(--brand); } a:focus-visible, button:focus-visible, input:focus-vi
   fetch("data/drugs.json").then(function (r) { return r.json(); }).then(function (d) { DRUGS = d.drugs; }).catch(function () {});
 })();
 </script>
-<script src="shell.js?v=7"></script>
-<script src="chat.js?v=4" defer></script>
+<script src="shell.js?v=8"></script>
+<script src="chat.js?v=5" defer></script>
 </body>
 </html>

@@ -2,7 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b2540">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Label Check">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>Find a medicine | Label Check</title>
 <meta name="description" content="Type a health problem or a medicine. Get simple answers with the proof from its FDA label. Not medical advice.">
 <style>
@@ -109,7 +116,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
 footer { color: var(--ink-2); font-size: .8rem; padding: 0 0 30px; }
 @media (max-width: 920px) { .layout { grid-template-columns: 1fr; } .side { position: static; max-height: none; } .grid { grid-template-columns: 1fr; } }
 </style>
-<link rel="stylesheet" href="theme.css?v=16">
+<link rel="stylesheet" href="theme.css?v=19">
 </head>
 <body>
 <div class="top"><div class="wrap">
@@ -472,7 +479,7 @@ footer { color: var(--ink-2); font-size: .8rem; padding: 0 0 30px; }
     });
 })();
 </script>
-<script src="shell.js?v=7"></script>
-<script src="chat.js?v=4" defer></script>
+<script src="shell.js?v=8"></script>
+<script src="chat.js?v=5" defer></script>
 </body>
 </html>

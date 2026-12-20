@@ -2,7 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b2540">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Label Check">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>Results: how often are the answers right, and which checks catch the wrong ones?</title>
 <meta name="description" content="Counts from the drug-label answers: how many passed the automatic checks, how many were not stated, and what has not been measured yet.">
 <style>
@@ -39,7 +46,7 @@ footer { color: var(--ink-2); font-size: .85rem; margin-top: 28px; }
 .bigs b { display: block; font-size: 2.5rem; line-height: 1.05; font-variant-numeric: tabular-nums; } .bigs span { display: block; font-size: .9rem; opacity: .95; margin-top: 4px; } .bigs small { display: block; opacity: .8; font-size: .78rem; margin-top: 6px; }
 @media (max-width: 760px) { .bigs { grid-template-columns: repeat(2, 1fr); } }
 </style>
-<link rel="stylesheet" href="theme.css?v=16">
+<link rel="stylesheet" href="theme.css?v=19">
 </head>
 <body>
 <div class="wrap">
@@ -173,7 +180,7 @@ footer { color: var(--ink-2); font-size: .85rem; margin-top: 28px; }
   });
 })();
 </script>
-<script src="shell.js?v=7"></script>
-<script src="chat.js?v=4" defer></script>
+<script src="shell.js?v=8"></script>
+<script src="chat.js?v=5" defer></script>
 </body>
 </html>
