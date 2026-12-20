@@ -174,3 +174,13 @@ test("sentencesMentioning finds sentences that name the other medicine, whole wo
   assert.strictEqual(S.sentencesMentioning(ps, ["pirin"], 5).length, 0);
   assert.deepStrictEqual(S.sentencesMentioning(ps, ["ab"], 5), []);
 });
+
+test("names used outside the US find the US generic, and say so", () => {
+  const D = [{ drug: "levothyroxine", brands: ["Synthroid"], uses: "" }, { drug: "acetaminophen", brands: [], uses: "" }];
+  const a = S.findDrugs("Thyronorm 50 mcg tablets", D, 3);
+  assert.strictEqual(a[0].drug.drug, "levothyroxine");
+  assert.strictEqual(a[0].kind, "alias");
+  assert.strictEqual(S.findDrugs("crocin", D, 3)[0].drug.drug, "acetaminophen");
+  assert.strictEqual(S.findDrugs("synthroid", D, 3)[0].kind, "brand");
+  assert.strictEqual(S.aliasFor("salbutamol", D).missing, "albuterol");
+});

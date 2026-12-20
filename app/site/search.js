@@ -193,8 +193,6 @@
   /* "Did you mean": names or brands a letter or two away from what was typed. */
   function suggest(query, drugs, limit) {
     limit = limit || 3;
-    var al = aliasFor(query, drugs);
-    if (al && al.drug) return [{ drug: al.drug, d: 0, via: al.via, kind: "alias" }];
     var q = normName(stripForms(query));
     if (q.length < 4 || q.indexOf(" ") >= 0) return [];
     var max = q.length <= 5 ? 1 : 2, found = [];
@@ -208,6 +206,8 @@
       if (best) found.push({ drug: d, d: best.d, via: best.via, kind: best.kind });
     });
     found.sort(function (a, b) { return a.d - b.d || (a.drug.drug < b.drug.drug ? -1 : 1); });
+    var al = aliasFor(query, drugs);
+    if (al && al.drug) found.unshift({ drug: al.drug, d: 0, via: al.via, kind: "alias" });
     return found.slice(0, limit);
   }
 
@@ -240,8 +240,6 @@
     var q = normName(stripForms(query)) || normName(query);
     if (q.length < 2) return [];
     var results = [], named = {};
-    var al = aliasFor(query, drugs);
-    if (al && al.drug) return [{ drug: al.drug, score: 900, kind: "alias", via: al.via, terms: [] }];
     drugs.forEach(function (d) {
       var best = 0, via = null;
       [[d.drug, "name"]].concat((d.brands || []).map(function (b) { return [b, "brand"]; })).forEach(function (nb) {
@@ -254,6 +252,11 @@
       if (best) { named[d.drug] = 1; results.push({ drug: d, score: best, kind: via[1], via: via[0], terms: [] }); }
     });
     results.sort(function (a, b) { return b.score - a.score || (a.drug.drug < b.drug.drug ? -1 : 1); });
+    // A name used outside the US only counts when no US name or brand matched exactly.
+    if (!(results.length && results[0].score >= 1000)) {
+      var al = aliasFor(query, drugs);
+      if (al && al.drug) return [{ drug: al.drug, score: 900, kind: "alias", via: al.via, terms: [] }];
+    }
 
     var groups = queryGroups(query);
     // A typed drug or brand name is a name search; do not add drugs that merely mention it.
