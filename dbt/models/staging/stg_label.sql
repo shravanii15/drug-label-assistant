@@ -11,6 +11,7 @@ select
     m.brand_name,
     m.manufacturer_name,
     m.product_type,
+    m.route,
     {{ section_text('i.fragment') }} as indications_and_usage,
     {{ section_text('d.fragment') }} as dosage_and_administration,
     {{ section_text('c.fragment') }} as contraindications,

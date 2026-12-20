@@ -10,11 +10,11 @@ def make_con():
     c = duckdb.connect()
     c.execute("create schema rag; create schema marts;")
     c.execute("create table marts.dim_drug (generic_name varchar, therapeutic_area varchar)")
-    c.execute("create table marts.canonical_label (drug varchar, effective_date date, manufacturer_name varchar, set_id varchar)")
+    c.execute("create table marts.canonical_label (drug varchar, effective_date date, manufacturer_name varchar, set_id varchar, route varchar)")
     c.execute("create table rag.chunk (drug varchar, section_name varchar, chunk_index integer, text varchar, snapshot_date date)")
     c.executemany("insert into marts.dim_drug values (?,?)", [("folic acid", "other"), ("warfarin", "cardiovascular")])
-    c.executemany("insert into marts.canonical_label values (?,?,?,?)",
-                  [("folic acid", dt.date(2026, 1, 2), "Maker", "set-a"), ("warfarin", dt.date(2026, 3, 4), "Maker2", "set-b")])
+    c.executemany("insert into marts.canonical_label values (?,?,?,?,?)",
+                  [("folic acid", dt.date(2026, 1, 2), "Maker", "set-a", "ORAL"), ("warfarin", dt.date(2026, 3, 4), "Maker2", "set-b", "INTRAVENOUS")])
     d = dt.date(2026, 12, 1)
     c.executemany("insert into rag.chunk values (?,?,?,?,?)", [
         ("warfarin", "contraindications", 0, "Do not use in pregnancy.", d),
@@ -63,3 +63,11 @@ def test_missing_brands_file_is_not_an_error(tmp_path):
 def test_uses_text_is_cut_at_a_word_boundary():
     out = E.uses_text("word " * 400, limit=50)
     assert len(out) <= 50 and out.endswith("word")
+
+
+def test_form_word_plain_names():
+    from app.export_passages import form_word
+    assert form_word("ORAL") == "by mouth"
+    assert form_word("INTRAVENOUS") == "injection or infusion"
+    assert form_word("ORAL, INTRAVENOUS") == "injection or infusion"
+    assert form_word(None) == "not stated"

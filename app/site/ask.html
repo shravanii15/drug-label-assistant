@@ -69,7 +69,7 @@ details.fold > summary { cursor: pointer; font-weight: 600; font-size: .92rem; }
 .tile { display: flex; align-items: center; gap: 10px; font: inherit; font-weight: 600; text-align: left; color: var(--ink); background: var(--soft); border: 1px solid var(--border); border-radius: 12px; padding: 12px; cursor: pointer; }
 .tile:hover { border-color: var(--brand-2); background: var(--tint); }
 .tile .ico { flex: 0 0 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: #fff; color: var(--brand); }
-.head { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
+.head { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; } .head > div:nth-child(2) { flex: 1 1 320px; min-width: 0; } .head .where { flex: 0 0 150px; }
 .head .ico { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: var(--brand); color: #fff; flex: 0 0 56px; }
 .head h2 { margin: 0; font-size: 2rem; line-height: 1.1; text-transform: capitalize; letter-spacing: -0.02em; }
 .meta { color: var(--ink-2); font-size: .88rem; margin: 4px 0 0; }
@@ -116,7 +116,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
 footer { color: var(--ink-2); font-size: .8rem; padding: 0 0 30px; }
 @media (max-width: 920px) { .layout { grid-template-columns: 1fr; } .side { position: static; max-height: none; } .grid { grid-template-columns: 1fr; } }
 </style>
-<link rel="stylesheet" href="theme.css?v=19">
+<link rel="stylesheet" href="theme.css?v=20">
 </head>
 <body>
 <div class="top"><div class="wrap">
@@ -170,7 +170,7 @@ footer { color: var(--ink-2); font-size: .8rem; padding: 0 0 30px; }
 <script src="icons.js?v=17"></script>
 <script src="voice.js?v=2"></script>
 <script src="art.js?v=13"></script>
-<script src="search.js?v=10"></script>
+<script src="search.js?v=11"></script>
 <script>
 (function () {
   "use strict";
@@ -185,6 +185,7 @@ footer { color: var(--ink-2); font-size: .8rem; padding: 0 0 30px; }
   var ORDER = ["indications_and_usage", "dosage_and_administration", "contraindications", "drug_interactions"];
   var KIND = { use: ["heart", "use", "What it is for"], dose: ["clock", "dose", "How much to take"],
                avoid: ["ban", "avoid", "Who should not take it"], interactions: ["warn", "mix", "What not to mix it with"] };
+  function formWord(r) { r = String(r).toUpperCase(); if (r.indexOf("INTRAVENOUS") >= 0 || r.indexOf("INTRAMUSCULAR") >= 0 || r.indexOf("SUBCUTANEOUS") >= 0) return "injection or infusion (given by a nurse or doctor, not a tablet)"; if (r.indexOf("ORAL") >= 0) return "taken by mouth"; if (r.indexOf("INHAL") >= 0) return "inhaled"; if (r.indexOf("NASAL") >= 0) return "nasal spray"; if (r.indexOf("OPHTHALMIC") >= 0) return "eye drops"; if (r.indexOf("TRANSDERMAL") >= 0) return "skin patch"; if (r.indexOf("TOPICAL") >= 0) return "on the skin"; if (r.indexOf("SUBLINGUAL") >= 0) return "under the tongue"; return r.toLowerCase(); }
   var index, cache = {}, chosenEntry = null, cardIndex = null, lastMatches = [], plain = {};
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
@@ -213,7 +214,24 @@ footer { color: var(--ink-2); font-size: .8rem; padding: 0 0 30px; }
   var ARTNAME = { use: "use", dose: "dose", avoid: "avoid", interactions: "mix" };
   var QSEC = { use: "indications_and_usage", dose: "dosage_and_administration", avoid: "contraindications", interactions: "drug_interactions" };
   function tidyUses(t) { return String(t).replace(/^\s*(\d+(\.\d+)?\s*)?INDICATIONS\s*(AND|&)\s*USAGE:?\s*/i, "").replace(/^\s*[-\u2013:]\s*/, ""); }
-  function excerpt(t, n) { t = String(t).replace(/\s+/g, " ").trim().replace(/^(\d+(\.\d+)?\s*)?(DRUG INTERACTIONS|CONTRAINDICATIONS|INDICATIONS\s*(AND|&)\s*USAGE|DOSAGE\s*(AND|&)\s*ADMINISTRATION)[:\s]*/i, ""); if (t.length <= n) return t; return t.slice(0, n).replace(/\s+\S*$/, "") + "\u2026"; }
+  // Tidy label text for reading: drop section-number references like "( 2.1 )" and "[see Warnings (5.2)]", turn bullets into sentences, cut at a sentence end.
+  function tidyLabel(t) {
+    t = String(t).replace(/\s+/g, " ").trim();
+    t = t.replace(/^(\d+(\.\d+)?\s*)?(DRUG INTERACTIONS|CONTRAINDICATIONS|INDICATIONS\s*(AND|&)\s*USAGE|DOSAGE\s*(AND|&)\s*ADMINISTRATION)[:\s]*/i, "");
+    t = t.replace(/\[\s*see[^\]]*\]/gi, "").replace(/\(\s*see[^)]*(\([^)]*\)[^)]*)*\)/gi, "");
+    t = t.replace(/\(\s*\d+(\.\d+)*(\s*[,;-]\s*\d+(\.\d+)*)*\s*\)/g, "");
+    t = t.replace(/\b\d{1,2}\.\d{1,2}\s+(?=[A-Z][a-z])/g, "");
+    t = t.replace(/\s*\u2022\s*/g, " \u2022 ").replace(/^\s*\u2022\s*/, "");
+    t = t.replace(/\s+([.,;:])/g, "$1").replace(/\s{2,}/g, " ").replace(/\.\s*\u2022/g, ". \u2022").trim();
+    return t;
+  }
+  function excerpt(t, n) {
+    t = tidyLabel(t);
+    if (t.length <= n) return t;
+    var cut = t.slice(0, n), last = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("? "));
+    if (last > n * 0.5) return cut.slice(0, last + 1);
+    return cut.replace(/\s+\S*$/, "") + "\u2026";
+  }
   // Listen button: reads the card aloud with the device's own voice (no audio leaves the browser).
   function listenBtn(card, getText) {
     if (!(window.Voice && Voice.canSpeak)) return;
@@ -239,7 +257,7 @@ footer { color: var(--ink-2); font-size: .8rem; padding: 0 0 30px; }
       items.forEach(function (p) { det.appendChild(el("p", "proofq", p.t)); });
       card.appendChild(det);
     }
-    var b = el("span", "badge"); b.appendChild(icon("file", 15)); b.appendChild(document.createTextNode("Word for word from the FDA label")); card.appendChild(b);
+    var b = el("span", "badge"); b.appendChild(icon("file", 15)); b.appendChild(document.createTextNode("From the FDA label (reference numbers removed)")); card.appendChild(b);
     listenBtn(card, function () { return k[2] + ". " + excerpt(items[0].t, 420); });
     return card;
   }
@@ -379,7 +397,7 @@ footer { color: var(--ink-2); font-size: .8rem; padding: 0 0 30px; }
     renderCards(entry); markSelected();
     load(entry.file).then(function (d) {
       if (!chosenEntry || chosenEntry.drug !== entry.drug) return;
-      var m = $("meta"); m.textContent = "Label" + (d.manufacturer ? " by " + d.manufacturer : "") + (d.label_date ? ", effective " + d.label_date : "") + ". ";
+      var m = $("meta"); m.textContent = "Label" + (d.manufacturer ? " by " + d.manufacturer : "") + (d.label_date ? ", effective " + d.label_date : "") + ". " + (d.route ? "Form on this label: " + formWord(d.route) + ". " : "");
       var a = el("a", "", "Open the full official label"); a.href = d.label_url; a.target = "_blank"; a.rel = "noopener noreferrer"; m.appendChild(a);
     }).catch(function () {});
     if (window.innerWidth <= 920) $("detail").scrollIntoView({ block: "start" }); else window.scrollTo(0, 0);
@@ -407,6 +425,9 @@ footer { color: var(--ink-2); font-size: .8rem; padding: 0 0 30px; }
     if (!res.length) {
       var none = el("div", "status none"); none.appendChild(el("b", "", "Nothing found for \u201c" + query + "\u201d."));
       var sg = LabelSearch.suggest(query, index.drugs, 3);
+      var al = LabelSearch.aliasFor(query, index.drugs);
+      if (al && al.missing) none.appendChild(el("p", "", "\u201c" + al.via + "\u201d is another name for " + al.missing + ", but we do not have an FDA label for " + al.missing + " yet, so we cannot answer from one."));
+      else none.appendChild(el("p", "", "We could not match \u201c" + query + "\u201d to a medicine in our set of US FDA labels. If it is a brand sold in another country, try its generic name (the ingredient on the box)."));
       if (sg.length) {
         var row = el("div", "sugg"); row.appendChild(document.createTextNode("Did you mean:"));
         sg.forEach(function (x) { var b = el("button", "chip", x.via); b.type = "button"; b.addEventListener("click", function () { $("find").value = x.via; showMatches(x.via); }); row.appendChild(b); });
@@ -419,7 +440,7 @@ footer { color: var(--ink-2); font-size: .8rem; padding: 0 0 30px; }
     box.appendChild(el("p", "status", res.length + (res.length > 1 ? " medicines" : " medicine") + " found. Tap one to open it."));
     res.forEach(function (r) {
       var hasCard = cardIndex && cardIndex.drugs.indexOf(r.drug.drug) >= 0, tags = [];
-      tags.push([r.kind === "brand" ? "Brand: " + r.via : r.kind === "name" ? "Name" : r.kind === "plain" ? "Same group" : "Matches use", false]);
+      tags.push([r.kind === "alias" ? "Also called " + r.via : r.kind === "brand" ? "Brand: " + r.via : r.kind === "name" ? "Name" : r.kind === "plain" ? "Same group" : "Matches use", false]);
       if (!hasCard) tags.push(["No ready answers", true]);
       var sn = null; if (r.drug.uses && !plain[r.drug.drug]) { sn = el("p"); sn.appendChild(highlighted(LabelSearch.snippet(tidyUses(r.drug.uses), r.terms, 110), r.terms)); }
       box.appendChild(matchButton(r.drug, tags, sn));

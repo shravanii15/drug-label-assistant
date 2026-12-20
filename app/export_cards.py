@@ -91,14 +91,26 @@ def summarize(records: list[dict]) -> dict:
     }
 
 
-def export(records: list[dict], out_dir: Path = OUT_DIR) -> dict:
+def still_current(records: list[dict], current_set_ids: dict[str, str]) -> list[dict]:
+    """Keep only answers written from the label the site now shows for that drug.
+
+    If the label chosen for a drug changed after the answers were written (for
+    example the tablet label replaced an injection label), the old answer would
+    describe a different product, so it is not shown.
+    """
+    stale = {r["drug"] for r in records
+             if any(s.get("set_id") != current_set_ids.get(r["drug"]) for s in r.get("sources", []))}
+    return [r for r in records if r["drug"] not in stale]
+
+
+def export(records: list[dict], out_dir: Path = OUT_DIR, shown: list[dict] | None = None) -> dict:
     cards = out_dir / "cards"
     cards.mkdir(parents=True, exist_ok=True)
     for stale in cards.glob("*.json"):
         stale.unlink()
     dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))
     by_drug: dict[str, list[dict]] = {}
-    for r in records:
+    for r in (records if shown is None else shown):
         by_drug.setdefault(r["drug"], []).append(r)
     order = list(QUESTIONS)
     for drug, rs in by_drug.items():
@@ -114,4 +126,9 @@ if __name__ == "__main__":
     recs = read_answers()
     if not recs:
         raise SystemExit(f"no answers yet at {ANSWERS}")
-    print(export(recs))
+    import duckdb
+    con = duckdb.connect(str(ROOT / "data" / "warehouse.duckdb"), read_only=True)
+    now = dict(con.execute("select drug, set_id from marts.canonical_label").fetchall())
+    keep = still_current(recs, now)
+    print({"hidden_drugs": len({r["drug"] for r in recs}) - len({r["drug"] for r in keep})})
+    print(export(recs, shown=keep))

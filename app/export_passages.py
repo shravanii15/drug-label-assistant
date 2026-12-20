@@ -47,6 +47,20 @@ def uses_text(indications: str | None, limit: int = USES_CHARS) -> str:
     return t[: cut if cut > 0 else limit]
 
 
+def form_word(route: str | None) -> str:
+    """A plain word for how this label's product is taken: by mouth, injection, and so on."""
+    r = (route or "").upper()
+    if "ORAL" in r and not any(x in r for x in ("INTRAVENOUS", "INTRAMUSCULAR", "SUBCUTANEOUS")):
+        return "by mouth"
+    for key, word in (("INTRAVENOUS", "injection or infusion"), ("INTRAMUSCULAR", "injection"),
+                      ("SUBCUTANEOUS", "injection"), ("INHAL", "inhaled"), ("NASAL", "nasal spray"),
+                      ("OPHTHALMIC", "eye drops"), ("TRANSDERMAL", "skin patch"), ("TOPICAL", "on the skin"),
+                      ("SUBLINGUAL", "under the tongue"), ("RECTAL", "rectal"), ("ORAL", "by mouth")):
+        if key in r:
+            return word
+    return "not stated"
+
+
 def slug(drug: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", drug.lower()).strip("-")
 
@@ -54,22 +68,22 @@ def slug(drug: str) -> str:
 def export(con: duckdb.DuckDBPyConnection, brands: dict[str, list[str]] | None = None) -> tuple[dict, dict[str, dict]]:
     brands = brands or {}
     drugs = con.execute(
-        """select d.generic_name, d.therapeutic_area, c.effective_date, c.manufacturer_name, c.set_id
+        """select d.generic_name, d.therapeutic_area, c.effective_date, c.manufacturer_name, c.set_id, c.route
            from marts.dim_drug d join marts.canonical_label c on c.drug = d.generic_name
            order by d.generic_name""").fetchall()
     index = {"drugs": [], "snapshot_date": None}
     files: dict[str, dict] = {}
-    for name, area, date, maker, set_id in drugs:
+    for name, area, date, maker, set_id, route in drugs:
         rows = con.execute(
             "select section_name, text from rag.chunk where drug = ? order by section_name, chunk_index",
             [name]).fetchall()
         file = slug(name)
         first_use = next((t for sec, t in rows if sec == "indications_and_usage"), None)
         index["drugs"].append({"drug": name, "area": area, "file": file, "passages": len(rows),
-                               "brands": brands.get(name, []), "uses": uses_text(first_use)})
+                               "brands": brands.get(name, []), "form": form_word(route), "uses": uses_text(first_use)})
         files[file] = {
             "drug": name, "label_date": date.isoformat() if date else None, "manufacturer": maker,
-            "label_url": DAILYMED + set_id,
+            "label_url": DAILYMED + set_id, "route": route,
             "passages": [{"s": s, "t": t} for s, t in rows],
         }
     index["snapshot_date"] = con.execute("select max(snapshot_date) from rag.chunk").fetchall()[0][0].isoformat()

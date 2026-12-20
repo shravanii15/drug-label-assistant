@@ -11,5 +11,6 @@ select
     cast(try_strptime(effective_time, '%Y%m%d') as date) as effective_date,
     openfda ->> '$.brand_name[0]' as brand_name,
     openfda ->> '$.manufacturer_name[0]' as manufacturer_name,
-    openfda ->> '$.product_type[0]' as product_type
+    openfda ->> '$.product_type[0]' as product_type,
+    array_to_string(try_cast(openfda -> '$.route' as varchar[]), ', ') as route
 from {{ ref('stg_frag_openfda') }}

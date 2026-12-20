@@ -69,3 +69,12 @@ def test_a_cut_answer_with_nothing_left_is_held_back():
 
 def test_summary_counts_answers_cut_short():
     assert E.summarize([rec("a", "use", text="ok [1]. cut"), rec("b", "use")])["cut_short"] == 1
+
+
+def test_still_current_hides_whole_drug_when_label_changed():
+    from app.export_cards import still_current
+    recs = [{"drug": "a", "qid": "use", "sources": [{"set_id": "old"}]},
+            {"drug": "a", "qid": "dose", "sources": []},
+            {"drug": "b", "qid": "use", "sources": [{"set_id": "s2"}]}]
+    kept = still_current(recs, {"a": "new", "b": "s2"})
+    assert {r["drug"] for r in kept} == {"b"}

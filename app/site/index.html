@@ -178,7 +178,7 @@ section { padding: 52px 0 6px; }
 @media (max-width: 700px) { .rc { transform-origin: center; } .rc:nth-child(n) { } .ring3d { width: 210px; } }
 @media (prefers-reduced-motion: reduce) { .ringwrap { height: auto; display: block; } .ring3d { width: auto; height: auto; display: grid; gap: 10px; } .rc { position: static; transform: none !important; } }
 </style>
-<link rel="stylesheet" href="theme.css?v=19">
+<link rel="stylesheet" href="theme.css?v=20">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -271,11 +271,11 @@ section { padding: 52px 0 6px; }
   function renderSugg() {
     var q = inp.value.trim(); sugg.textContent = ""; cur = -1;
     if (q.length < 2 || !window.LabelSearch || !DRUGS.length) { sugg.hidden = true; return; }
-    var res = LabelSearch.findDrugs(q, DRUGS, 12).filter(function (r) { return r.kind === "name" || r.kind === "brand"; }).slice(0, 5);
+    var res = LabelSearch.findDrugs(q, DRUGS, 12).filter(function (r) { return r.kind === "name" || r.kind === "brand" || r.kind === "alias"; }).slice(0, 5);
     if (!res.length) { sugg.hidden = true; return; }
     res.forEach(function (r) {
       var b = el("button"); b.type = "button"; b.setAttribute("role", "option"); var ic = el("span", "ic"); ic.setAttribute("data-icon", "pill"); ic.setAttribute("data-size", "18"); b.appendChild(ic);
-      var t = el("span"); t.appendChild(el("b", "", r.drug.drug)); t.appendChild(el("small", "", (r.kind === "brand" ? "Brand name. " : "") + (PLAIN[r.drug.drug] || ""))); b.appendChild(t);
+      var t = el("span"); t.appendChild(el("b", "", r.drug.drug)); t.appendChild(el("small", "", (r.kind === "alias" ? "Also called " + r.via + ". " : r.kind === "brand" ? "Brand name. " : "") + (PLAIN[r.drug.drug] || ""))); b.appendChild(t);
       b.addEventListener("mousedown", function (e) { e.preventDefault(); openDrug(r.drug); }); b._d = r.drug; sugg.appendChild(b);
     });
     Icons.fill(); sugg.hidden = false;

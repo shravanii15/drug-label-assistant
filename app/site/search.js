@@ -162,9 +162,39 @@
     }
     return prev[b.length];
   }
+  /* Names used outside the US (and a few common spellings) mapped to the US generic name.
+     Written by hand for this site; it is NOT from the FDA. A name only works when its
+     generic is one of the drugs we have label text for. */
+  var ALIASES = {
+    thyronorm: "levothyroxine", eltroxin: "levothyroxine", thyroxine: "levothyroxine", euthyrox: "levothyroxine", thyrox: "levothyroxine",
+    paracetamol: "acetaminophen", crocin: "acetaminophen", dolo: "acetaminophen", calpol: "acetaminophen", panadol: "acetaminophen", tylenol: "acetaminophen",
+    adrenaline: "epinephrine", noradrenaline: "norepinephrine", salbutamol: "albuterol", ventolin: "albuterol",
+    glibenclamide: "glyburide", frusemide: "furosemide", lasix: "furosemide", lignocaine: "lidocaine", pethidine: "meperidine",
+    "acetylsalicylic acid": "aspirin", asa: "aspirin", disprin: "aspirin", ecosprin: "aspirin",
+    glucophage: "metformin", gluconorm: "metformin", amaryl: "glimepiride", januvia: "sitagliptin",
+    augmentin: "amoxicillin", mox: "amoxicillin", zithromax: "azithromycin", azithral: "azithromycin", cipro: "ciprofloxacin", ciplox: "ciprofloxacin",
+    pantocid: "pantoprazole", pan: "pantoprazole", nexium: "esomeprazole", omez: "omeprazole", prilosec: "omeprazole", rantac: "ranitidine", zantac: "ranitidine", pepcid: "famotidine",
+    atorva: "atorvastatin", lipitor: "atorvastatin", rosuvas: "rosuvastatin", crestor: "rosuvastatin", zocor: "simvastatin",
+    amlong: "amlodipine", norvasc: "amlodipine", telma: "telmisartan", cozaar: "losartan", losar: "losartan", ecosprin: "aspirin", plavix: "clopidogrel", coumadin: "warfarin",
+    brufen: "ibuprofen", advil: "ibuprofen", motrin: "ibuprofen", combiflam: "ibuprofen", voveran: "diclofenac", voltaren: "diclofenac", aleve: "naproxen",
+    allegra: "fexofenadine", zyrtec: "cetirizine", cetzine: "cetirizine", claritin: "loratadine", benadryl: "diphenhydramine", montair: "montelukast", singulair: "montelukast",
+    zoloft: "sertraline", prozac: "fluoxetine", lexapro: "escitalopram", xanax: "alprazolam", valium: "diazepam", ativan: "lorazepam", klonopin: "clonazepam",
+    viagra: "sildenafil", cialis: "tadalafil", deltasone: "prednisone", medrol: "methylprednisolone", flagyl: "metronidazole", bactrim: "sulfamethoxazole",
+    synthroid: "levothyroxine", lanoxin: "digoxin", imitrex: "sumatriptan", ritalin: "methylphenidate", neurontin: "gabapentin", keppra: "levetiracetam"
+  };
+  function aliasFor(query, drugs) {
+    var q = normName(query).replace(/\b(tablets?|capsules?|syrup|injection|cream|drops|mg|mcg|ml|\d+)\b/g, " ").replace(/\s+/g, " ").trim();
+    var g = ALIASES[q] || ALIASES[q.split(" ")[0]];
+    if (!g) return null;
+    var d = drugs.filter(function (x) { return x.drug === g; })[0];
+    return d ? { drug: d, via: q.split(" ")[0] } : { missing: g, via: q.split(" ")[0] };
+  }
+
   /* "Did you mean": names or brands a letter or two away from what was typed. */
   function suggest(query, drugs, limit) {
     limit = limit || 3;
+    var al = aliasFor(query, drugs);
+    if (al && al.drug) return [{ drug: al.drug, d: 0, via: al.via, kind: "alias" }];
     var q = normName(stripForms(query));
     if (q.length < 4 || q.indexOf(" ") >= 0) return [];
     var max = q.length <= 5 ? 1 : 2, found = [];
@@ -210,6 +240,8 @@
     var q = normName(stripForms(query)) || normName(query);
     if (q.length < 2) return [];
     var results = [], named = {};
+    var al = aliasFor(query, drugs);
+    if (al && al.drug) return [{ drug: al.drug, score: 900, kind: "alias", via: al.via, terms: [] }];
     drugs.forEach(function (d) {
       var best = 0, via = null;
       [[d.drug, "name"]].concat((d.brands || []).map(function (b) { return [b, "brand"]; })).forEach(function (nb) {
@@ -286,6 +318,6 @@
   }
 
   var api = { sentencesMentioning: sentencesMentioning, search: search, root: root6, tokens: tokens, queryTerms: queryTerms, hintedSections: hintedSections, stem: stem,
-              findDrugs: findDrugs, queryGroups: queryGroups, snippet: snippet, suggest: suggest, stripForms: stripForms };
+              findDrugs: findDrugs, queryGroups: queryGroups, snippet: snippet, suggest: suggest, aliasFor: aliasFor, stripForms: stripForms };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.LabelSearch = api;
 })(typeof self !== "undefined" ? self : this);
